@@ -1,0 +1,14 @@
+{
+  "name": "Croissant-Bäckerei am Bahnhof Fulda (Plan A: Laden 40 m², 5:30–18:30)",
+  "tage_pro_monat": 26,
+  "monate": 12,
+  "passanten_pro_tag": [3500, 6000],
+  "kaufquote": [0.018, 0.04],
+  "bon": [3.9, 4.8],
+  "wareneinsatz_quote": [0.30, 0.38],
+  "fixkosten_monat": [9000, 10300],
+  "anlaufkurve_monate": 4,
+  "stammkunden_wachstum_monat": [0.0, 0.04],
+  "startkapital": 50000,
+  "anfangsinvestition": 37000
+}

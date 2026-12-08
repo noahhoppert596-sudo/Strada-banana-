@@ -1,0 +1,32 @@
+{
+  "name": "Variante B: Croissant-Bar 18 m², 5:15–13:30, Pendler-Abo",
+  "tage_pro_monat": 26,
+  "monate": 12,
+  "passanten_pro_tag": [
+    2600,
+    4500
+  ],
+  "kaufquote": [
+    0.02,
+    0.04
+  ],
+  "bon": [
+    4.4,
+    5.4
+  ],
+  "wareneinsatz_quote": [
+    0.3,
+    0.37
+  ],
+  "fixkosten_monat": [
+    6000,
+    6900
+  ],
+  "anlaufkurve_monate": 4,
+  "stammkunden_wachstum_monat": [
+    0.01,
+    0.05
+  ],
+  "startkapital": 50000,
+  "anfangsinvestition": 24000
+}
