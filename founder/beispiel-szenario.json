@@ -1,0 +1,14 @@
+{
+  "name": "Bäckerei Kornblume am Bahnhof",
+  "tage_pro_monat": 26,
+  "monate": 12,
+  "passanten_pro_tag": [1500, 3000],
+  "kaufquote": [0.02, 0.06],
+  "bon": [3.5, 6.0],
+  "wareneinsatz_quote": [0.28, 0.38],
+  "fixkosten_monat": [7500, 9000],
+  "anlaufkurve_monate": 4,
+  "stammkunden_wachstum_monat": [0.0, 0.06],
+  "startkapital": 40000,
+  "anfangsinvestition": 25000
+}

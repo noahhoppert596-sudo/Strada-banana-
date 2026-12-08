@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Founder Simulator</title>
+<meta name="claude:search" content="Ein Pixel-Art-Simulator, der eine Geschäftsidee wie eine Bäckerei, ein Café, einen Friseur oder ein Webdesign-Studio zwölf Monate lang durchspielt. Man stellt Preis, Kaufquote, Passanten und Fixkosten ein und sieht Kunden in den Laden laufen, Umsatz, Kalender und am Ende 100 Zufalls-Szenarien mit Ampel-Urteil. Darunter elf Claude-Skills (Berater-Rollen wie Investor, Finanzchef, Marketingleiter, Vorstand) zum Herunterladen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: verspielt, aber ehrlich – ein Spiel, das echte Zahlen rechnet
+   IDEA: eine Pixel-Einkaufsstraße bei Nacht; dein Laden ist das Spielfeld
+   PICTURE: Canvas-Straße mit Laden, Passanten, Münzen, Rolltor bei Pleite
+   COLOUR+TYPE: Nachtblau, warmes Ladenlicht, Gewinn-Grün, Verlust-Rot; Pixelify Sans + Inter
+   LAYOUT: Simulator zuerst (Bild + Regler + Anzeigen), dann 100 Szenarien, 11 Skills, Installation */
+:root{color-scheme:dark;--bg:#12132a;--bg2:#1a1b38;--card:#202247;--line:#33366a;--ink:#eceefe;--mut:#a3a7d6;--warm:#ffbf5a;--win:#5fe08a;--loss:#ff6464;--px:'Pixelify Sans',ui-monospace,monospace;--sans:'Inter',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+a{color:var(--warm)}
+h1,h2,h3{font-family:var(--px);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.w{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:62ch;margin:12px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--px);font-size:22px;text-decoration:none;color:var(--ink)}.logo b{color:var(--warm)}
+.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:var(--mut);text-decoration:none;font-size:15px}.nav a:hover{color:var(--ink)}
+.sim{display:grid;align-items:start;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:24px}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#0d0f24;aspect-ratio:16/9}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.fx{position:absolute;inset:0;pointer-events:none}
+.sign{position:absolute;left:34.4%;width:31.2%;top:38.5%;height:6.6%;display:grid;place-items:center;font:700 clamp(10px,2vw,20px)/1 var(--px);color:#fff4dc;letter-spacing:.06em;text-shadow:0 2px 0 #0006;white-space:nowrap;overflow:hidden}
+.side{position:absolute;top:53.5%;font:500 clamp(7px,1vw,11px)/1 var(--px);color:#fff;opacity:.85}
+.coin{position:absolute;font:700 clamp(10px,1.6vw,16px)/1 var(--px);color:var(--win);text-shadow:0 2px 0 #000a;animation:up 1.3s ease-out forwards;white-space:nowrap}
+@keyframes up{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-260%);opacity:0}}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;pointer-events:none}
+.pill{background:#0d0f24d9;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:500 13px/1.2 var(--px);white-space:nowrap}
+.pill b{font-size:16px}
+.stamp{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%) rotate(-8deg) scale(.4);opacity:0;font:700 clamp(22px,5.4vw,54px)/1 var(--px);padding:8px 18px;border:5px solid currentColor;border-radius:10px;background:#0d0f24cc;transition:.35s cubic-bezier(.3,1.6,.5,1);white-space:nowrap}
+.stamp.on{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--warm);color:#1a1200;border-color:var(--warm)}
+.row label{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);gap:8px}.row label output{color:var(--ink);font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--warm)}
+.be{background:var(--card);border-radius:10px;padding:12px;font-size:15px}.be b{font-family:var(--px);font-size:22px;color:var(--warm)}
+.go{min-height:50px;border:0;border-radius:10px;background:var(--win);color:#06210f;font:700 18px var(--px);cursor:pointer}
+.go:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.under{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;margin-top:20px}
+.term{background:#0b0c1d;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:13px/1.6 ui-monospace,Menlo,monospace;height:220px;overflow:hidden;color:#c6c9f0}
+.term .t{color:var(--warm)}.term .y{color:var(--win)}.term .n{color:#8a8db8}
+.chart{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.chart .fig{position:relative;height:170px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:var(--mut);margin:0 0 6px}
+.mc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:440px}
+.grid100 i{aspect-ratio:1;border-radius:3px;background:var(--card);transition:background .2s}
+.grid100 i.p{background:var(--win)}.grid100 i.l{background:var(--loss)}
+.big{font:700 clamp(56px,9vw,104px)/1 var(--px)}
+.verdict{display:inline-block;margin-top:10px;font:700 22px var(--px);padding:6px 14px;border-radius:8px;background:var(--card)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.stats div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--mut)}.stats b{display:block;color:var(--ink);font-size:18px;white-space:nowrap}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:26px}
+.sk{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start}
+.sk canvas{width:48px;height:48px;image-rendering:pixelated;background:var(--card);border-radius:8px}
+.sk code{font-size:12px;color:var(--warm)}.sk p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.inst{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+pre{overflow-x:auto;background:#0b0c1d;border-radius:10px;padding:12px;font-size:13px;margin:10px 0 0;position:relative}
+.cp{position:absolute;top:6px;right:6px;min-height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:500 13px var(--sans)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dl a{font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:900px){.sim,.under,.mc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hud .pill:nth-child(2){display:none}pre{padding-top:44px}.hud .pill{font-size:11px;padding:4px 7px}.hud .pill b{font-size:13px}.term{height:180px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.coin{animation:none;opacity:0}.stamp{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="#">Founder<b>Sim</b></a>
+<nav class="nav"><a href="#szenarien">100 Szenarien</a><a href="#skills">11 Skills</a><a href="#installieren">Installieren</a></nav></header>
+
+<section class="band"><div class="w">
+<h1>Teste dein Business, bevor du es gründest</h1>
+<p class="lead">Stell Preis, Kundschaft und Kosten ein und spiel zwölf Monate durch: Käufer-Agenten laufen an deinem Laden vorbei, kaufen oder eben nicht – am Ende steht <b>Profitabel</b> oder <b>Zu vermieten</b>.</p>
+
+<div class="sim">
+ <div class="stage" id="stage">
+  <canvas id="cv" width="320" height="180" aria-label="Pixel-Einkaufsstraße mit deinem Laden"></canvas>
+  <div class="fx" id="fx">
+   <div class="sign" id="sign">KORNBLUME</div>
+   <div class="side" style="left:7%" id="sl">BLUMEN</div><div class="side" style="left:78%" id="sr">BÜCHER</div>
+   <div class="hud"><span class="pill" id="hDay">Bereit · <b>Okt 2027</b></span><span class="pill">Heute <b id="hRev">0 €</b></span><span class="pill">Ergebnis <b id="hCum">0 €</b></span></div>
+   <div class="stamp" id="stamp">PROFITABEL</div>
+  </div>
+ </div>
+ <form class="panel" id="form" onsubmit="return false">
+  <div class="presets" id="presets" role="group" aria-label="Beispiel-Business"></div>
+  <div class="row"><label for="iBon">Ø Bon pro Kunde <output id="oBon"></output></label><input type="range" id="iBon"></div>
+  <div class="row"><label for="iPas"><span id="lPas">Passanten pro Tag</span> <output id="oPas"></output></label><input type="range" id="iPas"></div>
+  <div class="row"><label for="iQuo">Kaufquote <output id="oQuo"></output></label><input type="range" id="iQuo"></div>
+  <div class="row"><label for="iFix">Fixkosten pro Monat <output id="oFix"></output></label><input type="range" id="iFix"></div>
+  <div class="be" id="be"></div>
+  <button class="go" id="go" type="button">▶ 12 Monate simulieren</button>
+ </form>
+</div>
+
+<div class="under">
+ <div class="term" id="term" aria-live="off"><span class="t">$ /founder-kunden</span><br><span class="n">Käufer-Agenten warten auf den Start …</span></div>
+ <div class="chart"><p class="cap">Ergebnis seit Start (inkl. Einrichtung), pro Monat</p><div class="fig" id="fig"><svg id="svg"></svg></div></div>
+</div>
+<p class="cap" style="margin-top:12px">Beispielzahlen, grob geschätzt für Deutschland – keine Finanzberatung. Die echten Zahlen rechnen die Skills mit dir aus.</p>
+</div></section>
+
+<section class="band" id="szenarien" style="background:var(--bg2)"><div class="w mc">
+ <div><h2>Eine Zukunft ist Glück. Hundert sind eine Aussage.</h2>
+ <p class="lead">Nach dem Durchlauf spielt der Simulator 100 Varianten mit Schwankungen bei Kundschaft, Preis und Kosten durch – genau wie der Skill <code>founder-szenario</code> mit seinem Python-Skript.</p>
+ <div class="stats" id="stats"><div>Profitable Szenarien<b>–</b></div><div>Median nach 12 Monaten<b>–</b></div><div>Break-even (Median)<b>–</b></div><div>Wichtigste Stellschraube<b>–</b></div></div></div>
+ <div><div class="big" id="cnt">–/100</div><div class="grid100" id="g100" aria-label="100 Szenarien, grün profitabel, rot Verlust" style="margin-top:14px"></div><span class="verdict" id="verd">Erst simulieren</span></div>
+</div></section>
+
+<section class="band" id="skills"><div class="w">
+<h2>Die 11 Founder-Skills</h2>
+<p class="lead">Jeder Skill ist eine Rolle mit einem Auftrag. Gemeinsam schreiben sie in eine Datei <code>business.md</code> – vom Steckbrief bis zum Pitch.</p>
+<div class="skills" id="skl"></div>
+</div></section>
+
+<section class="band" id="installieren" style="background:var(--bg2)"><div class="w">
+<h2>In zwei Minuten installiert</h2>
+<div class="inst">
+ <div class="box"><h3>Claude Code</h3><p class="cap" style="margin-top:6px">Im Ordner dieses Repos ausführen:</p>
+ <pre><button class="cp" type="button">Kopieren</button><code>mkdir -p ~/.claude/skills
+cp -r founder/skills/* ~/.claude/skills/</code></pre></div>
+ <div class="box"><h3>claude.ai</h3><p class="cap" style="margin-top:6px">Einstellungen → Fähigkeiten → Skill hochladen, je Skill eine ZIP:</p>
+ <div class="dl" id="dl"></div></div>
+ <div class="box"><h3>Loslegen</h3><p class="cap" style="margin-top:6px">Erste Nachricht an Claude:</p>
+ <pre><button class="cp" type="button">Kopieren</button><code>Starte founder-start: Ich will eine Bäckerei
+am Bahnhof Fulda eröffnen, Croissant 2,40 €.</code></pre></div>
+</div></div></section>
+
+<footer class="band"><div class="w">Founder Sim · Teil des <a href="../studio/">Webwerk-Portfolios</a> · Simulation mit Beispielzahlen, ersetzt keine Steuer- oder Gründungsberatung.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=(v,d=0)=>v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d})+' €';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P={
+ baeckerei:{lab:'Bäckerei',sign:'KORNBLUME',l:'BLUMEN',r:'BÜCHER',col:'#c94b3b',pas:2600,quo:5,bon:4.6,we:.32,fix:8200,inv:15000,cap:30000,pasLab:'Passanten pro Tag',
+  seg:['Pendlerin','Pendler','Student','Schülerin','Rentner','Handwerker','Touristin'],buy:['Croissant + Kaffee','2 Brötchen','Laugenbrezel','Franzbrötchen + Cappuccino','Brot + Kuchenstück']},
+ cafe:{lab:'Café',sign:'TASSE & CO',l:'MODE',r:'OPTIKER',col:'#3f8f7a',pas:1100,quo:7,bon:8.2,we:.27,fix:7600,inv:22000,cap:35000,pasLab:'Passanten pro Tag',
+  seg:['Studentin','Freelancer','Mutter mit Kind','Tourist','Büroangestellte','Rentnerin'],buy:['Flat White + Kuchen','Chai Latte','Frühstück','2 Cappuccino','Bagel + Saft']},
+ friseur:{lab:'Friseur',sign:'SCHNITTSTELLE',l:'KIOSK',r:'APOTHEKE',col:'#6a4bc9',pas:700,quo:2.2,bon:34,we:.1,fix:8400,inv:18000,cap:30000,pasLab:'Passanten pro Tag',
+  seg:['Schüler','Managerin','Rentner','Studentin','Vater','Azubi'],buy:['Herrenschnitt','Waschen & Schneiden','Färben','Bartpflege','Kinderschnitt']},
+ web:{lab:'Webdesign',sign:'STUDIO PIXEL',l:'BÄCKER',r:'BÜRO',col:'#2f6fd1',pas:140,quo:.16,bon:1400,we:.05,fix:2900,inv:3000,cap:8000,pasLab:'Website-Besucher pro Tag',
+  seg:['Dachdecker','Friseurin','Gasthaus','Physio-Praxis','Autohaus','Bäckerei'],buy:['Website Basis','Website + Fotos','Onlineshop','Relaunch','Landingpage']}
+};
+const NAMES=['Lena','Jonas','Mia','Paul','Emma','Ben','Hannah','Luis','Sofia','Elias','Lea','Noah','Marie','Finn','Anna','Leon','Ida','Karl','Petra','Ali','Mehmet','Jana','Tom','Ute'];
+const NOPE=['geht vorbei – keine Zeit','zu teuer','kennt den Laden noch nicht','kauft beim Discounter','schaut nur','hat schon gefrühstückt','Konkurrenz ist näher','telefoniert, läuft weiter'];
+let cur='baeckerei',cfg={};
+const sl={bon:$('iBon'),pas:$('iPas'),quo:$('iQuo'),fix:$('iFix')};
+
+function setPreset(k){cur=k;const p=P[k];
+ [...$('presets').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ const r=(el,min,max,step,v)=>{el.min=min;el.max=max;el.step=step;el.value=v};
+ r(sl.bon,+(p.bon*.4).toFixed(1),+(p.bon*2.2).toFixed(1),p.bon>100?50:p.bon>20?1:.1,p.bon);
+ r(sl.pas,Math.round(p.pas*.2),Math.round(p.pas*2.5),p.pas>500?50:5,p.pas);
+ r(sl.quo,+(p.quo*.2).toFixed(2),+(p.quo*3).toFixed(2),p.quo<1?.01:.1,p.quo);
+ r(sl.fix,Math.round(p.fix*.4/100)*100,Math.round(p.fix*2/100)*100,100,p.fix);
+ $('sign').textContent=p.sign;$('sl').textContent=p.l;$('sr').textContent=p.r;$('lPas').textContent=p.pasLab;
+ reset();read();}
+function read(){const p=P[cur];
+ cfg={bon:+sl.bon.value,pas:+sl.pas.value,quo:+sl.quo.value/100,fix:+sl.fix.value,we:p.we,inv:p.inv,cap:p.cap};
+ $('oBon').textContent=eur(cfg.bon,cfg.bon<20?2:0);$('oPas').textContent=cfg.pas.toLocaleString('de-DE');
+ $('oQuo').textContent=(+sl.quo.value).toLocaleString('de-DE')+' %';$('oFix').textContent=eur(cfg.fix);
+ const db=cfg.bon*(1-cfg.we),need=cfg.fix/db/26,have=cfg.pas*cfg.quo;
+ const fmt=n=>n<10?n.toLocaleString('de-DE',{maximumFractionDigits:1}):Math.round(n).toLocaleString('de-DE');
+ $('be').innerHTML=`Break-even: <b>${fmt(need)}</b> Kunden pro Tag<br><span style="color:${have>=need?'var(--win)':'var(--loss)'}">Erwartet bei voller Auslastung: ${fmt(have)} pro Tag</span>`;}
+Object.entries(P).forEach(([k,p])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.k=k;b.textContent=p.lab;b.onclick=()=>{if(!run)setPreset(k)};$('presets').append(b)});
+Object.values(sl).forEach(el=>el.addEventListener('input',()=>{if(!run){reset();read()}}));
+
+/* ---------- Modell (wie scripts/simulation.py) ---------- */
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const gauss=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const uni=(a,b)=>a+(b-a)*rnd();
+const anl=m=>Math.min(1,.35+.65*m/4);
+function dayRev(c,m,g){const k=Math.max(0,c.pas*c.quo*anl(m)*Math.pow(1+g,m-1)*(1+.18*gauss()));return{k,rev:k*c.bon*uni(.9,1.1)}}
+function monteCarlo(n){const out=[];
+ for(let i=0;i<n;i++){const c={pas:cfg.pas*uni(.75,1.25),quo:cfg.quo*uni(.7,1.3),bon:cfg.bon*uni(.9,1.1),we:cfg.we+uni(-.04,.04),fix:cfg.fix*uni(.95,1.08)},g=uni(0,.05);
+  let cum=-cfg.inv,be=null;for(let m=1;m<=12;m++){let r=0;for(let d=0;d<26;d++)r+=dayRev(c,m,g).rev;cum+=r*(1-c.we)-c.fix;if(be===null&&cum>=0)be=m}
+  out.push({cum,be,c,g})}return out}
+function corr(a,b){const n=a.length,ma=a.reduce((s,x)=>s+x,0)/n,mb=b.reduce((s,x)=>s+x,0)/n;let x=0,y=0,z=0;for(let i=0;i<n;i++){x+=(a[i]-ma)*(b[i]-mb);y+=(a[i]-ma)**2;z+=(b[i]-mb)**2}return x/Math.sqrt(y*z||1)}
+
+/* ---------- Pixel-Straße ---------- */
+const cv=$('cv'),W=320,H=180,fx=$('fx');let x=cv.getContext('2d');
+const rect=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a|0,b|0,w,h)};
+const stars=Array.from({length:40},(_,i)=>[(i*73)%W,(i*37)%60,i%3]);
+const sky=Array.from({length:14},(_,i)=>({x:i*24-4,w:20+(i*7)%10,h:30+(i*13)%40}));
+let closed=false,t0=0;
+function person(px,py,shirt,hair,skin,f,s=1){const q=(c,a,b,w,h)=>rect(c,px+a*s,py+b*s,w*s,h*s);
+ q(hair,1,0,4,2);q(skin,1,2,4,3);q(hair,1,2,1,1);q(shirt,0,5,6,5);q(skin,f?0:5,8,1,2);q('#2b2d52',1,10,2,f?3:2);q('#2b2d52',3,10,2,f?2:3);q('#111',1,13,2,1);q('#111',3,13,2,1)}
+function scene(t){
+ const g=x.createLinearGradient(0,0,0,110);g.addColorStop(0,'#0b0d22');g.addColorStop(1,'#2a2352');x.fillStyle=g;x.fillRect(0,0,W,110);
+ stars.forEach(([a,b,k])=>rect((Math.sin(t/600+a)>.6-k*.3)?'#fff':'#6c6fa8',a,b,1,1));
+ rect('#f5e9c4',270,14,8,8);rect('#0b0d22',273,13,6,6);
+ sky.forEach((b,i)=>{rect('#191a38',b.x,110-b.h-20,b.w,b.h+20);for(let yy=110-b.h-14;yy<100;yy+=6)for(let xx=b.x+3;xx<b.x+b.w-3;xx+=5)if((xx*7+yy*3+i)%5<2)rect('#e9c56a55',xx,yy,2,3)});
+ const bld=(a,w,c,top)=>{rect(c,a,top,w,140-top);rect('#0002',a,top,w,3);for(let yy=top+8;yy<84;yy+=14)for(let xx=a+6;xx<a+w-8;xx+=16)rect('#ffd98a',xx,yy,8,9),rect('#2b2140',xx,yy+4,8,1)};
+ bld(0,104,'#3c4a6e',44);bld(216,104,'#4a3c62',40);
+ const p=P[cur];bld(108,104,'#6e3a34',34);
+ rect('#2a1a16',108,68,104,14);rect(p.col,110,70,100,10);
+ for(let i=0;i<13;i++)rect(i%2?'#f3ead8':p.col,108+i*8,94,8,8);rect('#0004',108,102,104,2);
+ rect('#2a1a16',112,104,96,36);rect('#ffcf7a',115,107,38,30);rect('#ffcf7a',172,107,33,30);
+ for(let yy=114;yy<136;yy+=8){rect('#8a5a2a',115,yy,38,2);rect('#8a5a2a',172,yy,33,2);for(let xx=117;xx<151;xx+=6)rect('#c98a3d',xx,yy-3,4,3)}
+ rect('#4a2a1e',156,108,14,32);rect('#ffe3a8',158,110,10,28);rect('#2a1a16',166,124,1,2);
+ [[2,'#3d7a4a'],[220,'#5a7cc9']].forEach(([a,c])=>{rect(c,a+8,96,88,6);rect('#1b1d36',a+8,104,88,36);rect('#ffe2a055',a+12,107,80,30)});
+ for(let xx=10;xx<100;xx+=12)rect('#59b36a',xx,126,6,8),rect('#e35d8a',xx+1,124,4,3);
+ for(let xx=228;xx<312;xx+=5)rect(['#c94b3b','#3f8f7a','#e7b54a','#5a7cc9'][xx%4],xx,116+(xx%3),3,16);
+ if(closed){rect('#7b7f99',112,104,96,36);for(let yy=106;yy<140;yy+=3)rect('#5c6079',112,yy,96,1)}
+ rect('#4a4b6b',0,140,W,20);for(let xx=0;xx<W;xx+=16)rect('#3e3f5c',xx,140,1,20);rect('#6a6c8e',0,158,W,2);
+ rect('#20213a',0,160,W,20);for(let xx=(-(t/40)%24);xx<W;xx+=24)rect('#d8c66a',xx,169,10,2);
+ [52,268].forEach(a=>{x.fillStyle='#ffd36a18';x.beginPath();x.moveTo(a,92);x.lineTo(a-22,158);x.lineTo(a+22,158);x.fill();rect('#2a2b48',a,92,2,58);rect('#ffe08a',a-2,90,6,3)});
+}
+const walkers=[];let spawnAcc=0;
+const SHIRT=['#e35d5d','#5d9ae3','#e3c35d','#5de39a','#b45de3','#e38f5d','#dfe3f0'],HAIR=['#2a1a10','#6b4423','#d9b26a','#111','#9a9aa8'],SKIN=['#f1c9a5','#d9a37a','#a8704a','#6e452a'];
+function spawn(){const dir=rnd()<.5?1:-1,lane=144+((rnd()*8)|0);
+ walkers.push({x:dir>0?-8:W+2,y:lane,dir,v:(14+rnd()*10)/1000,sh:SHIRT[(rnd()*7)|0],ha:HAIR[(rnd()*5)|0],sk:SKIN[(rnd()*4)|0],buy:!closed&&rnd()<Math.min(.55,cfg.quo*9+.05),st:0,tin:0})}
+function coin(txt,px,py,c){if(RM)return;const s=document.createElement('span');s.className='coin';s.textContent=txt;s.style.left=px/W*100+'%';s.style.top=py/H*100+'%';if(c)s.style.color=c;fx.append(s);setTimeout(()=>s.remove(),1400)}
+let last=0;
+function frame(t){const dt=Math.min(60,t-(last||t));last=t;
+ if(!RM){spawnAcc+=dt*Math.min(2.6,.4+cfg.pas/(cur==='web'?60:1000))/1000;while(spawnAcc>1){spawnAcc--;spawn()}}
+ scene(t);
+ walkers.sort((a,b)=>a.y-b.y);
+ for(let i=walkers.length-1;i>=0;i--){const w=walkers[i];
+  if(w.st===0){w.x+=w.dir*w.v*dt;if(w.buy&&Math.abs(w.x-160)<1.5){w.st=1;w.tin=t}}
+  else if(w.st===1){if(w.y>138)w.y-=dt*.02;else{w.st=2;w.tin=t}}
+  else if(w.st===2){if(t-w.tin>1200){w.st=3;if(run)coin('+'+eur(cfg.bon,cfg.bon<20?2:0),163,120)}}
+  else if(w.st===3){w.y+=dt*.02;if(w.y>=146){w.st=0;w.buy=false}}
+  if(w.x<-12||w.x>W+12){walkers.splice(i,1);continue}
+  if(w.st!==2)person(w.x,w.y-14,w.sh,w.ha,w.sk,((t/160)|0)%2&&w.st!==1)}
+ if(run)step(dt);
+ if(!RM||run)requestAnimationFrame(frame);
+}
+
+/* ---------- Durchlauf ---------- */
+let run=false,day=0,acc=0,mRev=0,cum=0,pts=[],id=1,g=.025;
+const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'],start=new Date();start.setMonth(start.getMonth()+2);
+const mName=m=>{const d=new Date(start.getFullYear(),start.getMonth()+m-1,1);return MON[d.getMonth()]+' '+d.getFullYear()};
+function log(h){const tm=$('term');tm.insertAdjacentHTML('beforeend','<br>'+h);while(tm.childNodes.length>40)tm.removeChild(tm.firstChild);tm.scrollTop=tm.scrollHeight}
+function agent(k){const p=P[cur],n=NAMES[(rnd()*NAMES.length)|0],s=p.seg[(rnd()*p.seg.length)|0],no='#'+String(id++).padStart(3,'0');
+ return k?`${no} ${n} · ${s} → <span class="y">kauft ${p.buy[(rnd()*p.buy.length)|0]} · ${eur(cfg.bon*uni(.8,1.2),cfg.bon<20?2:0)}</span>`:`<span class="n">${no} ${n} · ${s} → ${NOPE[(rnd()*NOPE.length)|0]}</span>`}
+function reset(){closed=false;$('stamp').className='stamp';$('hDay').innerHTML='Bereit · <b>'+mName(1)+'</b>';$('hRev').textContent='0 €';$('hCum').textContent='0 €';pts=[];chart()}
+function begin(){if(run)return;read();reset();seed=Date.now()>>>0;run=true;$('go').disabled=true;day=0;acc=0;mRev=0;cum=-cfg.inv;pts=[cum];id=1;
+ $('term').innerHTML='<span class="t">$ /founder-kunden</span><br>Starte Käufer-Agenten für <b>'+P[cur].sign+'</b> …';
+ Object.values(sl).forEach(e=>e.disabled=true);
+ if(RM){while(run)step(120)}else requestAnimationFrame(frame)}
+function step(dt){acc+=dt;const DAY=95;
+ while(acc>=DAY&&run){acc-=DAY;day++;const m=Math.ceil(day/26),r=dayRev(cfg,m,g);mRev+=r.rev;
+  $('hDay').innerHTML=`Monat ${m} · Tag ${((day-1)%26)+1} · <b>${mName(m)}</b>`;$('hRev').textContent=eur(r.rev);
+  if(day%2===0){log(agent(true));if(rnd()<.6)log(agent(false))}
+  if(day%26===0){cum+=mRev*(1-cfg.we)-cfg.fix;pts.push(cum);mRev=0;$('hCum').textContent=eur(cum);$('hCum').style.color=cum>=0?'var(--win)':'var(--loss)';chart();
+   log(`<span class="t">— ${mName(m)} abgeschlossen: Ergebnis ${eur(cum)}</span>`);
+   if(m===12)finish()}}}
+function finish(){run=false;$('go').disabled=false;Object.values(sl).forEach(e=>e.disabled=false);
+ const ok=cum>0,s=$('stamp');closed=!ok;s.textContent=ok?'PROFITABEL':'ZU VERMIETEN';s.style.color=ok?'var(--win)':'var(--loss)';s.className='stamp on';
+ if(RM)scene(0);else requestAnimationFrame(frame);scenarios()}
+function chart(){const s=$('svg'),Wd=s.clientWidth||300,Hd=s.clientHeight||170;
+ const all=pts.length?pts:[0],lo=Math.min(0,...all,-1),hi=Math.max(0,...all,1),Y=v=>8+(hi-v)/(hi-lo)*(Hd-28),X=i=>32+i/12*(Wd-40);
+ const path=all.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join('');
+ const end=all[all.length-1],c=end>=0?'#5fe08a':'#ff6464';
+ s.innerHTML=`<line x1="32" x2="${Wd-8}" y1="${Y(0)}" y2="${Y(0)}" stroke="#a3a7d6" stroke-dasharray="3 4"/><text x="0" y="${Y(0)+4}" fill="#a3a7d6" font-size="11">0 €</text>
+ ${pts.length?`<path d="${path}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${X(all.length-1)}" cy="${Y(end)}" r="4" fill="${c}"/>`:''}
+ <text x="32" y="${Hd-4}" fill="#a3a7d6" font-size="11">Start</text><text x="${Wd-8}" y="${Hd-4}" fill="#a3a7d6" font-size="11" text-anchor="end">Monat 12</text>`}
+const ro=new ResizeObserver(chart);ro.observe($('fig'));
+function scenarios(){const res=monteCarlo(100),pos=res.filter(r=>r.cum>0).length,gr=$('g100');
+ const order=[...res].sort((a,b)=>b.cum-a.cum);gr.innerHTML='<i></i>'.repeat(100);
+ order.forEach((r,i)=>setTimeout(()=>gr.children[i].className=r.cum>0?'p':'l',RM?0:i*18));
+ const cums=res.map(r=>r.cum).sort((a,b)=>a-b),bes=res.filter(r=>r.be).map(r=>r.be).sort((a,b)=>a-b);
+ const sens={'Kaufquote':res.map(r=>r.c.quo),'Passanten':res.map(r=>r.c.pas),'Preis / Bon':res.map(r=>r.c.bon),'Fixkosten':res.map(r=>r.c.fix),'Wareneinsatz':res.map(r=>r.c.we)};
+ const top=Object.entries(sens).map(([k,v])=>[k,corr(v,res.map(r=>r.cum))]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
+ $('cnt').textContent=pos+'/100';
+ const [vt,vc]=pos>=60?['PROFITABEL','var(--win)']:pos>=35?['ANPASSEN','var(--warm)']:['NICHT GRÜNDEN (so)','var(--loss)'];
+ $('verd').textContent=vt;$('verd').style.color=vc;
+ const st=$('stats').children;st[0].lastChild.textContent=pos+' von 100';st[1].lastChild.textContent=eur(cums[50]);
+ st[2].lastChild.textContent=bes.length?'Monat '+bes[(bes.length/2)|0]:'nicht in 12 Mon.';st[3].lastChild.textContent=top[0];
+ log(`<span class="t">$ /founder-szenario → ${pos}/100 profitabel · ${vt}</span>`)}
+$('go').onclick=begin;
+$('g100').innerHTML='<i></i>'.repeat(100);
+
+/* ---------- Skills ---------- */
+const SK=[['founder-start','Coach','Fragt deine Idee ab, legt den Steckbrief an und führt durch alle Schritte.','#ffbf5a'],
+ ['founder-markt','Marktanalyst','Zielgruppen, Marktgröße von unten gerechnet, Konkurrenz, Passanten pro Stunde.','#5d9ae3'],
+ ['founder-kunden','Käufer-Agenten','20–100 Personas entscheiden einzeln: kaufen oder vorbeigehen – und warum.','#5de39a'],
+ ['founder-finanzen','Finanzchef','Kosten, Deckungsbeitrag, Break-even in Kunden pro Tag, Kapitalbedarf.','#e3c35d'],
+ ['founder-szenario','Simulator','100 Zufalls-Zukünfte per Python-Skript, mit wichtigster Stellschraube.','#b45de3'],
+ ['founder-investor','Konträre Investorin','Sieben harte Fragen: Geheimnis, Vorsprung, Timing, Monopol, Vertrieb.','#dfe3f0'],
+ ['founder-marketing','Marketingleiterin','Positionierung, drei Kanäle, Budget und ein Plan für die ersten 100 Kunden.','#e35d8a'],
+ ['founder-vorstand','Vorstand','Fünf Rollen streiten, stimmen ab und geben Auflagen: Go, Anpassen oder No-Go.','#e38f5d'],
+ ['founder-launch','Launch-Planer','Rückwärtsplan bis zur Eröffnung und die ersten 30 Tage mit Messpunkten.','#5de3d6'],
+ ['founder-businessplan','Schreiber','Alles auf einer Seite – oder ausführlich für Bank und Gründungszuschuss.','#a3a7d6'],
+ ['founder-pitch','Pitch-Coach','60-Sekunden-Pitch, zehn Folien, harte Fragen und ein Kurzvideo-Skript.','#e35d5d']];
+$('skl').innerHTML=SK.map(([n,r,d],i)=>`<article class="sk"><canvas width="16" height="16" data-i="${i}"></canvas><div><h3>${r}</h3><code>${n}</code><p>${d}</p></div></article>`).join('');
+const keep=x;document.querySelectorAll('.sk canvas').forEach(c=>{const s=SK[c.dataset.i];const ctx=c.getContext('2d');
+ x=ctx;person(5,1,s[3],HAIR[c.dataset.i%5],SKIN[c.dataset.i%4],0,1);x=keep});
+$('dl').innerHTML=['founder-skills-alle',...SK.map(s=>s[0])].map(n=>`<a href="zips/${n}.zip">${n==='founder-skills-alle'?'Alle 11 (ZIP)':n}</a>`).join(' · ');
+document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Kopiert'}catch(e){b.textContent='Markieren & kopieren'}setTimeout(()=>b.textContent='Kopieren',1600)});
+
+setPreset('baeckerei');
+if(RM)scene(0);else requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

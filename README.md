@@ -35,3 +35,8 @@ Eine Vorlage, vier Branchen (Bau, Gastro, Hotel, Beauty). Per Link personalisier
 Parameter: `n`, `name`, `ort`, `tel`, `str`, `farbe` (Hex ohne #), `von`. Fotos: Unsplash.
 
 Live: https://noahhoppert596-sudo.github.io/Strada-banana-/demo/
+
+## Founder Sim + 11 Founder-Skills
+Pixel-Simulation: Geschäftsidee (Bäckerei, Café, Friseur, Webdesign) 12 Monate durchspielen, danach 100 Zufalls-Szenarien mit Ampel. Dazu 11 Claude-Skills (Coach, Markt, Käufer-Agenten, Finanzen, Szenario-Skript, Investor, Marketing, Vorstand, Launch, Businessplan, Pitch) in `founder/skills/`, ZIPs in `founder/zips/`.
+
+Live: https://noahhoppert596-sudo.github.io/Strada-banana-/founder/
