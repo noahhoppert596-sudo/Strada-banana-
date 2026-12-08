@@ -41,3 +41,8 @@ python3 founder/skills/founder-szenario/scripts/simulation.py founder/beispiel-s
 ```
 
 Keine Rechts-, Steuer- oder Finanzberatung.
+
+## Im Repo aktiv
+
+Eine Kopie liegt in `.claude/skills/` – jede Claude-Code-Sitzung (lokal oder in der Cloud) in diesem Repo lädt die Skills automatisch.
+Wenn du einen Skill in `founder/skills/` änderst, kopiere ihn danach neu: `cp -r founder/skills/* .claude/skills/`
