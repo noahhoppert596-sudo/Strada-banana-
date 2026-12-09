@@ -905,16 +905,28 @@ function parse(){
     return{raw:r,text:txt.replace(/\*/g,''),words,fixed,auto:ap.scene,comp:ap.comp,lab:ap.lab,scene:sc,start:0}});
   timing();renderTL()}
 function timing(){
-  const L=S.lines,n=L.length;if(!n)return;const total=S.dur||Math.max(12,n*2.8+S.intro+1);
+  const L=S.lines,n=L.length;if(!n){updStat();return}const total=S.dur||Math.max(12,n*2.8+S.intro+1);
   if(S.mode==='manual'){for(let i=0;i<n;i++)L[i].start=L[i].fixed??S.manual[i]??NaN;
     for(let i=0;i<n;i++)if(isNaN(L[i].start)){const a=i?L[i-1].start:S.intro;let j=i;while(j<n&&isNaN(L[j].start))j++;const b=j<n?L[j].start:total-.5;for(let q=i;q<j;q++)L[q].start=a+(b-a)*(q-i+(i?1:0))/(j-i+(i?1:0))}}
-  else if(S.mode!=='even'&&S.asr&&S.asr.length&&(S.asrUsed=alignTimes(L.map(l=>l.words.map(w=>w.t)),S.asr))){const r=S.asrUsed;L.forEach((l,i)=>{l.start=l.fixed??Math.max(0,r[i].start-.08);l.words.forEach((w,k)=>w.at=r[i].at[k]);l.hit=r[i].hit/r[i].n})}
+  else if(S.mode!=='even'&&(S.feat||(S.asr&&S.asr.length))){
+    const Wd=L.map(l=>l.words.map(w=>w.t));const r=S.asr&&S.asr.length?alignTimes(Wd,S.asr):null;
+    const anc=L.map((l,i)=>l.fixed!=null?l.fixed:(r&&r[i].hit/r[i].n>=.5?r[i].start:null));S.anchors=L.filter((l,i)=>l.fixed==null&&anc[i]!=null).length;
+    const st=S.feat?fitTiming(Wd,S.feat,anc):r.map(x=>x.start);S.asrUsed=r||{audio:1};
+    const syT=Wd.reduce((a,l)=>a+l.reduce((b,w)=>b+sylls(w),0),0),rate=S.feat?(S.feat.vEnd-S.feat.vStart)/Math.max(1,syT):.28;
+    L.forEach((l,i)=>{l.start=Math.max(0,st[i]-.05);l.hit=r?r[i].hit/r[i].n:null;const next=i<L.length-1?st[i+1]:Math.min(total,st[i]+5);
+      if(r&&l.hit>=.5){const sh=st[i]-r[i].start;l.words.forEach((w,k)=>w.at=Math.min(next-.05,r[i].at[k]+sh))}
+      else{const sy=l.words.map(w=>sylls(w.t)),tot=sy.reduce((a,b)=>a+b,0),span=Math.min(next-st[i],tot*rate*1.25)*.92;let ac=0;l.words.forEach((w,k)=>{w.at=st[i]+span*ac/tot;ac+=sy[k]})}})}
   else{S.asrUsed=null;const w=L.map(l=>l.words.length+2),sw=w.reduce((a,b)=>a+b,0);let t=S.intro;const span=Math.max(1,total-S.intro-.6);for(let i=0;i<n;i++){L[i].start=L[i].fixed??t;t+=span*w[i]/sw}}
   if(S.mode==='manual'||!S.asrUsed){S.asrUsed=S.mode==='manual'?null:S.asrUsed;L.forEach(l=>{l.hit=null;l.words.forEach(w=>delete w.at)})}
   if(S.off)L.forEach(l=>{l.start=Math.max(0,l.start+S.off);l.words.forEach(w=>{if(w.at!=null)w.at+=S.off})});updStat()}
 function updStat(){const el=$('#tstat');if(!el)return;let h,cl='';const L=S.lines;
-  if(S.asrBusy)h='⏳ Timing wird gerade aus deinem Song erkannt – du kannst schon weitermachen.';
-  else if(S.asrUsed&&S.mode!=='manual'){const ok=L.filter(l=>l.hit>=.5).length;h='✓ <b>Timing automatisch erkannt</b> – '+ok+' von '+L.length+' Zeilen sicher im Gesang gefunden.'+(ok<L.length?' Zeilen mit ○ wurden dazwischen eingepasst.':'');cl='ok'}
+  const bpm=S.feat?' · '+Math.round(S.feat.bpm)+' BPM':'';
+  if(S.asrBusy&&!S.feat)h='⏳ Dein Song wird analysiert …';
+  else if(!L.length&&S.feat){h='✓ Song analysiert'+bpm+' – füg jetzt deinen Text ein, Timing und Bilder kommen automatisch.';cl='ok'}
+  else if(S.asrUsed&&S.mode!=='manual'){const ok=S.anchors||0;cl='ok';
+    h=S.asrBusy?'✓ <b>Timing automatisch nach Gesang &amp; Beat gesetzt</b>'+bpm+' – die Spracherkennung macht es gleich noch genauer …'
+     :ok?'✓ <b>Timing automatisch</b>'+bpm+' – '+ok+' von '+L.length+' Zeilen direkt im Gesang wiedererkannt (●), der Rest nach Rhythmus und Gesangseinsätzen eingepasst.'
+     :'✓ <b>Timing automatisch nach Gesangseinsätzen und Beat</b>'+bpm+'.'}
   else if(S.mode==='manual')h='✎ Timing von Hand gesetzt.';
   else if(S.asrFailed)h='Automatische Erkennung hier nicht verfügbar – Zeilen sind gleichmäßig verteilt.';
   else if(hasAudio()&&S.beat)h='Beat ohne Gesang – Zeilen sind gleichmäßig verteilt.';
@@ -958,19 +970,76 @@ function loop(now){const dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;if(clock
   requestAnimationFrame(loop)}
 
 /* ============ audio loading ============ */
-function setAudio(url,name,info,file){pause();S.beat=!file;if(file)startAsr(file);else{asrJob++;S.asr=null;S.asrBusy=false;$('#asr').classList.remove('on')}audio.src=url;audio.load();audio.onloadedmetadata=()=>{S.dur=audio.duration;if(!$('#title').value&&name){$('#title').value=name;S.title=name}
+function setAudio(url,name,info,file){pause();S.beat=!file;if(!file)S.feat=null;if(file)startAsr(file);else{asrJob++;S.asr=null;S.asrBusy=false;$('#asr').classList.remove('on')}audio.src=url;audio.load();audio.onloadedmetadata=()=>{S.dur=audio.duration;if(!$('#title').value&&name){$('#title').value=name;S.title=name}
   $('#audInfo').innerHTML='🎵 <b>'+(name||'Song')+'</b> · '+fmtS(audio.duration)+(info?' · '+info:'');$('#audInfo').classList.add('on');timing();renderTL();seekTo(0)}}
 $('#file').onchange=e=>{const f=e.target.files[0];if(f)setAudio(URL.createObjectURL(f),f.name.replace(/\.[^.]+$/,''),'',f)};
 const drop=$('#drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('on')}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('audio'))setAudio(URL.createObjectURL(f),f.name.replace(/\.[^.]+$/,''),'',f);else toast('Bitte eine Audiodatei ablegen')});
+
+/* ============ Song-Analyse: Stimme, Beat, Zeilen-Timing (für jeden Song) ============ */
+function fftR(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,xr=re[q]*cr-im[q]*ci,xi=re[q]*ci+im[q]*cr;re[q]=re[p]-xr;im[q]=im[p]-xi;re[p]+=xr;im[p]+=xi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}}
+// L,R: Float32Array (16 kHz). Liefert: Stimme (Mitte, gefiltert) als Audio + Kurven je 20 ms
+function analyzeSong(L,R,sr){
+  const N=1024,H=320,win=new Float32Array(N);for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/N);
+  const frames=Math.max(1,Math.floor((L.length-N)/H)),out=new Float32Array(L.length+N),nrm=new Float32Array(L.length+N);
+  const voc=new Float32Array(frames),mix=new Float32Array(frames),flux=new Float32Array(frames);
+  const ar=new Float32Array(N),ai=new Float32Array(N),br=new Float32Array(N),bi=new Float32Array(N),prev=new Float32Array(N/2);
+  const kLo=Math.floor(250/sr*N),kHi=Math.ceil(3500/sr*N),kB=Math.ceil(150/sr*N);
+  for(let f=0;f<frames;f++){const o=f*H;for(let i=0;i<N;i++){ar[i]=L[o+i]*win[i];ai[i]=0;br[i]=R[o+i]*win[i];bi[i]=0}fftR(ar,ai);fftR(br,bi);
+    let ve=0,me=0,fl=0;
+    for(let k=0;k<=N/2;k++){const a2=ar[k]*ar[k]+ai[k]*ai[k],b2=br[k]*br[k]+bi[k]*bi[k],cr=ar[k]*br[k]+ai[k]*bi[k],ci=ai[k]*br[k]-ar[k]*bi[k];
+      const sim=2*Math.sqrt(cr*cr+ci*ci)/(a2+b2+1e-12),g=k>=kB?sim*sim*sim*sim:0,inV=k>=kLo&&k<=kHi;
+      const cR=(ar[k]+br[k])/2*g,cI=(ai[k]+bi[k])/2*g;ar[k]=cR;ai[k]=cI;if(k>0&&k<N/2){ar[N-k]=cR;ai[N-k]=-cI}
+      if(inV)ve+=cR*cR+cI*cI;const m=(a2+b2)/2;me+=m;if(k<N/2){const mag=Math.sqrt(m);if(k<kB*4){const d=mag-prev[k];if(d>0)fl+=d}prev[k]=mag}}
+    voc[f]=ve;mix[f]=me;flux[f]=fl;
+    for(let k=0;k<N;k++)ai[k]=-ai[k];fftR(ar,ai);for(let i=0;i<N;i++){out[o+i]+=ar[i]/N*win[i];nrm[o+i]+=win[i]*win[i]}}
+  const center=new Float32Array(L.length);let mx=0;for(let i=0;i<L.length;i++){const v=out[i]/Math.max(nrm[i],1e-3);center[i]=v;const a=Math.abs(v);if(a>mx)mx=a}if(mx)for(let i=0;i<L.length;i++)center[i]/=mx;
+  const hop=H/sr,db=a=>{const r=new Float32Array(a.length);for(let i=0;i<a.length;i++)r[i]=10*Math.log10(a[i]+1e-10);return r};
+  // Stimme: geglättete Lautstärke + Einsatz-Stärke (Anstieg)
+  const vd=db(voc),sm=new Float32Array(frames);for(let i=0;i<frames;i++){let s=0,c=0;for(let j=-4;j<=4;j++){const q=i+j;if(q>=0&&q<frames){s+=vd[q];c++}}sm[i]=s/c}
+  const sorted=[...sm].sort((a,b)=>a-b),lo=sorted[Math.floor(frames*.1)],hi=sorted[Math.floor(frames*.9)],act=new Float32Array(frames),ons=new Float32Array(frames);
+  for(let i=0;i<frames;i++)act[i]=clamp((sm[i]-lo)/Math.max(1,hi-lo),0,1);
+  for(let i=0;i<frames;i++){let a=0,b=0;for(let j=1;j<=10;j++){a+=sm[Math.min(frames-1,i+j-1)];b+=sm[Math.max(0,i-j)]}ons[i]=Math.max(0,(a-b)/10)/Math.max(1,hi-lo)}
+  // Beat: Autokorrelation des Onset-Signals (60–180 BPM)
+  const fx=new Float32Array(frames);let fm=0;for(let i=0;i<frames;i++)fm+=flux[i];fm/=frames;for(let i=0;i<frames;i++)fx[i]=Math.max(0,flux[i]-fm);
+  let bestL=0,bestV=-1;const lMin=Math.round(60/180/hop),lMax=Math.round(60/60/hop);for(let l=lMin;l<=lMax;l++){let s=0;for(let i=0;i+l<frames;i++)s+=fx[i]*fx[i+l];s/=(frames-l);const bpm=60/(l*hop),w=Math.exp(-Math.pow(Math.log2(bpm/110),2)*1.5);if(s*w>bestV){bestV=s*w;bestL=l}}
+  let ph=0,pv=-1;for(let p=0;p<bestL;p++){let s=0;for(let i=p;i<frames;i+=bestL)s+=fx[i];if(s>pv){pv=s;ph=p}}
+  const period=bestL*hop,beats=[];for(let t=ph*hop;t<frames*hop;t+=period)beats.push(t);
+  // Gesangsbereich
+  let vStart=0,vEnd=frames*hop;for(let i=0;i<frames;i++){let ok=true;for(let j=0;j<25&&i+j<frames;j++)if(act[i+j]<.35){ok=false;break}if(ok){vStart=i*hop;break}}
+  for(let i=frames-1;i>0;i--){if(act[i]>.35){vEnd=(i+1)*hop;break}}
+  return{center,hop,act,ons,beats,bpm:60/period,vStart,vEnd,dur:L.length/sr}}
+
+const sylls=w=>Math.max(1,(w.toLowerCase().match(/[aeiouyäöü]+/g)||[]).length);
+// Zeilen-Startzeiten: Silben-Rhythmus + Gesangseinsätze + Beat-Raster + (optional) sichere Anker aus der Spracherkennung
+function fitTiming(lines,F,anchors){
+  const n=lines.length;if(!n)return[];const s=lines.map(l=>l.reduce((a,w)=>a+sylls(w),0)),S=s.reduce((a,b)=>a+b,0);
+  const v0=F.vStart,v1=Math.max(F.vEnd,v0+n*.8),rate=(v1-v0)/S;
+  const cand=[];const half=F.beats.length>4?(F.beats[1]-F.beats[0])/2:.25;const g0=F.beats.length?F.beats[0]%half:0;
+  for(let t=g0;t<F.dur;t+=half)if(t>=v0-1.5&&t<=v1)cand.push(t);if(cand.length<n*2){cand.length=0;for(let t=v0;t<v1;t+=.1)cand.push(t)}
+  const str=cand.map(t=>{const i=Math.round(t/F.hop);let m=0;for(let j=-4;j<=4;j++){const q=i+j;if(q>=0&&q<F.ons.length)m=Math.max(m,F.ons[q])}return m});
+  const m=cand.length,INF=1e18,D=new Float64Array(n*m).fill(INF),B=new Int32Array(n*m).fill(-1);
+  const anc=(i,t)=>{const a=anchors&&anchors[i];if(a==null)return 0;const d=(t-a)/.35;return Math.min(40,d*d)*3};
+  for(let j=0;j<m;j++){const d=(cand[j]-v0)/Math.max(1.5,s[0]*rate);D[j]=d*d*.6-str[j]*2+anc(0,cand[j])}
+  for(let i=1;i<n;i++){const e=Math.max(.6,s[i-1]*rate);for(let j=0;j<m;j++){const tj=cand[j];let best=INF,bk=-1;
+      for(let k=j-1;k>=0;k--){const dt=tj-cand[k];if(dt<.35)continue;if(dt>e*3.2+2)break;const pv=D[(i-1)*m+k];if(pv>=INF)continue;const r=(dt-e)/e,c=pv+r*r*1.2;if(c<best){best=c;bk=k}}
+      if(bk>=0){D[i*m+j]=best-str[j]*2+anc(i,tj);B[i*m+j]=bk}}}
+  let bj=-1,bv=INF;const eL=Math.max(.6,s[n-1]*rate);for(let j=0;j<m;j++){const v=D[(n-1)*m+j];if(v>=INF)continue;const r=(v1-cand[j]-eL)/Math.max(eL,1),c=v+r*r*.5;if(c<bv){bv=c;bj=j}}
+  if(bj<0){const st=[];let t=v0;for(let i=0;i<n;i++){st.push(t);t+=s[i]*rate}return st}
+  const st=new Array(n);for(let i=n-1;i>=0;i--){st[i]=cand[bj];bj=B[i*m+bj]}return st}
 
 /* ============ automatische Erkennung (Whisper im Browser) ============ */
 let asrW=null,asrJob=0,asrTick=0;
 function showAsr(t,p,h){$('#asr').classList.add('on');$('#asrT').textContent=t;$('#asrP').textContent=p==null?'':Math.round(p*100)+' %';$('#asrBar').style.width=((p||0)*100)+'%';$('#asrH').textContent=h||''}
 async function startAsr(file){const job=++asrJob;S.asr=null;S.asrFailed=false;S.asrBusy=true;showAsr('Song wird vorbereitet…',0,'Text und Timing werden automatisch aus dem Gesang erkannt.');updStat();
   try{const ab=await file.arrayBuffer();const buf=await new OfflineAudioContext(1,1,16000).decodeAudioData(ab);
-    const oc=new OfflineAudioContext(1,Math.ceil(buf.duration*16000),16000),src=oc.createBufferSource();src.buffer=buf;const hp=oc.createBiquadFilter();hp.type='highpass';hp.frequency.value=180;const lp=oc.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4500;src.connect(hp);hp.connect(lp);lp.connect(oc.destination);src.start();
-    const d=new Float32Array((await oc.startRendering()).getChannelData(0));let mx=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>mx)mx=v}if(mx)for(let i=0;i<d.length;i++)d[i]/=mx;
+    const oc=new OfflineAudioContext(2,Math.ceil(buf.duration*16000),16000),src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();
+    const rb=await oc.startRendering(),Lc=rb.getChannelData(0),Rc=rb.numberOfChannels>1?rb.getChannelData(1):Lc;
+    showAsr('Gesang & Beat werden analysiert…',.05,'');await new Promise(r=>setTimeout(r,40));
+    const F=analyzeSong(Lc,Rc,16000);if(job!==asrJob)return;S.feat=F;S.bpm=Math.round(F.bpm);timing();renderTL();
+    showAsr('✓ Timing steht – Text wird jetzt erkannt…',.1,'Das Timing ist schon gesetzt. Die Spracherkennung macht es gleich noch genauer.');
+    const d=F.center;
     if(job!==asrJob)return;
     const files={},onMsg=e=>{const m=e.data;if(job!==asrJob)return;
       if(m.t==='dl'){files[m.file]=[m.loaded||0,m.total||0];let a=0,b=0;for(const k in files){a+=files[k][0];b+=files[k][1]}showAsr('Spracherkennung wird geladen…',b?a/b*.25:0,'Nur beim ersten Mal ('+Math.max(1,Math.round(b/1048576))+' MB), danach geht es schneller.')}
@@ -988,9 +1057,11 @@ async function startAsr(file){const job=++asrJob;S.asr=null;S.asrFailed=false;S.
 function asrFail(job,msg){if(job!==asrJob)return;console.warn('ASR',msg);S.asrBusy=false;S.asrFailed=true;showAsr('Automatische Erkennung hier nicht möglich',null,'Füg deinen Text ein – die Zeilen werden gleichmäßig verteilt. Auf der fertigen Website funktioniert die Erkennung.');try{asrW&&asrW.terminate()}catch(_){}asrW=null;updStat()}
 function linesFromAsr(ws){const out=[];let cur=[];ws.forEach((w,i)=>{const pv=ws[i-1];if(cur.length&&((w.t-(pv.e||pv.t))>.55||cur.length>=8||(/[.!?,]$/.test(pv.w)&&cur.length>=3))){out.push(cur);cur=[]}cur.push(w.w)});if(cur.length)out.push(cur);
   return out.map(l=>{const s=l.join(' ').replace(/\s+'/g,"'").replace(/[.,;:]+$/,'');return s.charAt(0).toUpperCase()+s.slice(1)}).join('\n')}
-function asrDone(words){S.asrBusy=false;S.asr=words;S.mode='auto';
-  if(!words.length){showAsr('Kein Gesang erkannt',1,'Instrumental? Dann füg deinen Text ein – die Zeilen werden gleichmäßig verteilt.');S.asr=null;timing();renderTL();return}
-  const cur=$('#lyr').value.trim();if(!cur||cur===DEMO.trim()){$('#lyr').value=linesFromAsr(words);showAsr('✓ Text & Timing erkannt',1,'Der Text steht jetzt in Schritt „Text“. Tippfehler einfach korrigieren – das Timing bleibt automatisch.');toast('Text & Timing automatisch erkannt ✓',3500)}
+function cleanAsr(ws){const out=[];for(let i=0;i<ws.length;){let j=i;while(j+1<ws.length&&Math.abs(ws[j+1].t-ws[i].t)<.02)j++;if(j-i<2)for(let k=i;k<=j;k++)out.push(ws[k]);i=j+1}return out}
+function asrDone(words){S.asrBusy=false;words=cleanAsr(words);S.asr=words;S.mode='auto';const span=S.feat?Math.max(5,S.feat.vEnd-S.feat.vStart):Math.max(5,S.dur||30),good=words.length>=span*.8;
+  const cur=$('#lyr').value.trim(),empty=!cur||cur===DEMO.trim();
+  if(!good&&empty){if(!words.length)S.asr=null;showAsr('Text nicht sicher verstanden',1,'Füg den Songtext ein (z. B. von Google oder Genius kopieren) – Timing und Bilder passen sich automatisch an.');toast('Bitte Songtext einfügen – Timing kommt automatisch',4000);timing();renderTL();return}
+  if(empty){$('#lyr').value=linesFromAsr(words);showAsr('✓ Text & Timing erkannt',1,'Der Text steht jetzt in Schritt „Text“. Tippfehler einfach korrigieren – das Timing bleibt automatisch.');toast('Text & Timing automatisch erkannt ✓',3500)}
   else{showAsr('✓ Timing erkannt',1,'Dein Text wurde automatisch auf den Gesang gelegt.');toast('Timing automatisch an deinen Text angepasst ✓',3500)}
   parse()}
 
