@@ -8,7 +8,7 @@
 <meta name="description" content="Song hochladen, Text einfügen, fertiges Neon-Lyric-Video für TikTok, Reels und Shorts exportieren.">
 <!-- EDIT: Stripe-Link, Kontakt-Mail und Impressum unten im CONFIG-Block bzw. im Footer anpassen (Suche nach "EDIT") -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07060b;--card:#110d19;--card2:#171222;--line:rgba(255,255,255,.08);--tx:#f3eefc;--mu:#9a90ad;--pink:#ff4fa3;--cyan:#53e0ff;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -269,7 +269,7 @@ footer a:hover{color:var(--tx)}
         </div>
       </div>
 
-      <div class="panel" data-tpl="lyric kinetic">
+      <div class="panel" data-tpl="lyric kinetic phone">
         <h3><i></i>Text</h3>
         <label class="f">Songtext – eine Zeile = eine Szene</label>
         <textarea class="in" id="lyr" placeholder="Leer lassen – nach dem Hochladen wird dein Text automatisch erkannt.&#10;&#10;Oder hier selbst einfügen, eine Zeile pro Bild:&#10;Wieder *Nacht* in der Stadt&#10;Sie tanzt allein im *Regen*"></textarea>
@@ -277,10 +277,10 @@ footer a:hover{color:var(--tx)}
         <div class="row" style="margin-top:12px"><button class="btn g sm" id="demoBtn">Demo-Text einfügen</button></div>
       </div>
 
-      <div class="panel" data-tpl="lyric kinetic">
+      <div class="panel" data-tpl="lyric kinetic phone">
         <h3><i></i>Bilder &amp; Timing</h3>
         <div class="tstat" id="tstat"></div>
-        <div class="row" style="margin:4px 0 6px"><label class="f" style="margin:0">Bilder</label><select class="in" id="imgSt" style="width:auto;padding:7px 10px"><option value="film">KI-Bilder · Film-Look</option><option value="anime">KI-Bilder · Anime</option><option value="toon">KI-Bilder · 3D-Comic</option><option value="dream">KI-Bilder · Traum / Surreal</option><option value="off">Neon-Zeichnungen (ohne KI)</option></select></div>
+        <div class="row" data-tpl="lyric" style="margin:4px 0 6px"><label class="f" style="margin:0">Bilder</label><select class="in" id="imgSt" style="width:auto;padding:7px 10px"><option value="film">KI-Bilder · Film-Look</option><option value="anime">KI-Bilder · Anime</option><option value="toon">KI-Bilder · 3D-Comic</option><option value="dream">KI-Bilder · Traum / Surreal</option><option value="off">Neon-Zeichnungen (ohne KI)</option></select></div>
         <div class="tstat" id="imgStat" style="display:none"></div>
         <p class="hint" style="margin:0 0 4px">Zu jeder Zeile erstellt die KI ein eigenes Bild, das zum Satz passt. Bis es fertig ist, läuft eine Neon-Szene. Zeile antippen = Vorschau springt hin.</p>
         <details class="fine"><summary>Feinschliff (optional)</summary>
@@ -923,7 +923,144 @@ TPL.ringe=(c,W,H,T,st,pal,au)=>{
   c.fillStyle='#fff';c.shadowColor=pal.a;c.shadowBlur=30;c.globalAlpha=done?1:.9;c.fillText(tt,cx,H*(W<H?.86:.92));c.shadowBlur=0;c.font='600 '+W*.03+'px Inter';c.fillStyle='rgba(255,255,255,.7)';c.fillText(done?'alle Ringe zerstört':'Ringe übrig',cx,H*(W<H?.86:.92)+W*.045);c.restore();
   songCard(c,W,H,st,A,H*(W<H?.06:.03));
   if(st===S)RING.prog=prog};
-const TPLS=[{k:'lyric',n:'Lyric-Video',d:'Neon-Szenen passend zum Text, Karaoke Wort für Wort'},{k:'countdown',n:'Countdown',d:'Zahl zählt runter bis zum Drop, Ringe tanzen zum Beat'},{k:'ringe',n:'Ring-Spiel',d:'Ball zerschlägt Ring für Ring, Sound wird klarer'},{k:'cover',n:'Cover-Player',d:'Dein Cover dreht sich, Spektrum + Fortschritt'},{k:'kinetic',n:'Wort für Wort',d:'Riesige Wörter im Takt deines Textes'}];
+/* ---- Handy-Story: jede Zeile = passender Handy-Bildschirm, Text Wort für Wort ---- */
+const PH={plan:new Map(),busy:new Set(),gen:0};
+const PH_TYPES='chat,notify,weather,pay,playlist,nav,checklist,compass,stopwatch,alarm,translate,voicemail,fitness,achievement,calendar,heart,sos,bank,search,call,contact,location,poster'.split(',');
+const PH_RULES=[['heart',/herz|heart|puls|bpm|atem|breath/],['call',/ruf|anruf|call|telefon|phone|klingel/],['location',/standort|wo bist|where are you|location|adresse|vor deiner t|bei dir|zuhause|home/],
+ ['nav',/fahr|auto|porsche|benz|lambo|maybach|coup|drive|road|straße|strasse|street|weg |route|km|meter/],['bank',/geld|money|cash|euro|€|million|reich|rich|bank|konto|pare/],['pay',/kauf|bezahl|pay|outfit|shop|gucci|prada|jacke|preis/],
+ ['weather',/sonne|regen|rain|sun|wetter|weather|kalt|cold|grad|hitze|schnee|snow|sommer|winter/],['stopwatch',/zeit|time|sekund|minute|stund|uhr|tick|warte|wait/],['alarm',/nacht|night|schlaf|sleep|wach|traum|dream|morgen|aufstehen/],
+ ['translate',/sprache|language|versteh|understand|sagen|say|worte|words/],['voicemail',/mama|papa|bruder|brother|sister|schwester|damals|erinner|remember|stimme|voice/],['fitness',/lauf|renn|run|block|kilometer|schritt|step|sport/],
+ ['achievement',/game|level|gewinn|win|erfolg|sieg|champion|best|blueprint|krone|king/],['calendar',/heute|morgen|tomorrow|today|montag|freitag|wochenende|weekend|tag |day|datum/],['sos',/hilf|help|save me|rette|notfall|emergency|fall/],
+ ['playlist',/song|lied|musik|music|hit|charts|album|radio|beat|track/],['search',/such|find|search|google|frag|warum|why|wie |how /],['chat',/schreib|text|nachricht|message|bist du|are you|hey|baby|du |you /],['checklist',/liste|list|plan|muss|need|brauch|todo|erst|dann/]];
+function phPickLocal(l,i,prev){const s=' '+l.text.toLowerCase()+' ';for(const [k,re] of PH_RULES)if(re.test(s)&&k!==prev)return k;const pool=['poster','chat','notify','search','playlist','contact','poster','calendar'];let k=pool[hash(l.text)%pool.length];if(k===prev)k=pool[(hash(l.text)+1)%pool.length];return k}
+async function phPlan(){const gen=++PH.gen;if(S.tpl!=='phone'||!S.lines.length)return;
+  const all=[];S.lines.forEach(l=>phSplit(l.words.map(w=>w.t)).forEach(g=>{const t=g.map(k=>l.words[k].t).join(' ').toLowerCase();if(!all.some(x=>x.text===t))all.push({text:t})}));
+  const todo=all.filter(l=>!PH.plan.has(l.text)&&!PH.busy.has(l.text));if(!todo.length)return;todo.forEach(l=>PH.busy.add(l.text));
+  const sys='You design smartphone screens for a TikTok lyric video. The lyrics are split into short phrases (each shown ~2 seconds). For EACH phrase choose ONE screen type whose app literally relates to the words of the line, and fill its fields with SHORT values (1-4 words) in the language of the lyrics. Types and fields: chat{name,msgs:[2 short earlier messages]}, notify{app,title}, weather{place,temp,cond}, pay{shop,item,amount}, playlist{title,items:[4 song titles]}, nav{street,dist}, checklist{title,items:[4]}, compass{}, stopwatch{}, alarm{time,label}, translate{from,to,tr: translation of the line}, voicemail{name,date}, fitness{km,kcal,time}, achievement{title,pct}, calendar{title,time,place}, heart{bpm}, sos{}, bank{balance,rows:[{name,amount}]}, search{sugg:[3]}, call{name}, contact{name,place}, location{place}, poster{}. Examples: car/driving -> nav, money -> bank or pay, "call me" -> call, "where are you"/alone -> location, heart -> heart, time -> stopwatch or alarm, night/sleep -> alarm, mother/brother/memories -> voicemail, "help/save me" -> sos, texting someone -> chat. Never the same type twice in a row, vary a lot. No real brand names. Reply ONLY with a JSON array of objects like {"n":1,"a":"weather","f":{"place":"Santorini","temp":"31°","cond":"sonnig"}} where n is the phrase number. Exactly one object per phrase, never merge or skip phrases.';
+  for(let i=0;i<todo.length;i+=30){const part=todo.slice(i,i+30);let arr=null;
+    try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);const url=CONFIG.IMG_PROXY?CONFIG.IMG_PROXY.replace(/\/$/,'')+'/text':'https://text.pollinations.ai/openai';
+      const r=await fetch(url,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:sys},{role:'user',content:(S.title?'Song: '+S.title+'\n':'')+part.map((l,j)=>(j+1)+'. '+l.text).join('\n')}]})});clearTimeout(to);
+      const j=await r.json(),m=j.choices[0].message.content.match(/\[[\s\S]*\]/);arr=JSON.parse(m[0])}catch(e){arr=null}
+    const byN={};if(Array.isArray(arr))arr.forEach((x,j)=>{if(x&&typeof x==='object')byN[x.n!=null?+x.n-1:j]=x});
+    let prev=null;part.forEach((l,j)=>{PH.busy.delete(l.text);const x=byN[j];const o=x&&PH_TYPES.includes(x.a)?{a:x.a,f:x.f&&typeof x.f==='object'?x.f:{}}:{a:phPickLocal(l,j,prev),f:{}};prev=o.a;PH.plan.set(l.text,o)})}
+  if(gen===PH.gen)renderTL()}
+// Zeile in kurze Häppchen (max. ~5 Wörter, an Kommas) teilen – jedes Häppchen bekommt einen eigenen Screen
+function phSplit(words){const out=[];let cur=[];const flush=()=>{if(cur.length)out.push(cur);cur=[]};
+  words.forEach((w,k)=>{cur.push(k);if(/[,;:!?.…]$/.test(w)&&cur.length>=2)flush()});flush();
+  const res=[];for(const g of out){if(g.length<=5){res.push(g);continue}const n=Math.ceil(g.length/4.5),sz=Math.ceil(g.length/n);for(let i=0;i<g.length;i+=sz)res.push(g.slice(i,i+sz))}
+  // zu kurze Reste an den Vorgänger hängen
+  for(let i=res.length-1;i>0;i--)if(res[i].length===1&&res[i-1].length<=4){res[i-1]=res[i-1].concat(res[i]);res.splice(i,1)}return res}
+function phPhrases(l,dur){const ks=phSplit(l.words.map(w=>w.t)),tt=l.words.map((w,k)=>phWT(l,k,dur));
+  return ks.map(g=>({text:g.map(k=>l.words[k].t).join(' ').toLowerCase(),start:g[0]?tt[g[0]]-.08:l.start,words:g.map(k=>({...l.words[k],at:tt[k]}))}))}
+function phFor(l,i){const p=PH.plan.get(l.text);if(p)return p;return{a:phPickLocal(l,i,null),f:{},local:1}}
+// Wortzeiten
+function phWT(l,k,dur){const w=l.words[k];if(w.at!=null)return w.at;const n=l.words.length,span=Math.min(dur*.8,Math.max(.5,n*.34));return l.start+k/n*span}
+// Text Wort für Wort: gesungen = hell, kommt noch = grau. mode 'type' = wird getippt
+function phLyric(c,l,T,dur,x,y,maxW,size,th,o={}){const n=l.words.length;c.font=(o.wt||800)+' '+size+'px Inter, system-ui, sans-serif';c.textBaseline='alphabetic';
+  const words=l.words.map(w=>o.lower===false?w.t:w.t.toLowerCase()),sp=c.measureText(' ').width,lh=size*1.18,rows=[[]];let rw=0;
+  words.forEach((w,k)=>{const ww=c.measureText(w).width;if(rows[rows.length-1].length&&rw+sp+ww>maxW){rows.push([]);rw=0}rows[rows.length-1].push({w,k,ww});rw+=(rw?sp:0)+ww});
+  let yy=y,caret=null;for(const row of rows){let xx=o.al==='center'?x-row.reduce((a,b)=>a+b.ww,0)/2-sp*(row.length-1)/2:x;
+    for(const it of row){const t0=phWT(l,it.k,dur),sung=T>=t0;
+      if(o.mode==='type'){if(!sung)continue;const t1=it.k+1<n?phWT(l,it.k+1,dur):t0+.3,ch=Math.max(1,Math.ceil(it.w.length*clamp((T-t0)/Math.max(.08,Math.min(.35,t1-t0)),0,1))),s=it.w.slice(0,ch);c.fillStyle=th.fg;c.fillText(s,xx,yy);caret=[xx+c.measureText(s).width+3,yy]}
+      else{const a=clamp((T-t0)/.12,0,1);c.fillStyle=th.mut;c.fillText(it.w,xx,yy);if(a>0){c.save();c.globalAlpha=a;c.fillStyle=it.acc?th.acc:th.fg;c.fillText(it.w,xx,yy);c.restore()}}
+      xx+=it.ww+sp}yy+=lh}
+  if(o.mode==='type'&&o.caret!==false){const cp=caret||[x,y];if(Math.floor(T*2.5)%2===0){c.fillStyle=th.acc;c.fillRect(cp[0],cp[1]-size*.85,Math.max(2,size*.07),size)}}
+  return yy-y}
+function rrect(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
+function ptx(c,s,x,y,size,col,wt=600,al='left',maxW){if(s&&typeof s==='object')s=s.name||s.title||Object.values(s)[0]||'';c.font=wt+' '+size+'px Inter, system-ui, sans-serif';c.fillStyle=col;c.textAlign=al;s=String(s==null?'':s);if(maxW)while(s.length>2&&c.measureText(s).width>maxW)s=s.slice(0,-2)+'…';c.fillText(s,x,y);c.textAlign='left'}
+function phStatus(c,o,clock){const {x0,u,th}=o;ptx(c,clock||o.clock,x0+u*8,u*6,u*3.2,th.fg,700);c.fillStyle=th.fg;for(let i=0;i<4;i++)c.fillRect(x0+u*76+i*u*1.4,u*6-u*(1+i*.5),u*.9,u*(1+i*.5));rrect(c,x0+u*83,u*3.6,u*6,u*2.8,u*.8,null,th.sub);c.fillStyle=th.fg;c.fillRect(x0+u*83.6,u*4.2,u*4.3,u*1.6);rrect(c,x0+u*38,u*2.6,u*24,u*4.6,u*2.3,'#000')}
+const PHS={};
+// Chat: Zeile wird ins Eingabefeld getippt, danach als Blase gesendet
+PHS.chat=(c,o)=>{const {x0,u,H,th,F,l,T,dur}=o,name=String(F.name||'❤'),sent=T>=phWT(l,l.words.length-1,dur)+.45;
+  c.fillStyle=o.pal.a;c.beginPath();c.arc(x0+u*50,u*15.6,u*4.6,0,TAU);c.fill();ptx(c,String(name).slice(0,1).toUpperCase(),x0+u*50,u*17.2,u*4,'#fff',700,'center');ptx(c,name+' ›',x0+u*50,u*25,u*2.8,th.fg,600,'center');
+  let y=u*40;(F.msgs||[]).slice(0,3).forEach(m=>{c.font='500 '+u*3.4+'px Inter';const w=Math.min(u*60,c.measureText(m).width+u*6);rrect(c,x0+u*6,y-u*4.6,w,u*7,u*3.5,th.card);ptx(c,m,x0+u*9,y,u*3.4,th.fg,500,'left',u*55);y+=u*10});
+  if(sent){c.font='500 '+u*3.6+'px Inter';const s=l.words.map(w=>w.t.toLowerCase()).join(' ');const lines=[];let cur='';for(const w of s.split(' ')){if(cur&&c.measureText(cur+' '+w).width>u*56){lines.push(cur);cur=w}else cur=cur?cur+' '+w:w}lines.push(cur);
+    const bw=Math.max(...lines.map(x=>c.measureText(x).width))+u*7,bh=lines.length*u*5+u*3,q=ease(clamp((T-phWT(l,l.words.length-1,dur)-.45)/.25,0,1));c.save();c.translate(0,(1-q)*u*8);c.globalAlpha=q;
+    rrect(c,x0+u*94-bw,y-u*4.6,bw,bh,u*3.5,o.pal.a);lines.forEach((x,i)=>ptx(c,x,x0+u*94-bw+u*3.5,y+i*u*5,u*3.6,'#fff',500));ptx(c,'zugestellt',x0+u*94,y+bh,u*2.4,th.sub,500,'right');c.restore()}
+  const iy=H-u*26;rrect(c,x0+u*14,iy,u*72,u*9,u*4.5,th.card,th.line);if(!sent)phLyric(c,l,T,dur,x0+u*18,iy+u*5.9,u*60,u*3.6,th,{mode:'type',wt:500});else ptx(c,'Nachricht',x0+u*18,iy+u*5.9,u*3.6,th.sub,500);
+  c.fillStyle=th.card;c.beginPath();c.arc(x0+u*8,iy+u*4.5,u*4,0,TAU);c.fill();ptx(c,'+',x0+u*8,iy+u*6,u*5,th.sub,400,'center');c.fillStyle=o.pal.a;c.beginPath();c.arc(x0+u*81,iy+u*4.5,u*3.2,0,TAU);c.fill();ptx(c,'↑',x0+u*81,iy+u*5.9,u*4,'#fff',700,'center');
+  // Tastatur
+  const ky=H-u*15,keys='qwertzuiop';for(let i=0;i<10;i++){const hit=!sent&&Math.floor(T*7+i*3)%10===i;rrect(c,x0+u*(2+i*9.6),ky,u*8.4,u*10,u*1.5,hit?th.sub:th.card)}};
+// Sperrbildschirm mit Mitteilung
+PHS.notify=(c,o)=>{const {x0,u,H,th,F,l,T,dur}=o;ptx(c,o.date,x0+u*50,u*24,u*3.4,th.sub,600,'center');ptx(c,o.clock,x0+u*50,u*42,u*19,th.fg,700,'center');
+  const y=u*80;rrect(c,x0+u*6,y,u*88,u*24,u*5,th.card);rrect(c,x0+u*10,y+u*4,u*6,u*6,u*1.6,o.pal.a);ptx(c,(F.app||'Nachrichten').toLowerCase(),x0+u*19,y+u*8.4,u*3,th.sub,600);ptx(c,'jetzt',x0+u*90,y+u*8.4,u*2.8,th.sub,500,'right');
+  ptx(c,F.title||o.name,x0+u*10,y+u*15,u*3.8,th.fg,700,'left',u*78);phLyric(c,l,T,dur,x0+u*10,y+u*20.5,u*78,u*3.6,th,{wt:500})};
+PHS.weather=(c,o)=>{const {x0,u,th,F}=o;ptx(c,'mein standort',x0+u*50,u*36,u*3,th.fg,600,'center');ptx(c,(F.place||'Zuhause').toLowerCase(),x0+u*50,u*43,u*6,th.fg,700,'center');ptx(c,F.temp||'31°',x0+u*52,u*62,u*20,th.fg,300,'center');ptx(c,F.cond||'klar',x0+u*50,u*70,u*3.6,th.fg,600,'center');
+  rrect(c,x0+u*6,u*78,u*88,u*24,u*5,th.card);for(let i=0;i<6;i++){const x=x0+u*(14+i*14.5);ptx(c,i?String((+(o.hr)+i)%24):'jetzt',x,u*85,u*2.8,th.fg,600,'center');o.sun(x,u*91.5,u*2);ptx(c,(parseInt(F.temp)||31)-(i>3?1:0)+'°',x,u*99,u*3,th.fg,600,'center')}};
+PHS.pay=(c,o)=>{const {x0,u,H,th,F}=o;c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,0,o.W,H);const y=H-u*80;rrect(c,x0+u*3,y,u*94,u*76,u*7,th.card);ptx(c,'bezahlen',x0+u*9,y+u*10,u*4.4,th.fg,700);
+  rrect(c,x0+u*9,y+u*16,u*82,u*13,u*3,th.bg);rrect(c,x0+u*12,y+u*19,u*12,u*7.6,u*1.4,'#222');ptx(c,'•••• '+(1000+hash(o.l.text)%8999),x0+u*28,y+u*24.5,u*3.2,th.fg,600);
+  ptx(c,(F.shop||'Store').toLowerCase(),x0+u*9,y+u*38,u*2.8,th.sub,600);ptx(c,F.item||o.l.text.toLowerCase(),x0+u*9,y+u*44,u*3.6,th.fg,600,'left',u*80);
+  ptx(c,'gesamt',x0+u*9,y+u*56,u*3.6,th.fg,700);ptx(c,F.amount||'1.240,00 €',x0+u*91,y+u*56,u*3.6,th.fg,700,'right');const ok=o.p>.7;
+  ptx(c,ok?'✓ bezahlt':'zum bezahlen doppelt klicken',x0+u*50,y+u*68,u*3.2,ok?'#34c759':o.pal.a,600,'center')};
+PHS.playlist=(c,o)=>{const {x0,u,th,F,p}=o;ptx(c,(F.title||'meine top 5').toLowerCase(),x0+u*7,u*44,u*5,th.fg,800);ptx(c,'top 100 · '+(S.artist||'playlist').toLowerCase(),x0+u*7,u*49,u*2.6,th.sub,500);
+  const it=(F.items&&F.items.length?F.items:[S.title||'dein song','nachtfahrt','zu zweit','für immer']).slice(0,5);it.forEach((s,i)=>{const y=u*(56+i*10);ptx(c,String(i+1),x0+u*8,y+u*4,u*3.2,th.sub,600,'center');rrect(c,x0+u*12,y,u*7.6,u*7.6,u*1.6,[o.pal.a,o.pal.b,o.pal.c][i%3]);
+    ptx(c,String(s).toLowerCase(),x0+u*23,y+u*3.4,u*3.4,th.fg,600,'left',u*58);ptx(c,(S.artist||'artist').toLowerCase(),x0+u*23,y+u*6.6,u*2.4,th.sub,500);ptx(c,'···',x0+u*92,y+u*4,u*3,o.pal.a,700,'right')})};
+PHS.nav=(c,o)=>{const {x0,u,H,th,F,T,p}=o;c.fillStyle=th.dark?'#1e2330':'#e8ecf2';c.fillRect(0,u*30,o.W,H);c.save();c.strokeStyle=th.dark?'#3a4258':'#fff';c.lineWidth=u*2.6;const sh=(T*u*4)%(u*24);
+  for(let i=-2;i<12;i++){c.beginPath();c.moveTo(0,u*30+i*u*24+sh);c.lineTo(o.W,u*36+i*u*24+sh);c.stroke()}for(let i=0;i<5;i++){c.beginPath();c.moveTo(x0+u*(12+i*22),u*30);c.lineTo(x0+u*(8+i*22),H);c.stroke()}
+  c.strokeStyle=o.pal.a;c.lineWidth=u*2;c.lineCap='round';c.beginPath();c.moveTo(x0+u*50,H-u*14);c.lineTo(x0+u*52,u*70);c.lineTo(x0+u*74,u*58);c.stroke();c.restore();c.fillStyle=o.pal.a;c.beginPath();c.moveTo(x0+u*50,H-u*20);c.lineTo(x0+u*46,H-u*12);c.lineTo(x0+u*54,H-u*12);c.fill();
+  rrect(c,x0+u*5,u*34,u*90,u*18,u*4,th.card);ptx(c,'↑',x0+u*14,u*47,u*9,th.fg,700,'center');ptx(c,Math.max(10,Math.round((1-p)*(parseInt(F.dist)||400)/10)*10)+' m',x0+u*24,u*42.5,u*5.6,th.fg,800);ptx(c,(F.street||'hauptstraße').toLowerCase(),x0+u*24,u*48.5,u*3,th.sub,600,'left',u*66)};
+PHS.checklist=(c,o)=>{const {x0,u,th,F,T,l,dur}=o;ptx(c,'‹ listen',x0+u*7,u*36,u*3,o.pal.a,600);ptx(c,(F.title||'heute').toLowerCase(),x0+u*7,u*44,u*5.6,o.pal.a,800);
+  const it=(F.items&&F.items.length?F.items:l.words.slice(0,4).map(w=>w.t)).slice(0,5);it.forEach((s,i)=>{const y=u*(54+i*9),done=T>l.start+dur*(i+1)/(it.length+1);c.strokeStyle=done?o.pal.a:th.sub;c.lineWidth=u*.4;c.beginPath();c.arc(x0+u*10,y-u*1.2,u*2.2,0,TAU);done?(c.fillStyle=o.pal.a,c.fill()):c.stroke();if(done)ptx(c,'✓',x0+u*10,y,u*3,'#fff',800,'center');ptx(c,String(s).toLowerCase(),x0+u*16,y,u*3.8,done?th.sub:th.fg,500,'left',u*76)})};
+PHS.compass=(c,o)=>{const {x0,u,th,T,F}=o,cx=x0+u*50,cy=u*72,R=u*28,deg=(parseInt(F.deg)||256)+Math.sin(T*.8)*8;ptx(c,Math.round(deg)+'° w',cx,u*36,u*8,th.fg,300,'center');c.save();c.translate(cx,cy);c.rotate(-deg*Math.PI/180);
+  for(let i=0;i<72;i++){c.save();c.rotate(i/72*TAU);c.fillStyle=i%18===0?th.fg:th.sub;c.fillRect(-u*.2,-R,u*.4,i%6===0?u*3:u*1.6);c.restore()}['N','O','S','W'].forEach((d,i)=>{c.save();c.rotate(i*Math.PI/2);ptx(c,d,0,-R+u*8,u*3.6,i?th.fg:'#ff3b30',700,'center');c.restore()});c.restore();c.strokeStyle=th.sub;c.lineWidth=2;c.beginPath();c.moveTo(cx-u*8,cy);c.lineTo(cx+u*8,cy);c.moveTo(cx,cy-u*8);c.lineTo(cx,cy+u*8);c.stroke()};
+PHS.stopwatch=(c,o)=>{const {x0,u,th,T,l}=o,cx=x0+u*50,cy=u*66,R=u*26,el=Math.max(0,T-l.start+((hash(l.text)%40)));for(let i=0;i<60;i++){const a=i/60*TAU;c.strokeStyle=i%5?th.sub:th.fg;c.lineWidth=i%5?1.5:3;c.beginPath();c.moveTo(cx+Math.sin(a)*R,cy-Math.cos(a)*R);c.lineTo(cx+Math.sin(a)*(R-(i%5?u*1.5:u*3)),cy-Math.cos(a)*(R-(i%5?u*1.5:u*3)));c.stroke()}
+  const a=el/60*TAU;c.strokeStyle='#ff9f0a';c.lineWidth=u*.6;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.sin(a)*R*.95,cy-Math.cos(a)*R*.95);c.stroke();ptx(c,'00:'+String(Math.floor(el)).padStart(2,'0')+','+String(Math.floor(el*100)%100).padStart(2,'0'),cx,cy+u*10,u*3.6,th.fg,600,'center');
+  c.fillStyle='#333';c.beginPath();c.arc(x0+u*20,u*100,u*6,0,TAU);c.fill();ptx(c,'runde',x0+u*20,u*101,u*2.6,'#fff',500,'center');c.fillStyle='#4a1512';c.beginPath();c.arc(x0+u*80,u*100,u*6,0,TAU);c.fill();ptx(c,'stopp',x0+u*80,u*101,u*2.6,'#ff453a',500,'center')};
+PHS.alarm=(c,o)=>{const {x0,u,th,F}=o;ptx(c,o.date,x0+u*50,u*30,u*3.2,th.sub,600,'center');ptx(c,/^\d{1,2}:\d\d$/.test(F.time||'')?F.time:'22:00',x0+u*50,u*50,u*20,th.fg,700,'center');rrect(c,x0+u*36,u*55,u*28,u*6,u*3,th.card);ptx(c,'☾ schlafen',x0+u*50,u*59,u*2.8,o.pal.a,600,'center');
+  rrect(c,x0+u*8,u*70,u*84,u*16,u*5,th.card);ptx(c,'☾ '+(F.label||'schlafenszeit').toLowerCase(),x0+u*13,u*77,u*3.4,th.fg,700);ptx(c,'wecker '+(F.wake||'07:00'),x0+u*88,u*77,u*2.6,th.sub,500,'right');phLyric(c,o.l,o.T,o.dur,x0+u*13,u*83,u*74,u*3.2,th,{wt:600})};
+PHS.translate=(c,o)=>{const {x0,u,th,F,l,T,dur}=o;ptx(c,'übersetzen',x0+u*7,u*24,u*6,th.fg,800);rrect(c,x0+u*5,u*30,u*90,u*30,u*4,th.card);ptx(c,(F.from||'deutsch').toLowerCase(),x0+u*10,u*37,u*2.8,th.sub,600);phLyric(c,l,T,dur,x0+u*10,u*45,u*80,u*4.6,th,{wt:700});
+  rrect(c,x0+u*5,u*64,u*90,u*26,u*4,th.card);ptx(c,(F.to||'english').toLowerCase(),x0+u*10,u*71,u*2.8,th.sub,600);const tr=F.tr||l.text,pr=clamp((T-l.start)/(dur*.8),0,1),cut=Math.ceil(tr.length*pr);c.font='700 '+u*4.4+'px Inter';
+  const ws=tr.toLowerCase().split(' ');let line='',yy=u*79,cnt=0;for(const w of ws){const t2=line?line+' '+w:w;if(c.measureText(t2).width>u*80){ptx(c,line,x0+u*10,yy,u*4.4,o.pal.a,700);yy+=u*5.4;line=w}else line=t2}const vis=line;ptx(c,vis,x0+u*10,yy,u*4.4,o.pal.a,700);c.fillStyle=th.card;c.globalAlpha=.85;c.fillRect(x0+u*10+(u*80)*pr,u*73,u*82*(1-pr),u*16);c.globalAlpha=1;ptx(c,'★',x0+u*90,u*87,u*3.4,'#ffcc00',700,'right')};
+PHS.voicemail=(c,o)=>{const {x0,u,th,F,l,T,dur,p}=o;ptx(c,'mailbox',x0+u*6,u*22,u*6,th.fg,800);rrect(c,x0+u*4,u*28,u*92,u*48,u*4,th.card);ptx(c,(F.name||'mama').toLowerCase(),x0+u*9,u*36,u*4,th.fg,700);ptx(c,(F.date||'14.08.2016')+' · gesichert',x0+u*9,u*41,u*2.6,th.sub,500);ptx(c,'0:'+String(10+hash(l.text)%49),x0+u*91,u*36,u*2.6,th.sub,500,'right');
+  ptx(c,'transkription',x0+u*9,u*49,u*2.6,th.sub,600);phLyric(c,l,T,dur,x0+u*9,u*56,u*82,u*4,th,{wt:700});rrect(c,x0+u*9,u*68,u*70,u*.8,u*.4,th.sub);rrect(c,x0+u*9,u*68,u*70*p,u*.8,u*.4,th.fg);c.fillStyle=th.fg;c.beginPath();c.arc(x0+u*9+u*70*p,u*68.4,u*1.4,0,TAU);c.fill();ptx(c,'❚❚',x0+u*50,u*74.5,u*3.4,th.fg,700,'center');c.fillStyle='#34c759';c.beginPath();c.arc(x0+u*88,u*72,u*2.6,0,TAU);c.fill();
+  rrect(c,x0+u*4,u*80,u*92,u*12,u*4,th.card);ptx(c,'papa',x0+u*9,u*87,u*3.6,th.fg,700);ptx(c,'gestern',x0+u*9,u*90.6,u*2.4,th.sub,500)};
+PHS.fitness=(c,o)=>{const {x0,u,th,F,p}=o;rrect(c,x0+u*5,u*40,u*90,u*42,u*4,th.card);const v=[['trainingszeit',F.time||'2:58:14','#ffd60a'],['distanz',F.km||'14,20 km','#64d2ff'],['aktive kalorien',F.kcal||'1.240 kcal','#ff375f'],['schritte',String(Math.round(18204*Math.min(1,.6+p*.4))).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),'#30d158']];
+  v.forEach(([a,b,col],i)=>{const x=x0+u*(10+(i%2)*44),y=u*(50+Math.floor(i/2)*16);ptx(c,a,x,y,u*2.8,th.fg,600);ptx(c,b,x,y+u*7,u*5.6,col,700,'left',u*40)});for(let i=0;i<14;i++){const h=u*(2+((hash(o.l.text+i)%60)/10));rrect(c,x0+u*(8+i*6.2),u*96-h,u*4,h,u*1,'#30d158')}};
+PHS.achievement=(c,o)=>{const {x0,u,th,F,p}=o;ptx(c,'game center',x0+u*7,u*36,u*3,th.sub,700);rrect(c,x0+u*5,u*62,u*90,u*26,u*4,th.card);c.fillStyle='#b8860b';c.beginPath();c.arc(x0+u*18,u*75,u*7,0,TAU);c.fill();ptx(c,'★',x0+u*18,u*77.5,u*7,'#ffe08a',700,'center');
+  const pc=Math.min(100,Math.round((parseInt(F.pct)||87)*(.6+.4*Math.min(1,p*2))));ptx(c,'erfolg · '+pc+' %',x0+u*30,u*71,u*2.6,th.sub,600);ptx(c,(F.title||'legende').toLowerCase(),x0+u*30,u*78,u*5,th.fg,800,'left',u*60);rrect(c,x0+u*30,u*82,u*58,u*1.4,u*.7,th.line);rrect(c,x0+u*30,u*82,u*58*pc/100,u*1.4,u*.7,'#ffd60a')};
+PHS.calendar=(c,o)=>{const {x0,u,th,F}=o;rrect(c,x0+u*6,u*40,u*88,u*44,u*4,th.card);ptx(c,o.date,x0+u*11,u*49,u*2.8,th.sub,600);ptx(c,(F.title||'termin').toLowerCase(),x0+u*11,u*57,u*5,th.fg,800,'left',u*78);
+  [['beginn',F.time||'18:00'],['ort',F.place||'zuhause'],['erinnerung','30 min vorher']].forEach(([a,b],i)=>{const y=u*(66+i*6.5);ptx(c,a,x0+u*11,y,u*3,th.fg,500);rrect(c,x0+u*60,y-u*3.8,u*30,u*5.4,u*1.4,th.bg);ptx(c,String(b).toLowerCase(),x0+u*75,y,u*2.8,th.fg,600,'center',u*28)})};
+PHS.heart=(c,o)=>{const {x0,u,th,F,T}=o,bpm=(parseInt(F.bpm)||64)+Math.round(Math.sin(T)*2);ptx(c,'♥',x0+u*30,u*38,u*8,'#ff2d55',700,'center');ptx(c,String(bpm),x0+u*48,u*39,u*9,th.fg,700,'center');ptx(c,'bpm',x0+u*58,u*39,u*3,'#ff2d55',600);
+  c.save();c.strokeStyle='#ff2d55';c.lineWidth=u*.5;c.shadowColor='#ff2d55';c.shadowBlur=14;c.beginPath();const y0=u*60,sp=u*40;for(let x=0;x<=u*100;x+=u*.5){const ph=((x/sp)-T*1.1)%1,q=(ph+1)%1;let v=0;if(q>.45&&q<.5)v=-1;else if(q>=.5&&q<.55)v=1.6;else if(q>=.55&&q<.6)v=-.5;const y=y0-v*u*9;x?c.lineTo(x0+x,y):c.moveTo(x0+x,y)}c.stroke();c.restore()};
+PHS.sos=(c,o)=>{const {x0,u,th,T,l}=o;[['medical id','#fff','✚','#ff3b30'],['notruf','#ff3b30','SOS','#fff']].forEach(([a,bg2,ic,icc],i)=>{const y=u*(40+i*13);rrect(c,x0+u*10,y,u*80,u*10,u*5,'#2c2c2e');c.fillStyle=bg2;c.beginPath();c.arc(x0+u*15+(i&&T-l.start>.5?u*70*Math.min(1,(T-l.start-.5)/1.2):0),y+u*5,u*4.4,0,TAU);c.fill();ptx(c,ic,x0+u*15+(i&&T-l.start>.5?u*70*Math.min(1,(T-l.start-.5)/1.2):0),y+u*6.3,u*3,icc,800,'center');ptx(c,a,x0+u*52,y+u*6.2,u*3,'#fff',500,'center')});
+  const cd=Math.max(0,3-Math.floor((T-l.start)/.8));ptx(c,'notruf wird gewählt in',x0+u*50,u*74,u*2.6,'#fff',500,'center');ptx(c,String(cd),x0+u*50,u*81,u*5,'#ff3b30',700,'center')};
+PHS.bank=(c,o)=>{const {x0,u,th,F,p}=o;rrect(c,x0+u*6,u*36,u*88,u*26,u*4,'#1c1c1e');ptx(c,'cash',x0+u*11,u*44,u*3.4,'#fff',700);ptx(c,'kontostand',x0+u*11,u*52,u*2.4,'#8e8e93',500);const bal=F.balance||'18.638,00 €',num=parseFloat(String(bal).replace(/\./g,'').replace(',','.'))||18638,cur=num*Math.min(1,.7+p*.6);
+  ptx(c,isFinite(cur)&&/\d/.test(bal)?cur.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':bal,x0+u*11,u*59,u*6.4,'#fff',800);rrect(c,x0+u*6,u*65,u*88,u*24,u*4,'#1c1c1e');
+  (F.rows&&F.rows.length?F.rows:[{name:'überweisung',amount:'+250,00 €'},{name:'zahlung',amount:'+17.410,00 €'}]).slice(0,2).forEach((r,i)=>{const y=u*(73+i*10);ptx(c,String(r.name||'').toLowerCase(),x0+u*11,y,u*3,'#fff',600,'left',u*50);ptx(c,'gestern',x0+u*11,y+u*3.6,u*2.2,'#8e8e93',500);ptx(c,r.amount||'+0 €',x0+u*89,y+u*1,u*3,'#30d158',700,'right')})};
+PHS.search=(c,o)=>{const {x0,u,th,F,l,T,dur}=o;rrect(c,x0+u*5,u*30,u*72,u*9,u*2.6,th.card);ptx(c,'⌕',x0+u*10,u*36.5,u*4,th.sub,600,'center');phLyric(c,l,T,dur,x0+u*14,u*36.2,u*60,u*3.6,th,{mode:'type',wt:500});ptx(c,'abbrechen',x0+u*95,u*36,u*3,o.pal.a,600,'right');ptx(c,'vorschläge',x0+u*7,u*48,u*2.8,th.sub,600);
+  const sg=(F.sugg&&F.sugg.length?F.sugg:['im web suchen','fotos','karten']);rrect(c,x0+u*5,u*52,u*90,u*36,u*4,th.card);sg.slice(0,3).forEach((s,i)=>{const y=u*(60+i*11);rrect(c,x0+u*9,y-u*4.4,u*7,u*7,u*1.6,[o.pal.a,'#ff9f0a','#30d158'][i]);ptx(c,String(s).toLowerCase(),x0+u*20,y,u*3.4,th.fg,600,'left',u*70);ptx(c,(S.title||'').toLowerCase()||'vorschlag',x0+u*20,y+u*3.4,u*2.4,th.sub,500,'left',u*70)})};
+PHS.call=(c,o)=>{const {x0,u,F,T}=o;const g=c.createLinearGradient(0,0,0,o.H);g.addColorStop(0,'#3a1d2e');g.addColorStop(1,'#120a14');c.fillStyle=g;c.fillRect(0,0,o.W,o.H);ptx(c,'video-anruf …',x0+u*50,u*30,u*3,'rgba(255,255,255,.7)',500,'center');ptx(c,F.name||'Sie',x0+u*50,u*42,u*10,'#fff',700,'center');
+  const pu=1+.08*Math.sin(T*8);[['#ff3b30','ablehnen',28],['#34c759','annehmen',72]].forEach(([col,lab,x])=>{c.save();c.translate(x0+u*x,u*92);if(x>50)c.scale(pu,pu);c.fillStyle=col;c.beginPath();c.arc(0,0,u*7,0,TAU);c.fill();c.restore();ptx(c,'✆',x0+u*x,u*94.4,u*6,'#fff',700,'center');ptx(c,lab,x0+u*x,u*103,u*2.6,'#fff',500,'center')})};
+PHS.contact=(c,o)=>{const {x0,u,th,F}=o;c.fillStyle='#8e8e93';c.beginPath();c.arc(x0+u*50,u*36,u*8,0,TAU);c.fill();ptx(c,(F.name||'A').slice(0,1).toUpperCase(),x0+u*50,u*39,u*8,'#fff',600,'center');ptx(c,(F.name||'kontakt').toLowerCase(),x0+u*50,u*51,u*4.6,th.fg,700,'center');
+  rrect(c,x0+u*6,u*56,u*88,u*12,u*3,th.card);ptx(c,'mobil',x0+u*10,u*61,u*2.4,th.fg,500);ptx(c,'+49 1'+(hash(o.l.text)%90+10)+' ••• •••',x0+u*10,u*65.4,u*3.2,o.pal.a,600);rrect(c,x0+u*6,u*71,u*88,u*12,u*3,th.card);ptx(c,'adresse',x0+u*10,u*76,u*2.4,th.fg,500);ptx(c,(F.place||'unbekannt'),x0+u*10,u*80.4,u*3.2,th.fg,600)};
+PHS.location=(c,o)=>{const {x0,u,th,F,T,H}=o;c.fillStyle=th.dark?'#1b2a1f':'#e4ecdf';c.fillRect(0,u*40,o.W,H);c.strokeStyle=th.dark?'#2e4334':'#fff';c.lineWidth=u*1.6;for(let i=0;i<10;i++){c.beginPath();c.moveTo(0,u*(44+i*12));c.lineTo(o.W,u*(40+i*12));c.stroke();c.beginPath();c.moveTo(x0+u*(i*12),u*40);c.lineTo(x0+u*(i*12+6),H);c.stroke()}
+  const a=[x0+u*20,u*100],b=[x0+u*76,u*62];c.setLineDash([u,u]);c.strokeStyle=th.fg;c.lineWidth=2;c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();c.setLineDash([]);[[a,'#0a84ff','ich'],[b,'#ff3b30',(F.place||'du').toLowerCase()]].forEach(([pt,col,lab],i)=>{const s=1+(i?.15*Math.sin(T*5):0);c.fillStyle='#fff';c.beginPath();c.arc(pt[0],pt[1],u*3.4*s,0,TAU);c.fill();c.fillStyle=col;c.beginPath();c.arc(pt[0],pt[1],u*2.6*s,0,TAU);c.fill();ptx(c,lab,pt[0],pt[1]+u*7,u*2.6,th.fg,600,'center')});
+  rrect(c,x0+u*24,u*112,u*52,u*8,u*2,o.pal.a);ptx(c,'standort teilen',x0+u*50,u*117,u*3,'#fff',600,'center')};
+PHS.poster=(c,o)=>{const {x0,u,th,l,T,dur,H}=o;const g=c.createLinearGradient(0,u*40,0,u*110);g.addColorStop(0,'#f6e7b4');g.addColorStop(1,'#e2c98a');c.save();c.translate(x0+u*50,u*78);c.rotate(-.02+.01*Math.sin(T));rrect(c,-u*38,-u*44,u*76,u*88,u*6,g);ptx(c,'kontaktposter',-u*31,-u*36,u*2.4,'rgba(0,0,0,.4)',600);
+  phLyric(c,l,T,dur,-u*31,-u*22,u*62,u*9,{fg:'#1a1a1a',mut:'rgba(0,0,0,.22)',acc:'#1a1a1a'},{wt:800});c.restore()};
+const PH_EMBED=new Set(['chat','notify','translate','voicemail','search','poster','alarm']);
+const PH_DARK=new Set(['nav','stopwatch','compass','heart','sos','alarm','bank','call','fitness']);
+TPL.phone=(c,W,H,T,st,pal,au)=>{
+  const L=st.lines;let i=-1;for(let j=0;j<L.length;j++)if(L[j].start<=T)i=j;
+  const Wd=Math.min(W,H*.5625),x0=(W-Wd)/2,u=Wd/100;
+  if(i<0||!L.length){c.fillStyle='#000';c.fillRect(0,0,W,H);ptx(c,(st.title||'dein song').toLowerCase(),W/2,H*.47,u*8,'#fff',800,'center');ptx(c,(st.artist||'').toLowerCase(),W/2,H*.47+u*7,u*3.6,pal.a,600,'center');return}
+  const L0=L[i],end0=L[i+1]?L[i+1].start:Math.max(st.dur,L0.start+3),ph=phPhrases(L0,Math.max(.5,end0-L0.start));let pi=0;ph.forEach((x,q)=>{if(T>=x.start||q===0)pi=q});
+  const P=ph[pi],l={text:P.text,words:P.words,start:pi?P.start:L0.start},end=ph[pi+1]?ph[pi+1].start:end0,dur=Math.max(.4,end-l.start),t=T-l.start,p=clamp(t/dur,0,1),pl=st===S?phFor(l,i*10+pi):{a:['chat','weather','nav','heart','location','bank'][(i*2+pi)%6],f:{}};
+  const dark=PH_DARK.has(pl.a)?true:pl.a==='weather'||pl.a==='poster'?false:(hash(l.text)%3===0);
+  const th=dark?{dark:1,bg:'#000',card:'#1c1c1e',fg:'#fff',mut:'rgba(255,255,255,.32)',sub:'#8e8e93',line:'#38383a',acc:pal.a}:{dark:0,bg:'#f2f2f7',card:'#fff',fg:'#000',mut:'rgba(0,0,0,.22)',sub:'#8e8e93',line:'#e5e5ea',acc:pal.a};
+  if(pl.a==='weather'){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f7fd6');g.addColorStop(1,'#7cb8ee');c.fillStyle=g;c.fillRect(0,0,W,H);th.fg='#fff';th.card='rgba(255,255,255,.18)';th.mut='rgba(255,255,255,.4)';th.sub='rgba(255,255,255,.75)'}
+  else if(pl.a==='poster'){c.fillStyle='#000';c.fillRect(0,0,W,H)}else{c.fillStyle=th.bg;c.fillRect(0,0,W,H)}
+  const hr=20+hash(st.title||'x')%4,mi=Math.floor(T/60)%60,o={x0,u,W,H,th,F:pl.f||{},l,T,t,p,dur,pal,clock:hr+':'+String((24+mi)%60).padStart(2,'0'),hr,date:'montag, 30. november',name:st.artist||'du',
+    sun:(x,y,r)=>{c.fillStyle='#ffd60a';c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}};
+  // Einblenden: kurz von unten rein, leichter Zoom, Puls auf dem Beat
+  const q=ease(clamp(t/.3,0,1)),bump=Math.exp(-Math.max(0,T-au.lastBeat)*7)*.006;c.save();c.translate(W/2,H/2);const z=(.96+.04*q)*(1+.025*p+bump);c.scale(z,z);c.translate(-W/2,-H/2+(1-q)*u*10);c.globalAlpha=q;
+  const embed=PH_EMBED.has(pl.a),tall=H/u>150;c.save();if(!embed&&!['nav','location','call','weather','pay'].includes(pl.a))c.translate(0,tall?u*24:u*8);else if(tall&&['translate','voicemail','search'].includes(pl.a))c.translate(0,u*22);try{PHS[pl.a](c,o)}catch(e){console.error(e)}c.restore();
+  if(pl.a!=='notify'&&pl.a!=='weather'&&pl.a!=='call')phStatus(c,o);
+  c.restore();
+  if(!embed){const fs=u*7.2,yy=pl.a==='weather'||pl.a==='call'?H-u*30:H*.5>u*90?u*20:u*16;c.save();c.globalAlpha=clamp(t/.15,0,1);phLyric(c,l,T,dur,x0+u*7,yy,u*86,fs,th,{wt:800});c.restore()}
+  // harter Schnitt-Blitz
+  if(t<.08){c.fillStyle=th.dark?'rgba(255,255,255,'+(1-t/.08)*.25+')':'rgba(0,0,0,'+(1-t/.08)*.15+')';c.fillRect(0,0,W,H)}};
+const TPLS=[{k:'phone',n:'Handy-Story',d:'Jede Zeile wird ein passender Handy-Screen, Text Wort für Wort'},{k:'lyric',n:'Lyric-Video',d:'KI-Bilder passend zum Text, Karaoke Wort für Wort'},{k:'countdown',n:'Countdown',d:'Zahl zählt runter bis zum Drop, Ringe tanzen zum Beat'},{k:'ringe',n:'Ring-Spiel',d:'Ball zerschlägt Ring für Ring, Sound wird klarer'},{k:'cover',n:'Cover-Player',d:'Dein Cover dreht sich, Spektrum + Fortschritt'},{k:'kinetic',n:'Wort für Wort',d:'Riesige Wörter im Takt deines Textes'}];
 
 /* ============ lyric text ============ */
 function drawLyric(c,W,H,L,t,dur,pal){
@@ -1033,7 +1170,7 @@ async function llmPrompts(lines){
       const j=await r.json(),txt=j.choices[0].message.content,m=txt.match(/\[[\s\S]*\]/);arr=JSON.parse(m[0])}catch(e){arr=null}
     part.forEach((l,j)=>{const k=l.text.toLowerCase().trim();IMG.llm.delete(k);IMG.prompts.set(k,arr&&typeof arr[j]==='string'?arr[j]:'a scene showing: "'+l.text+'", '+(S.hero==='m'?'young man':'young woman')+', night')})}}
 function imgPlan(){clearTimeout(imgPlan.h);imgPlan.h=setTimeout(async()=>{
-  const gen=++IMG.gen;if(S.imgSt==='off'||S.tpl!=='lyric'||!S.lines.length){updImgStat();return}
+  phPlan();const gen=++IMG.gen;if(S.imgSt==='off'||S.tpl!=='lyric'||!S.lines.length){updImgStat();return}
   const lines=[...S.lines];await llmPrompts(lines);if(gen!==IMG.gen)return;
   const seen=new Set(),jobs=[];lines.forEach((l,i)=>{const n=shotCount(l);for(let v=0;v<n;v++){const k=imgKey(l)+(v?'#'+v:'');if(seen.has(k)||IMG.done.has(k))continue;seen.add(k);jobs.push({k,t:l.text.toLowerCase().trim(),st:S.imgSt,i:i+v*1e3,v})}});IMG.jobs=jobs;
   // zuerst die Zeile, die gerade läuft, dann der Reihe nach
@@ -1265,7 +1402,7 @@ $('#demoBtn').onclick=()=>loadDemo(false);
 $('#heroDemo').onclick=async()=>{location.hash='studio';await loadDemo(true)};
 
 /* ============ templates UI ============ */
-const needsText=()=>S.tpl==='lyric'||S.tpl==='kinetic';
+const needsText=()=>S.tpl==='lyric'||S.tpl==='kinetic'||S.tpl==='phone';
 function applyTpl(){setTimeout(imgPlan,0);$$('[data-tpl]').forEach(e=>e.classList.toggle('hide',!e.dataset.tpl.split(' ').includes(S.tpl)));$$('.tpc').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tpl))}
 function buildTpls(){$('#tpls').innerHTML=TPLS.map(t=>`<button class="tpc" data-k="${t.k}"><canvas width="180" height="320"></canvas><b>${t.n}</b><span>${t.d}</span></button>`).join('');
   $$('.tpc').forEach(b=>{b.onclick=()=>{S.tpl=b.dataset.k;applyTpl();seekTo(Math.min(curT(),totalT()))};const st={...S,tpl:b.dataset.k,title:'Neon Nacht',artist:'@neonvers',fmt:'9:16',lines:HERO.lines,dur:12,bpm:140};renderFrame(b.querySelector('canvas').getContext('2d'),180,b.dataset.k==='lyric'?HERO.lines[1].start+1.2:b.dataset.k==='kinetic'?HERO.lines[0].start+.4:4.2,st)});applyTpl()}
