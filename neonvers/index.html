@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEONVERS – Lyric-Videos aus deinem Song</title>
+<meta name="claude:search" content="Neon lyric video maker: upload a song or generate a beat, paste lyrics, and export an animated neon karaoke-style video with scenes picked from the words. Dark neon look with pink and cyan glow, premium plan and request form for custom AI videos.">
 <meta name="description" content="Song hochladen, Text einfügen, fertiges Neon-Lyric-Video für TikTok, Reels und Shorts exportieren.">
 <!-- EDIT: Stripe-Link, Kontakt-Mail und Impressum unten im CONFIG-Block bzw. im Footer anpassen (Suche nach "EDIT") -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,8 +91,9 @@ textarea.in{min-height:230px;resize:vertical;font-size:15px;line-height:1.55}
 .sw{display:flex;gap:10px;flex-wrap:wrap}
 .sw button{width:46px;height:46px;border-radius:12px;border:2px solid transparent;cursor:pointer;position:relative}
 .sw button.on{border-color:#fff}
-.sw button .lk{position:absolute;right:-6px;top:-6px;font-size:11px;background:#000;border-radius:99px;padding:1px 5px}
-body.prem .sw button .lk{display:none}
+.sw button span{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);font-size:11px;color:var(--mu);white-space:nowrap}
+.sw{margin-bottom:18px}
+input.col{height:46px;padding:4px;cursor:pointer}
 .tl{max-height:360px;overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:14px}
 .tl .tr{display:grid;grid-template-columns:34px 74px 1fr 128px;gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px}
 .tl .tr:last-child{border:0}
@@ -144,6 +146,13 @@ body.prem .exp .lim.pr{display:block}
 .pc li.no:before{content:"–";color:var(--mu)}
 .pc .btn{justify-content:center}
 /* service */
+.kig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.kig{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.kig{grid-template-columns:1fr}}
+.kic{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;gap:8px}
+.kic:hover,.kic.on{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(83,224,255,.3),0 14px 40px rgba(83,224,255,.12);transform:translateY(-3px)}
+.kic svg{width:44px;height:44px;fill:none;stroke:var(--cyan);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(83,224,255,.6))}
+.kic b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase}
+.kic span{color:var(--mu);font-size:15px}
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 @media(max-width:900px){.svc{grid-template-columns:1fr}}
 .svc ol{list-style:none;counter-reset:s}
@@ -177,7 +186,7 @@ footer a:hover{color:var(--tx)}
 <nav><div class="wrap">
   <a href="#" class="logo">NEON<b>VERS</b></a>
   <span class="pbadge">PREMIUM</span>
-  <div class="lk"><a href="#how">So geht's</a><a href="#studio">Studio</a><a href="#szenen">Szenen</a><a href="#preise">Preise</a><a href="#service">Song-Service</a></div>
+  <div class="lk"><a href="#how">So geht's</a><a href="#studio">Studio</a><a href="#szenen">Szenen</a><a href="#preise">Preise</a><a href="#ki">KI-Videos</a><a href="#service">Anfrage</a></div>
   <button class="btn p sm" data-buy>Premium · 9,99 €</button>
 </div></nav>
 
@@ -189,7 +198,7 @@ footer a:hover{color:var(--tx)}
       <a href="#studio" class="btn p">Jetzt Video erstellen →</a>
       <button class="btn g" id="heroDemo">▶ Demo im Studio laden</button>
     </div>
-    <div class="chips"><span class="chip">16 animierte Szenen</span><span class="chip">Karaoke-Text Wort für Wort</span><span class="chip">Beat-Generator</span><span class="chip">9:16 · 4:5 · 1:1 · 16:9</span></div>
+    <div class="chips"><span class="chip">16 animierte Szenen</span><span class="chip">Karaoke-Text Wort für Wort</span><span class="chip">Beat-Generator</span><span class="chip">Eigene Farben</span><span class="chip">KI-Videos auf Anfrage</span></div>
   </div>
   <div class="phone"><canvas id="heroCv" width="540" height="960"></canvas></div>
 </div></header>
@@ -249,8 +258,14 @@ footer a:hover{color:var(--tx)}
 
       <div class="panel">
         <h3><i>4</i>Look</h3>
-        <label class="f">Farbe</label>
+        <label class="f">Farbwelt</label>
         <div class="sw" id="pals"></div>
+        <div class="g3" style="margin-top:14px">
+          <div><label class="f">Akzent (Text &amp; Leuchten)</label><input type="color" class="in col" id="cA" value="#ff4fa3"></div>
+          <div><label class="f">Zweitfarbe</label><input type="color" class="in col" id="cB" value="#53e0ff"></div>
+          <div><label class="f">Hintergrund</label><input type="color" class="in col" id="cBg" value="#1d1024"></div>
+        </div>
+        <p class="hint">Farbwelt antippen oder mit den Feldern deine eigenen Farben mischen.</p>
         <label class="f" style="margin-top:16px">Format</label>
         <div class="seg" id="fmts"><button data-f="9:16" class="on">9:16 TikTok</button><button data-f="4:5">4:5 Feed</button><button data-f="1:1">1:1</button><button data-f="16:9">16:9 YouTube</button></div>
       </div>
@@ -284,29 +299,42 @@ footer a:hover{color:var(--tx)}
   <div class="sh"><small>Preise</small><h2>Gratis starten, <span class="pk">Premium</span> wenn's ernst wird</h2></div>
   <div class="pr3">
     <div class="pc"><h3>Free</h3><div class="amt">0 € <small></small></div>
-      <ul><li>Alle 16 Szenen</li><li>Beat-Generator</li><li>Export in 720p</li><li>Bis 30 Sekunden</li><li class="no">Wasserzeichen im Video</li><li class="no">Nur Farbe Neon Pink</li></ul>
+      <ul><li>Alle 16 Szenen</li><li>Beat-Generator</li><li>Export in 720p</li><li>Bis 30 Sekunden</li><li>Alle Farben + eigene Farben</li><li class="no">Wasserzeichen im Video</li></ul>
       <a href="#studio" class="btn g">Kostenlos loslegen</a></div>
     <div class="pc hot"><h3>Premium</h3><div class="amt">9,99 € <small>/ Monat</small></div>
-      <ul><li>Alles aus Free</li><li>Export in Full HD 1080p</li><li>Volle Songlänge</li><li>Kein Wasserzeichen</li><li>Alle Farbwelten</li><li>Monatlich kündbar</li></ul>
+      <ul><li>Alles aus Free</li><li>Export in Full HD 1080p</li><li>Volle Songlänge</li><li>Kein Wasserzeichen</li><li>Neue Szenen zuerst</li><li>Monatlich kündbar</li></ul>
       <button class="btn p" data-buy>Premium holen</button></div>
-    <div class="pc"><h3>Song + Video</h3><div class="amt" style="font-size:40px;margin-top:18px">Auf Anfrage</div>
-      <ul><li>Wir schreiben &amp; produzieren deinen Song</li><li>Passendes Lyric-Video dazu</li><li>Für Geburtstag, Firma, Artist-Release</li><li>Alle Formate inklusive</li></ul>
-      <a href="#service" class="btn g">Anfrage stellen</a></div>
+    <div class="pc"><h3>Mit uns: Song &amp; KI-Videos</h3><div class="amt" style="font-size:40px;margin-top:18px">Auf Anfrage</div>
+      <ul><li>Wir schreiben &amp; produzieren deinen Song</li><li>KI-Musikvideos, Werbeclips, Zeitraffer, Avatare</li><li>Für Artists, Firmen, Geburtstage</li><li>Alle Formate inklusive</li></ul>
+      <a href="#ki" class="btn g">KI-Video anfragen</a></div>
+  </div>
+</div></section>
+
+<section id="ki"><div class="wrap">
+  <div class="sh"><small>Mit uns erstellen</small><h2>Mehr als Lyrics: <span class="cy">KI-Videos</span> nach Wunsch</h2><p>Du hast eine Idee, wir setzen sie mit KI um – vom ersten Entwurf bis zum fertigen Clip. Such dir eine Art aus oder beschreib einfach, was du willst.</p></div>
+  <div class="kig">
+    <button class="kic" data-ki="KI-Musikvideo"><svg viewBox="0 0 48 48"><path d="M18 34V12l20-4v22"/><circle cx="13" cy="34" r="5"/><circle cx="33" cy="30" r="5"/></svg><b>KI-Musikvideo</b><span>Echte Bilder statt Neon-Grafik: Szenen, Figuren und Welten passend zu deinem Song.</span></button>
+    <button class="kic" data-ki="Werbe- &amp; Produktvideo"><svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="24" rx="4"/><path d="M16 14l4-6h8l4 6"/><circle cx="24" cy="26" r="6"/></svg><b>Werbe- &amp; Produktvideo</b><span>Kurze Clips für Shop, Social Media und Anzeigen – mit deinem Produkt im Mittelpunkt.</span></button>
+    <button class="kic" data-ki="Zeitraffer / Bau-Video"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg><b>Zeitraffer &amp; Vorher-Nachher</b><span>Ein Haus entsteht, ein Raum wird umgebaut – realistisch im Zeitraffer erzählt.</span></button>
+    <button class="kic" data-ki="KI-Avatar / Sprecher"><svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="8"/><path d="M10 40c2-8 8-12 14-12s12 4 14 12"/></svg><b>KI-Avatar &amp; Sprecher</b><span>Ein Gesicht, das deine Texte spricht – für Erklärvideos, Tutorials und Ansagen.</span></button>
+    <button class="kic" data-ki="Story / Kurzfilm"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="3"/><path d="M8 18h32M16 10v8M24 10v8M32 10v8"/></svg><b>Story &amp; Kurzfilm</b><span>Eine kleine Geschichte in mehreren Szenen – als Serie für TikTok oder als Film.</span></button>
+    <button class="kic" data-ki="Eigene Idee"><svg viewBox="0 0 48 48"><path d="M24 8c-7 0-12 5-12 11 0 5 3 7 5 10v5h14v-5c2-3 5-5 5-10 0-6-5-11-12-11zM19 40h10"/></svg><b>Eigene Idee</b><span>Etwas ganz anderes im Kopf? Beschreib's uns, wir sagen dir, was geht.</span></button>
   </div>
 </div></section>
 
 <section id="service"><div class="wrap svc">
   <div>
-    <div class="sh" style="margin-bottom:24px"><small>Song-Service</small><h2>Kein Song? <span class="pk">Wir machen ihn.</span></h2><p>Du gibst uns Thema und Stimmung – wir liefern Song und fertiges Lyric-Video im NEONVERS-Look.</p></div>
+    <div class="sh" style="margin-bottom:24px"><small>Anfrage</small><h2>Song oder KI-Video? <span class="pk">Wir machen das.</span></h2><p>Du gibst uns Idee und Stimmung – wir liefern Song, Lyric-Video oder dein KI-Video.</p></div>
     <ol>
-      <li><b>Idee schicken</b><span>Thema, Stimmung, Namen, Insider – alles, was rein soll.</span></li>
-      <li><b>Song wird produziert</b><span>Text, Beat und Gesang, abgestimmt auf deine Idee.</span></li>
-      <li><b>Video dazu</b><span>Jede Zeile bekommt ihre Szene, in allen Formaten.</span></li>
+      <li><b>Idee schicken</b><span>Thema, Stimmung, Namen, Bilder – alles, was rein soll.</span></li>
+      <li><b>Wir produzieren</b><span>Song, Szenen und KI-Clips, abgestimmt auf deine Idee.</span></li>
+      <li><b>Du bekommst dein Video</b><span>Mit Korrekturrunde, in allen Formaten.</span></li>
     </ol>
   </div>
   <form class="panel" id="svcForm" style="margin:0">
     <h3>Anfrage</h3>
     <div class="g2"><div><label class="f">Name</label><input class="in" name="name" required></div><div><label class="f">E-Mail</label><input class="in" name="mail" type="email" required></div></div>
+    <div style="margin-top:12px"><label class="f">Was soll es werden?</label><select class="in" name="art" id="art"><option>Song + Lyric-Video</option><option>KI-Musikvideo</option><option>Werbe- &amp; Produktvideo</option><option>Zeitraffer / Bau-Video</option><option>KI-Avatar / Sprecher</option><option>Story / Kurzfilm</option><option>Eigene Idee</option></select></div>
     <div style="margin-top:12px"><label class="f">Anlass</label><select class="in" name="anlass"><option>Eigener Release</option><option>Geburtstag / Geschenk</option><option>Firma / Werbung</option><option>Sonstiges</option></select></div>
     <div style="margin-top:12px"><label class="f">Stimmung</label><select class="in" name="mood"><option>Traurig / Deep</option><option>Party / Club</option><option>Chill</option><option>Rap / Hart</option></select></div>
     <div style="margin-top:12px"><label class="f">Worum soll's gehen?</label><textarea class="in" name="idee" style="min-height:120px" required></textarea></div>
@@ -332,7 +360,7 @@ footer a:hover{color:var(--tx)}
 <div class="md" id="md"><div class="mb">
   <button class="x" data-close>×</button>
   <h3>Premium</h3>
-  <p style="color:var(--mu)">Full HD, volle Länge, kein Wasserzeichen, alle Farben.</p>
+  <p style="color:var(--mu)">Full HD, volle Länge, kein Wasserzeichen.</p>
   <div class="sum"><span>NEONVERS Premium<br><small style="color:var(--mu)">monatlich kündbar</small></span><b style="font-family:Anton;font-size:28px">9,99 €</b></div>
   <label class="f">E-Mail</label><input class="in" id="buyMail" type="email" placeholder="du@mail.de">
   <button class="btn p" id="buyGo" style="width:100%;justify-content:center;margin-top:16px">Weiter zur Zahlung</button>
@@ -362,7 +390,7 @@ function setPremium(v){v?localStorage.setItem('nv_premium','1'):localStorage.rem
 
 /* ============ palettes ============ */
 const PALS={
-  pink:{name:'Neon Pink',a:'#ff4fa3',b:'#53e0ff',c:'#b26bff',bg1:'#1d1024',bg2:'#060509',free:true},
+  pink:{name:'Neon Pink',a:'#ff4fa3',b:'#53e0ff',c:'#b26bff',bg1:'#1d1024',bg2:'#060509'},
   cyan:{name:'Ice',a:'#3ee8ff',b:'#ff5fb0',c:'#7a8cff',bg1:'#0b1826',bg2:'#04070b'},
   gold:{name:'Gold',a:'#ffc34d',b:'#ff6a3d',c:'#ffe7a3',bg1:'#1e140a',bg2:'#070504'},
   violet:{name:'Violett',a:'#b26bff',b:'#4fffd2',c:'#ff6bd6',bg1:'#160f28',bg2:'#05040a'},
@@ -631,8 +659,11 @@ $('#autoBtn').onclick=()=>{S.mode='auto';S.manual=[];timing();renderTL();toast('
 $('#intro').oninput=e=>{S.intro=Math.max(0,+e.target.value||0);timing();renderTL()};
 
 /* ============ look ============ */
-function buildPals(){$('#pals').innerHTML=Object.entries(PALS).map(([k,p])=>`<button data-p="${k}" title="${p.name}" class="${S.pal===k?'on':''}" style="background:linear-gradient(135deg,${p.a},${p.b})">${p.free?'':'<span class="lk">🔒</span>'}</button>`).join('');
-  $$('#pals button').forEach(b=>b.onclick=()=>{const k=b.dataset.p;if(!PALS[k].free&&!isPremium()){openBuy();return}S.pal=k;buildPals()})}
+function buildPals(){$('#pals').innerHTML=Object.entries(PALS).map(([k,p])=>`<button data-p="${k}" title="${p.name}" class="${S.pal===k?'on':''}" style="background:linear-gradient(135deg,${p.a},${p.b})"><span>${p.name}</span></button>`).join('');
+  $$('#pals button').forEach(b=>b.onclick=()=>{const k=b.dataset.p;S.pal=k;if(k!=='custom'){const q=PALS[k];$('#cA').value=q.a;$('#cB').value=q.b;$('#cBg').value=q.bg1}buildPals()})}
+function mixHex(h,f){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=x=>Math.round(x*f).toString(16).padStart(2,'0');return'#'+m(r)+m(g)+m(b)}
+function customPal(){const a=$('#cA').value,b=$('#cB').value,bg=$('#cBg').value;PALS.custom={name:'Eigene',a,b,c:b,bg1:bg,bg2:mixHex(bg,.25)};S.pal='custom';buildPals()}
+['#cA','#cB','#cBg'].forEach(id=>$(id).addEventListener('input',customPal));
 $$('#fmts button').forEach(b=>b.onclick=()=>{$$('#fmts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.fmt=b.dataset.f;sizePreview()});
 let deb;$('#lyr').oninput=()=>{clearTimeout(deb);deb=setTimeout(parse,250)};
 $('#title').oninput=e=>S.title=e.target.value;$('#artist').oninput=e=>S.artist=e.target.value;
@@ -663,9 +694,12 @@ $('#expBtn').onclick=async()=>{
   pause();ensureGraph();await actx.resume();sizePreview(prem?1:720/1080);
   const mime=pickMime(),stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...adest.stream.getAudioTracks()]);
   rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:prem?9e6:4.5e6}:{});const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  rec.onstop=()=>{const type=rec.mimeType||mime||'video/webm',ext=type.includes('mp4')?'mp4':'webm',blob=new Blob(chunks,{type});const a=$('#dlA');a.href=URL.createObjectURL(blob);a.download=((S.title||'neonvers').replace(/[^\wäöüÄÖÜß-]+/g,'_'))+'.'+ext;a.textContent='⬇ Video speichern ('+ext.toUpperCase()+', '+(blob.size/1048576).toFixed(1)+' MB)';$('#dl').classList.add('on');if(!rec.cancelled){a.click();toast('Video fertig ✓')}};
+  rec.onstop=()=>{const type=rec.mimeType||mime||'video/webm',ext=type.includes('mp4')?'mp4':'webm',blob=new Blob(chunks,{type});const a=$('#dlA');a.href=URL.createObjectURL(blob);a.download=((S.title||'neonvers').replace(/[^\wäöüÄÖÜß-]+/g,'_'))+'.'+ext;a.textContent='⬇ Video speichern ('+ext.toUpperCase()+', '+(blob.size/1048576).toFixed(1)+' MB)';$('#dl').classList.add('on');lastVid={blob,name:a.download};if(!rec.cancelled){saveVideo(blob,a.download);}};
   $('#dl').classList.remove('on');$('#bar').classList.add('on');$('#expBtn').textContent='■ Export abbrechen';exporting=true;
   audio.currentTime=0;rec.start(250);await audio.play()};
+let dlCap=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>dlCap=d).catch(()=>{});
+async function saveVideo(blob,name){if(dlCap){try{await dlCap.save({filename:name,data:blob});toast('Video gespeichert ✓')}catch(e){toast(e&&e.code==='declined'?'Speichern abgebrochen – Button unten nochmal drücken':'Speichern hier nicht möglich')}}else{$('#dlA').click();toast('Video fertig ✓')}}
+let lastVid=null;$('#dlA').addEventListener('click',e=>{if(dlCap&&lastVid){e.preventDefault();saveVideo(lastVid.blob,lastVid.name)}});
 function stopExport(cancel){if(!exporting)return;exporting=false;if(cancel)rec.cancelled=true;audio.pause();try{rec.stop()}catch(e){}$('#bar').classList.remove('on');$('#expBtn').textContent='⬇ Video exportieren';sizePreview();if(cancel)toast('Export abgebrochen')}
 
 /* ============ premium / checkout ============ */
@@ -673,9 +707,10 @@ function openBuy(){$('#md').classList.add('on');$('#testNote').style.display=CON
 $$('[data-buy]').forEach(b=>b.onclick=openBuy);$$('[data-close]').forEach(b=>b.onclick=()=>$('#md').classList.remove('on'));$('#md').onclick=e=>{if(e.target.id==='md')$('#md').classList.remove('on')};
 $('#buyGo').onclick=()=>{const m=$('#buyMail').value.trim();if(CONFIG.STRIPE_LINK){location.href=CONFIG.STRIPE_LINK+(m?'?prefilled_email='+encodeURIComponent(m):'');return}
   setPremium(true);$('#md').classList.remove('on');toast('Premium freigeschaltet (Testmodus) ✓')};
-$('#resetP').onclick=e=>{e.preventDefault();setPremium(false);if(!PALS[S.pal].free){S.pal='pink';buildPals()}toast('Premium zurückgesetzt')};
+$('#resetP').onclick=e=>{e.preventDefault();setPremium(false);toast('Premium zurückgesetzt')};
 if(new URLSearchParams(location.search).get('premium')==='ok'){setPremium(true);toast('Danke! Premium ist aktiv ✓')}// Stripe-Erfolgs-URL: ?premium=ok
-$('#svcForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(CONFIG.CONTACT_MAIL){location.href='mailto:'+CONFIG.CONTACT_MAIL+'?subject='+encodeURIComponent('Song + Video Anfrage: '+f.get('anlass'))+'&body='+encodeURIComponent(`Name: ${f.get('name')}\nE-Mail: ${f.get('mail')}\nAnlass: ${f.get('anlass')}\nStimmung: ${f.get('mood')}\n\n${f.get('idee')}`)}else{toast('Danke! Wir melden uns innerhalb von 48 Stunden.');e.target.reset()}};
+$('#svcForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(CONFIG.CONTACT_MAIL){location.href='mailto:'+CONFIG.CONTACT_MAIL+'?subject='+encodeURIComponent(f.get('art')+' – Anfrage: '+f.get('anlass'))+'&body='+encodeURIComponent(`Art: ${f.get('art')}\nName: ${f.get('name')}\nE-Mail: ${f.get('mail')}\nAnlass: ${f.get('anlass')}\nStimmung: ${f.get('mood')}\n\n${f.get('idee')}`)}else{toast('Danke! Wir melden uns innerhalb von 48 Stunden.');e.target.reset()}};
+$$('.kic').forEach(k=>k.onclick=()=>{$$('.kic').forEach(x=>x.classList.remove('on'));k.classList.add('on');const v=k.dataset.ki.replace('&amp;','&');const sel=$('#art');[...sel.options].forEach(o=>{if(o.text===v)sel.value=o.value});document.getElementById('service').scrollIntoView({behavior:'smooth'})});
 $('#imp').onclick=$('#dsg').onclick=e=>{e.preventDefault();toast('Impressum/Datenschutz folgt')};
 
 /* ============ hero + scene gallery ============ */
