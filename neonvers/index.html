@@ -937,7 +937,7 @@ const pk=t=>(S.tpl==='mix'?'mix|':'')+t;
 async function phPlan(){const gen=++PH.gen;if((S.tpl!=='phone'&&S.tpl!=='mix')||!S.lines.length)return;const mix=S.tpl==='mix';
   const all=[];S.lines.forEach(l=>phSplit(l.words.map(w=>w.t)).forEach(g=>{const t=g.map(k=>l.words[k].t).join(' ').toLowerCase();if(!all.some(x=>x.text===t))all.push({text:t})}));
   const todo=all.filter(l=>!PH.plan.has(pk(l.text))&&!PH.busy.has(pk(l.text)));if(!todo.length){mixImgs();return}todo.forEach(l=>PH.busy.add(pk(l.text)));
-  const sys='You design smartphone screens for a TikTok lyric video. The lyrics are split into short phrases (each shown ~2 seconds). For EACH phrase choose ONE screen type whose app literally relates to the words of the line, and fill its fields with SHORT values (1-4 words) in the language of the lyrics. Types and fields: chat{name,msgs:[2 short earlier messages]}, notify{app,title}, weather{place,temp,cond}, pay{shop,item,amount}, playlist{title,items:[4 song titles]}, nav{street,dist}, checklist{title,items:[4]}, compass{}, stopwatch{}, alarm{time,label}, translate{from,to,tr: translation of the line}, voicemail{name,date}, fitness{km,kcal,time}, achievement{title,pct}, calendar{title,time,place}, heart{bpm}, sos{}, bank{balance,rows:[{name,amount}]}, search{sugg:[3]}, call{name}, contact{name,place}, location{place}, poster{}. Examples: car/driving -> nav, money -> bank or pay, "call me" -> call, "where are you"/alone -> location, heart -> heart, time -> stopwatch or alarm, night/sleep -> alarm, mother/brother/memories -> voicemail, "help/save me" -> sos, texting someone -> chat. Never the same type twice in a row, vary a lot. No real brand names. Reply ONLY with a JSON array of objects like {"n":1,"a":"weather","f":{"place":"Santorini","temp":"31°","cond":"sonnig"}} where n is the phrase number. Exactly one object per phrase, never merge or skip phrases.';
+  const sys='You design smartphone screens for a TikTok lyric video. The lyrics are split into short phrases (each shown ~2 seconds). For EACH phrase choose ONE screen type whose app literally relates to the words of the line, and fill its fields with SHORT values (1-4 words) in the language of the lyrics. Types and fields: chat{name,msgs:[2 short earlier messages]}, notify{app,title}, weather{place,temp,cond}, pay{shop,item,amount}, playlist{title,items:[4 song titles]}, nav{street,dist}, checklist{title,items:[4]}, compass{}, stopwatch{}, alarm{time,label}, translate{from,to,tr: translation of the line}, voicemail{name,date}, fitness{km,kcal,time}, achievement{title,pct}, calendar{title,time,place}, heart{bpm}, sos{}, bank{balance,rows:[{name,amount}]}, search{sugg:[3]}, call{name}, contact{name,place}, location{place}, poster{}. Pick the screen by the most concrete NOUN or ACTION in the phrase (a place -> location or weather, a person -> contact or call, an object you buy -> pay, numbers/money -> bank, a feeling -> heart, a time -> alarm/stopwatch/calendar, a song/music word -> playlist, speaking/asking -> chat or search). Fill the fields with the exact words from the phrase so the screen visibly shows them. Examples: car/driving -> nav, money -> bank or pay, "call me" -> call, "where are you"/alone -> location, heart -> heart, time -> stopwatch or alarm, night/sleep -> alarm, mother/brother/memories -> voicemail, "help/save me" -> sos, texting someone -> chat. Never the same type twice in a row, vary a lot. No real brand names. Reply ONLY with a JSON array of objects like {"n":1,"a":"weather","f":{"place":"Santorini","temp":"31°","cond":"sonnig"}} where n is the phrase number. Exactly one object per phrase, never merge or skip phrases.';
   const sysM=sys.replace('You design smartphone screens for a TikTok lyric video.','You direct a TikTok lyric video that MIXES three looks: smartphone app screens, cinematic illustrated scenes, and a neon city backdrop with a big icon.')
     .replace('Types and fields:','Types and fields: scene{q: English image prompt (max 30 words) that shows the phrase literally, with the recurring main character of the song (define once, repeat the same look), varied camera shots}, city{icon: one of pin,heart,broken,moon,music,plane,car,money,clock,wind,drop,phone,fire,star,crown,eye,lock,gun,rewind,ban}, ')
     .replace('Never the same type twice in a row, vary a lot.','Mix roughly 40% phone screens, 35% scene, 25% city. Use city for very short punchy phrases and emotions (icon = the key word), scene for people, places, actions and feelings, phone types when an app fits the words. Never the same type twice in a row, vary a lot, make every song look different.');
@@ -971,7 +971,7 @@ function phLyric(c,l,T,dur,x,y,maxW,size,th,o={}){const n=l.words.length;c.font=
       xx+=it.ww+sp}yy+=lh}
   if(o.mode==='type'&&o.caret!==false){const cp=caret||[x,y];if(Math.floor(T*2.5)%2===0){c.fillStyle=th.acc;c.fillRect(cp[0],cp[1]-size*.85,Math.max(2,size*.07),size)}}
   return yy-y}
-function rrect(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
+let PH_SH=null;function rrect(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;if(PH_SH&&w>60&&h>40){c.save();c.shadowColor=PH_SH;c.shadowBlur=w*.08;c.shadowOffsetY=w*.02;c.fill();c.restore()}else c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
 function ptx(c,s,x,y,size,col,wt=600,al='left',maxW){if(s&&typeof s==='object')s=s.name||s.title||Object.values(s)[0]||'';c.font=wt+' '+size+'px Inter, system-ui, sans-serif';c.fillStyle=col;c.textAlign=al;s=String(s==null?'':s);if(maxW)while(s.length>2&&c.measureText(s).width>maxW)s=s.slice(0,-2)+'…';c.fillText(s,x,y);c.textAlign='left'}
 function phStatus(c,o,clock){const {x0,u,th}=o;ptx(c,clock||o.clock,x0+u*8,u*6,u*3.2,th.fg,700);c.fillStyle=th.fg;for(let i=0;i<4;i++)c.fillRect(x0+u*76+i*u*1.4,u*6-u*(1+i*.5),u*.9,u*(1+i*.5));rrect(c,x0+u*83,u*3.6,u*6,u*2.8,u*.8,null,th.sub);c.fillStyle=th.fg;c.fillRect(x0+u*83.6,u*4.2,u*4.3,u*1.6);rrect(c,x0+u*38,u*2.6,u*24,u*4.6,u*2.3,'#000')}
 const PHS={};
@@ -1056,12 +1056,14 @@ const phoneFrame=(c,W,H,T,st,pal,au)=>{
   const dark=PH_DARK.has(pl.a)?true:pl.a==='weather'||pl.a==='poster'?false:(hash(l.text)%3===0);
   const th=dark?{dark:1,bg:'#000',card:'#1c1c1e',fg:'#fff',mut:'rgba(255,255,255,.32)',sub:'#8e8e93',line:'#38383a',acc:pal.a}:{dark:0,bg:'#f2f2f7',card:'#fff',fg:'#000',mut:'rgba(0,0,0,.22)',sub:'#8e8e93',line:'#e5e5ea',acc:pal.a};
   if(pl.a==='weather'){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f7fd6');g.addColorStop(1,'#7cb8ee');c.fillStyle=g;c.fillRect(0,0,W,H);th.fg='#fff';th.card='rgba(255,255,255,.18)';th.mut='rgba(255,255,255,.4)';th.sub='rgba(255,255,255,.75)'}
-  else if(pl.a==='poster'){c.fillStyle='#000';c.fillRect(0,0,W,H)}else{c.fillStyle=th.bg;c.fillRect(0,0,W,H)}
+  else if(pl.a==='poster'){c.fillStyle='#000';c.fillRect(0,0,W,H)}else{const g=c.createLinearGradient(0,0,0,H);if(th.dark){g.addColorStop(0,'#000');g.addColorStop(1,'#0c0c10')}else{g.addColorStop(0,'#f7f7fa');g.addColorStop(1,'#e9e9ef')}c.fillStyle=g;c.fillRect(0,0,W,H);
+    const A=hexRGB(pal.a),gl=c.createRadialGradient(W*.8,H*.85,0,W*.8,H*.85,W*.9);gl.addColorStop(0,rgba(A,th.dark?.16:.10));gl.addColorStop(1,rgba(A,0));c.fillStyle=gl;c.fillRect(0,0,W,H)}
+  PH_SH=th.dark?'rgba(0,0,0,.6)':'rgba(30,30,60,.14)';
   const hr=20+hash(st.title||'x')%4,mi=Math.floor(T/60)%60,o={x0,u,W,H,th,F:pl.f||{},l,T,t,p,dur,pal,clock:hr+':'+String((24+mi)%60).padStart(2,'0'),hr,date:'montag, 30. november',name:st.artist||'du',
     sun:(x,y,r)=>{c.fillStyle='#ffd60a';c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}};
   // Einblenden: kurz von unten rein, leichter Zoom, Puls auf dem Beat
   const q=ease(clamp(t/.3,0,1)),bump=Math.exp(-Math.max(0,T-au.lastBeat)*7)*.006;c.save();c.translate(W/2,H/2);const z=(.96+.04*q)*(1+.025*p+bump);c.scale(z,z);c.translate(-W/2,-H/2+(1-q)*u*10);c.globalAlpha=q;
-  const embed=PH_EMBED.has(pl.a),tall=H/u>150;c.save();if(!embed&&!['nav','location','call','weather','pay'].includes(pl.a))c.translate(0,tall?u*24:u*8);else if(tall&&['translate','voicemail','search'].includes(pl.a))c.translate(0,u*22);try{PHS[pl.a](c,o)}catch(e){console.error(e)}c.restore();
+  const embed=PH_EMBED.has(pl.a),tall=H/u>150;c.save();if(!embed&&!['nav','location','call','weather','pay'].includes(pl.a))c.translate(0,tall?u*24:u*8);else if(tall&&['translate','voicemail','search'].includes(pl.a))c.translate(0,u*22);if(!['nav','location','call','weather','pay','chat','notify'].includes(pl.a)&&tall){const k=1.05,cy=H*.55;c.translate(W/2,cy);c.scale(k,k);c.translate(-W/2,-cy)}try{PHS[pl.a](c,o)}catch(e){console.error(e)}PH_SH=null;c.restore();
   if(pl.a!=='notify'&&pl.a!=='weather'&&pl.a!=='call')phStatus(c,o);
   c.restore();
   if(!embed){const fs=u*7.2,yy=pl.a==='weather'||pl.a==='call'?H-u*30:H*.5>u*90?u*20:u*16;c.save();c.globalAlpha=clamp(t/.15,0,1);phLyric(c,l,T,dur,x0+u*7,yy,u*86,fs,th,{wt:800});c.restore()}
@@ -1176,6 +1178,12 @@ function timing(){
   const L=S.lines,n=L.length;if(!n){updStat();return}const total=S.dur||Math.max(12,n*2.8+S.intro+1);
   if(S.mode==='manual'){for(let i=0;i<n;i++)L[i].start=L[i].fixed??S.manual[i]??NaN;
     for(let i=0;i<n;i++)if(isNaN(L[i].start)){const a=i?L[i-1].start:S.intro;let j=i;while(j<n&&isNaN(L[j].start))j++;const b=j<n?L[j].start:total-.5;for(let q=i;q<j;q++)L[q].start=a+(b-a)*(q-i+(i?1:0))/(j-i+(i?1:0))}}
+  else if(S.mode!=='even'&&S.lrc&&lrcTimes(L).some(Boolean)){
+    const R=lrcTimes(L),off=S.lrc.off||0,Wd=L.map(l=>l.words.map(w=>w.t)),anc=L.map((l,i)=>l.fixed!=null?l.fixed:R[i]?R[i].start+off:null);S.anchors=R.filter(Boolean).length;S.asrUsed={lrc:1};
+    let st=anc.slice();if(st.some(x=>x==null)){st=S.feat?fitTiming(Wd,S.feat,anc):anc.map((x,i)=>x??(i?anc[i-1]+2:S.intro))}
+    L.forEach((l,i)=>{l.start=Math.max(0,st[i]-.03);l.hit=R[i]?1:0;const next=i<L.length-1?st[i+1]:Math.min(total,st[i]+5),wa=R[i]?lrcWordAt(R[i],l,off):null;
+      const sy=l.words.map(w=>sylls(w.t)),tot=sy.reduce((a,b)=>a+b,0)||1,span=Math.min(next-st[i],(R[i]&&R[i].end?R[i].end+off-st[i]:tot*.2))*.95;let ac=0;
+      l.words.forEach((w,k)=>{w.at=wa&&wa[k]!=null?wa[k]:st[i]+span*ac/tot;ac+=sy[k]})})}
   else if(S.mode!=='even'&&(S.feat||(S.asr&&S.asr.length))){
     const Wd=L.map(l=>l.words.map(w=>w.t));const r=S.asr&&S.asr.length?alignTimes(Wd,S.asr):null;
     const anc=L.map((l,i)=>l.fixed!=null?l.fixed:(r&&r[i].hit/r[i].n>=.5?r[i].start:null));S.anchors=L.filter((l,i)=>l.fixed==null&&anc[i]!=null).length;
@@ -1191,6 +1199,7 @@ function updStat(){const el=$('#tstat');if(!el)return;let h,cl='';const L=S.line
   const bpm=S.feat?' · '+Math.round(S.feat.bpm)+' BPM':'';
   if(S.asrBusy&&!S.feat)h='⏳ Dein Song wird analysiert …';
   else if(!L.length&&S.feat){h='✓ Song analysiert'+bpm+' – füg jetzt deinen Text ein, Timing und Bilder kommen automatisch.';cl='ok'}
+  else if(S.asrUsed&&S.asrUsed.lrc&&S.mode!=='manual'){cl='ok';h='✓ <b>Original-Songtext gefunden</b> – Text und Zeit für jedes Wort kommen aus der Songtext-Datenbank'+bpm+'. '+(S.anchors<L.length?(L.length-S.anchors)+' geänderte Zeilen wurden automatisch eingepasst.':'')}
   else if(S.asrUsed&&S.mode!=='manual'){const ok=S.anchors||0;cl='ok';
     h=S.asrBusy?'✓ <b>Timing automatisch nach Gesang &amp; Beat gesetzt</b>'+bpm+' – die Spracherkennung macht es gleich noch genauer …'
      :ok?'✓ <b>Timing automatisch</b>'+bpm+' – '+ok+' von '+L.length+' Zeilen direkt im Gesang wiedererkannt (●), der Rest nach Rhythmus und Gesangseinsätzen eingepasst.'
@@ -1301,7 +1310,7 @@ function loop(now){const dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;if(clock
   requestAnimationFrame(loop)}
 
 /* ============ audio loading ============ */
-function setAudio(url,name,info,file){pause();S.beat=!file;if(!file)S.feat=null;if(file)startAsr(file);else{asrJob++;S.asr=null;S.asrBusy=false;$('#asr').classList.remove('on')}audio.src=url;audio.load();audio.onloadedmetadata=()=>{S.dur=audio.duration;if(!$('#title').value&&name){$('#title').value=name;S.title=name}
+function setAudio(url,name,info,file){pause();S.beat=!file;if(!file)S.feat=null;if(file)startAsr(file);else{asrJob++;S.asr=null;S.asrBusy=false;$('#asr').classList.remove('on')}audio.src=url;audio.load();audio.onloadedmetadata=()=>{S.dur=audio.duration;if(!file&&!$('#title').value&&name){$('#title').value=name;S.title=name}
   $('#audInfo').innerHTML='🎵 <b>'+(name||'Song')+'</b> · '+fmtS(audio.duration)+(info?' · '+info:'');$('#audInfo').classList.add('on');timing();renderTL();seekTo(0)}}
 $('#file').onchange=e=>{const f=e.target.files[0];if(f)setAudio(URL.createObjectURL(f),f.name.replace(/\.[^.]+$/,''),'',f)};
 const drop=$('#drop');['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('on')}));
@@ -1369,7 +1378,12 @@ async function startAsr(file){const job=++asrJob;S.asr=null;S.asrFailed=false;S.
     const rb=await oc.startRendering(),Lc=rb.getChannelData(0),Rc=rb.numberOfChannels>1?rb.getChannelData(1):Lc;
     showAsr('Gesang & Beat werden analysiert…',.05,'');await new Promise(r=>setTimeout(r,40));
     const F=analyzeSong(Lc,Rc,16000);if(job!==asrJob)return;S.feat=F;S.bpm=F.bpm;S.beat0=F.beats[0]||0;timing();renderTL();
-    showAsr('✓ Timing steht – Text wird jetzt erkannt…',.1,'Das Timing ist schon gesetzt. Die Spracherkennung macht es gleich noch genauer.');
+    showAsr('Songtext wird gesucht…',.08,'Wir schauen, ob es den Original-Text mit Timing schon gibt.');
+    S.lrc=null;const tg=await readTags(file),fn=cleanName(file.name),meta={title:S.userTitle&&S.title?S.title:(tg.title||fn.title),artist:S.userArtist&&S.artist?S.artist:(tg.artist||fn.artist||'')};if(!S.userTitle){$('#title').value=meta.title;S.title=meta.title}if(!S.userArtist&&meta.artist){$('#artist').value=meta.artist;S.artist=meta.artist}
+    const lr=await lrcLookup(meta,buf.duration);if(job!==asrJob)return;
+    if(lr){const cur=$('#lyr').value.trim();if(!cur||cur===DEMO.trim()||!S.userText){if(!S.userTitle){$('#title').value=lr.title;S.title=lr.title}if(!S.userArtist){$('#artist').value=lr.artist;S.artist=lr.artist}applyLrc(lr,F)}else{lr.off=lrcOffset(lr.lines,F);S.lrc=lr;timing();renderTL()}
+      S.asrBusy=false;showAsr('✓ Original-Songtext gefunden',1,'„'+lr.title+'“ von '+lr.artist+' – Text und Zeit für jedes Wort sind gesetzt'+(Math.abs(lr.off)>.5?' (Versatz '+lr.off.toFixed(1)+' s automatisch ausgeglichen)':'')+'.');toast('Songtext & Timing gefunden ✓',3500);updStat();return}
+    showAsr('✓ Timing steht – Text wird jetzt erkannt…',.1,'Kein Songtext in der Datenbank – die Spracherkennung hört jetzt den Gesang an.');
     const d=F.center;
     if(job!==asrJob)return;
     const files={},onMsg=e=>{const m=e.data;if(job!==asrJob)return;
@@ -1396,6 +1410,42 @@ function dropLoops(ws){const nw=w=>String(w.w).toLowerCase().replace(/[^a-zäö�
 function findGaps(words,F){const ws=cleanAsr(words).map(w=>w.t),pts=[F.vStart-.5,...ws,F.vEnd+.5],out=[];
   for(let i=1;i<pts.length;i++){const a=pts[i-1]+.4,b=pts[i]-.2;if(b-a<3.5)continue;let on=0,n=0;for(let f=Math.floor(a/F.hop);f<Math.min(F.act.length,b/F.hop);f++){n++;if(F.act[f]>.4)on++}
     if(n&&on/n>.45){for(let x=a;x<b;x+=26)out.push([Math.max(0,x-.8),Math.min(b+.8,x+27)])}}return out.slice(0,12)}
+
+/* ============ Songtext-Datenbank (LRCLIB: Text + Zeit für jedes Wort) ============ */
+async function readTags(file){try{const b=new Uint8Array(await file.slice(0,262144).arrayBuffer());if(b[0]!==73||b[1]!==68||b[2]!==51)return{};const v=b[3],sz=(b[6]<<21)|(b[7]<<14)|(b[8]<<7)|b[9];let i=10;const out={},end=Math.min(b.length,10+sz);
+  const dec=(arr)=>{const e=arr[0],d=arr.subarray(1);try{return(e===0?new TextDecoder('latin1'):e===3?new TextDecoder('utf-8'):new TextDecoder('utf-16'+(e===2?'be':''))).decode(d).replace(/\u0000/g,'').trim()}catch(_){return''}};
+  while(i+10<end){const id=String.fromCharCode(b[i],b[i+1],b[i+2],b[i+3]);if(!/^[A-Z0-9]{4}$/.test(id))break;const fs=v===4?((b[i+4]<<21)|(b[i+5]<<14)|(b[i+6]<<7)|b[i+7]):((b[i+4]<<24)|(b[i+5]<<16)|(b[i+6]<<8)|b[i+7]);if(id==='TIT2')out.title=dec(b.subarray(i+10,i+10+fs));if(id==='TPE1')out.artist=dec(b.subarray(i+10,i+10+fs));i+=10+fs}return out}catch(e){return{}}}
+function cleanName(n){n=n.replace(/\.[^.]+$/,'').replace(/^[0-9a-f]{8}-/i,'').replace(/[_]+/g,' ').replace(/\((official|offizielles?|lyrics?|audio|video|music|prod)[^)]*\)|\[[^\]]*\]/ig,'').replace(/\b(official|offizielles?)\s*(music\s*)?(video|audio)\b|\blyrics?\b|\bvisuali[sz]er\b|\bhq\b|\b4k\b/ig,'').replace(/\s+/g,' ').trim();
+  const m=n.split(/\s+[-–]\s+/);return m.length>1?{artist:m[0].trim(),title:m.slice(1).join(' ').trim()}:{title:n}}
+function parseLyricsfile(y){const lines=[];let cur=null,inW=false,lastW=null;for(const raw of y.split('\n')){const t=raw.trim();
+    if(/^- text:/.test(t)&&!/^\s{2,}- text:/.test(raw.replace(/^\s{0,}/,m=>m))){}
+    const ind=raw.length-raw.trimStart().length,val=s=>{s=s.replace(/^[^:]+:\s*/,'');if(/^'.*'$/.test(s))s=s.slice(1,-1).replace(/''/g,"'");else if(/^".*"$/.test(s))s=JSON.parse(s);return s};
+    if(t.startsWith('- text:')&&ind===0){cur={text:val(t.slice(2)),start:0,words:[]};lines.push(cur);inW=false}
+    else if(cur&&t.startsWith('start_ms:')&&!inW)cur.start=+val(t)/1000;
+    else if(cur&&t.startsWith('end_ms:')&&!inW)cur.end=+val(t)/1000;
+    else if(cur&&t==='words:')inW=true;
+    else if(cur&&inW&&t.startsWith('- text:')){lastW={text:val(t.slice(2)),start:null};cur.words.push(lastW)}
+    else if(cur&&inW&&lastW&&t.startsWith('start_ms:'))lastW.start=+val(t)/1000}
+  return lines.filter(l=>l.text&&l.text.trim())}
+function parseLrc(txt){const out=[];for(const r of txt.split('\n')){const m=r.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);if(m&&m[3].trim())out.push({text:m[3].trim(),start:+m[1]*60+ +m[2],words:[]})}return out}
+// Verschiebung zwischen Datenbank-Zeiten und deiner Datei finden (z. B. Video mit Intro)
+function lrcOffset(lines,F){const ts=[];lines.forEach(l=>{if(l.words.length)l.words.forEach(w=>w.start!=null&&ts.push(w.start));else ts.push(l.start)});if(!F||!ts.length)return 0;
+  const act=F.act,hop=F.hop,sc=off=>{let s=0;for(const t of ts){const f=Math.round((t+off)/hop);s+=f>=0&&f<act.length?act[f]:-.3}return s/ts.length};
+  let best=0,bv=-9;for(let o=-45;o<=45;o+=.1){const v=sc(o);if(v>bv){bv=v;best=o}}for(let o=best-.15;o<=best+.15;o+=.01){const v=sc(o);if(v>bv){bv=v;best=o}}return best}
+async function lrcLookup(meta,dur){const q=async u=>{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),12000);try{const r=await fetch('https://lrclib.net/api/'+u,{signal:ac.signal});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(to)}};
+  let res=null;if(meta.artist&&meta.title)res=await q('search?'+new URLSearchParams({track_name:meta.title,artist_name:meta.artist}));
+  if(!res||!res.length)res=await q('search?'+new URLSearchParams({q:[meta.artist,meta.title].filter(Boolean).join(' ')}));
+  res=(res||[]).filter(x=>x.syncedLyrics&&!x.instrumental);if(!res.length)return null;
+  res.sort((a,b)=>((a.hasWordSync?0:4)+(a.duration?Math.abs(a.duration-dur)/12:2))-((b.hasWordSync?0:4)+(b.duration?Math.abs(b.duration-dur)/12:2)));
+  const x=res[0];let lines=x.lyricsfile?parseLyricsfile(x.lyricsfile):[];if(!lines.length||!lines.some(l=>l.words.length))lines=parseLrc(x.syncedLyrics);
+  return lines.length?{lines,title:x.trackName,artist:x.artistName,word:lines.some(l=>l.words.length)}:null}
+function applyLrc(r,F){S.userText=false;r.off=lrcOffset(r.lines,F);S.lrc=r;$('#lyr').value=r.lines.map(l=>l.text).join('\n');
+  if(!$('#title').value){$('#title').value=r.title;S.title=r.title}if(!$('#artist').value){$('#artist').value=r.artist;S.artist=r.artist}S.mode='auto';parse()}
+// Zeiten aus der Datenbank auf die Zeilen legen (Wörter über Zeichen-Position zuordnen)
+function lrcTimes(L){const R=S.lrc,used=new Array(R.lines.length).fill(false);let ptr=0;const res=L.map(()=>null);
+  L.forEach((l,i)=>{const nt=normW(l.text);for(let j=ptr;j<Math.min(R.lines.length,ptr+6);j++){if(!used[j]&&normW(R.lines[j].text)===nt){used[j]=true;ptr=j+1;res[i]=R.lines[j];break}}});return res}
+function lrcWordAt(rl,l,off){const toks=l.text.split(/\s+/).filter(Boolean);if(!rl.words.length)return null;let acc='',map=[];rl.words.forEach(w=>{map.push([acc.length,w.start]);acc+=w.text});
+  const flat=acc.replace(/\s+/g,' ');let pos=0;const out=[];for(const t of toks){const k=acc.indexOf(t,pos);const at=k<0?null:k;let st=null;if(at!=null){for(const [c,s] of map)if(c<=at)st=s;pos=at+t.length}out.push(st==null?null:st+off)}return out}
 function asrFail(job,msg){if(job!==asrJob)return;console.warn('ASR',msg);S.asrBusy=false;S.asrFailed=true;showAsr('Automatische Erkennung hier nicht möglich',null,'Füg deinen Text ein – die Zeilen werden gleichmäßig verteilt. Auf der fertigen Website funktioniert die Erkennung.');try{asrW&&asrW.terminate()}catch(_){}asrW=null;updStat()}
 function linesFromAsr(ws){const out=[];let cur=[];ws.forEach((w,i)=>{const pv=ws[i-1];if(cur.length&&((w.t-(pv.e||pv.t))>.55||cur.length>=8||(/[.!?,]$/.test(pv.w)&&cur.length>=3))){out.push(cur);cur=[]}cur.push(w.w)});if(cur.length)out.push(cur);
   return out.map(l=>{const s=l.join(' ').replace(/\s+'/g,"'").replace(/[.,;:]+$/,'');return s.charAt(0).toUpperCase()+s.slice(1)}).join('\n')}
@@ -1458,8 +1508,10 @@ function customPal(){const a=$('#cA').value,b=$('#cB').value,bg=$('#cBg').value;
 ['#cA','#cB','#cBg'].forEach(id=>$(id).addEventListener('input',customPal));
 $('#imgSt').onchange=e=>{S.imgSt=e.target.value;imgPlan();mixImgs();updImgStat()};
 $$('#fmts button').forEach(b=>b.onclick=()=>{$$('#fmts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.fmt=b.dataset.f;sizePreview()});
-let deb;$('#lyr').oninput=()=>{clearTimeout(deb);deb=setTimeout(parse,250)};
-$('#title').oninput=e=>S.title=e.target.value;$('#artist').oninput=e=>S.artist=e.target.value;
+let deb;$('#lyr').oninput=()=>{S.userText=true;clearTimeout(deb);deb=setTimeout(parse,250)};
+$('#title').oninput=e=>{S.title=e.target.value;S.userTitle=true;lrcRetry()};$('#artist').oninput=e=>{S.artist=e.target.value;S.userArtist=true;lrcRetry()};
+// Titel/Künstler geändert → Songtext nochmal suchen
+function lrcRetry(){clearTimeout(lrcRetry.h);lrcRetry.h=setTimeout(async()=>{if(!S.feat||S.lrc||!S.title)return;const lr=await lrcLookup({title:S.title,artist:S.artist},S.dur||S.feat.dur);if(!lr||S.lrc)return;const cur=$('#lyr').value.trim();if(!cur||cur===DEMO.trim()||!S.userText)applyLrc(lr,S.feat);else{lr.off=lrcOffset(lr.lines,S.feat);S.lrc=lr;timing();renderTL()}toast('Original-Songtext gefunden ✓',3000)},1200)}
 
 const DEMO=`# NEONVERS Demo – eigene Zeilen einfach drüberschreiben
 Wieder *Nacht* in der Stadt
