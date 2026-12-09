@@ -952,7 +952,7 @@ function renderFrame(c,cw,T,st,opt={}){
   if(i<0){drawTitle(c,W,H,T,pal,st.title,st.artist,hash(st.title||'x'));}
   else{const l=L[i],end=(L[i+1]?L[i+1].start:Math.max(st.dur,l.start+3)),dur=Math.max(.5,end-l.start),t=T-l.start,p=clamp(t/dur,0,1),bt=Math.exp(-((((T-(st.beat0||0))*st.bpm/60)%1)+1)%1*5);
     const sd=hash(l.raw)+i*7;c.save();const z=1+.05*p;c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);
-    const aim=imgFor(st,l);try{if(aim){const fa=IMG.done.get(imgKey(l)).at,ag=(performance.now()-fa)/600;if(ag<1&&!exporting){SC[l.scene].f(c,W,H,t,p,pal,sd,bt,l);c.globalAlpha=clamp(ag,0,1)}drawAI(c,W,H,aim,t,p,sd,bt,pal,T);c.globalAlpha=1}else SC[l.scene].f(c,W,H,t,p,pal,sd,bt,l)}catch(e){console.error(e)}c.restore();
+    const aim=imgFor(st,l,t);try{if(aim){const ag=(performance.now()-aim.at)/600;if(ag<1&&!exporting){SC[l.scene].f(c,W,H,t,p,pal,sd,bt,l);c.globalAlpha=clamp(ag,0,1)}const ts=t-aim.cut;drawAI(c,W,H,aim.img,ts,clamp(ts/Math.max(.5,dur-aim.cut),0,1),sd+aim.j*13,bt,pal,T);c.globalAlpha=1;if(aim.j&&ts<.12){c.fillStyle='rgba(255,255,255,'+(1-ts/.12)*.35+')';c.fillRect(0,0,W,H)}}else SC[l.scene].f(c,W,H,t,p,pal,sd,bt,l)}catch(e){console.error(e)}c.restore();
     c.save();const vg=c.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.8);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.55)');c.fillStyle=vg;c.fillRect(0,0,W,H);
     const tg=c.createLinearGradient(0,0,0,H*.3);tg.addColorStop(0,'rgba(0,0,0,.55)');tg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=tg;c.fillRect(0,0,W,H*.3);c.restore();
     drawLyric(c,W,H,l,t,dur,pal);
@@ -985,7 +985,7 @@ function timing(){
       else{const sy=l.words.map(w=>sylls(w.t)),tot=sy.reduce((a,b)=>a+b,0),span=Math.min(next-st[i],tot*rate*1.25)*.92;let ac=0;l.words.forEach((w,k)=>{w.at=st[i]+span*ac/tot;ac+=sy[k]})}})}
   else{S.asrUsed=null;const w=L.map(l=>l.words.length+2),sw=w.reduce((a,b)=>a+b,0);let t=S.intro;const span=Math.max(1,total-S.intro-.6);for(let i=0;i<n;i++){L[i].start=L[i].fixed??t;t+=span*w[i]/sw}}
   if(S.mode==='manual'||!S.asrUsed){S.asrUsed=S.mode==='manual'?null:S.asrUsed;L.forEach(l=>{l.hit=null;l.words.forEach(w=>delete w.at)})}
-  if(S.off)L.forEach(l=>{l.start=Math.max(0,l.start+S.off);l.words.forEach(w=>{if(w.at!=null)w.at+=S.off})});updStat()}
+  if(S.off)L.forEach(l=>{l.start=Math.max(0,l.start+S.off);l.words.forEach(w=>{if(w.at!=null)w.at+=S.off})});updStat();if(typeof imgPlan==='function'&&S.lines.length)imgPlan()}
 function updStat(){const el=$('#tstat');if(!el)return;let h,cl='';const L=S.lines;
   const bpm=S.feat?' · '+Math.round(S.feat.bpm)+' BPM':'';
   if(S.asrBusy&&!S.feat)h='⏳ Dein Song wird analysiert …';
@@ -1013,7 +1013,13 @@ const IMGST={film:'cinematic film still, moody night lighting with neon accents,
 const IMG={prompts:new Map(),done:new Map(),jobs:[],run:false,wait:0,fail:0,gen:0,llm:new Set()};
 S.imgSt='film';
 const imgKey=l=>S.imgSt+'|'+l.text.toLowerCase().trim();
-function imgFor(st,l){if(st!==S||S.imgSt==='off'||!l)return null;const r=IMG.done.get(imgKey(l));return r&&r.img}
+const SHOTS=['','extreme close-up detail shot of the key object or face','wide establishing shot of the place','dramatic low angle shot, different moment of the same scene'];
+function lineDur(l){const L=S.lines,i=L.indexOf(l);return Math.max(1,(L[i+1]?L[i+1].start:Math.max(S.dur||0,l.start+3))-l.start)}
+function shotCount(l){return clamp(Math.round(lineDur(l)/1.7),1,4)}
+// Schnittzeitpunkte pro Zeile, auf den Beat gelegt
+function shotCuts(l){const n=shotCount(l),d=lineDur(l),bl=60/(S.bpm||120),b0=S.beat0||0,cuts=[0];for(let j=1;j<n;j++){const t=l.start+d*j/n,sn=b0+Math.round((t-b0)/bl)*bl;cuts.push(clamp(sn-l.start,.6,d-.4))}return cuts}
+function imgFor(st,l,t){if(st!==S||S.imgSt==='off'||!l)return null;const k=imgKey(l),cuts=shotCuts(l);let j=0;cuts.forEach((c,q)=>{if(t>=c)j=q});
+  for(let q=j;q>=0;q--){const r=IMG.done.get(q?k+'#'+q:k);if(r)return{img:r.img,at:r.at,j:q,cut:cuts[q]}}return null}
 function imgSize(){return{'9:16':[576,1024],'4:5':[816,1024],'1:1':[1024,1024],'16:9':[1024,576]}[S.fmt]}
 async function llmPrompts(lines){
   const todo=lines.filter(l=>!IMG.prompts.has(l.text.toLowerCase().trim())&&!IMG.llm.has(l.text.toLowerCase().trim()));if(!todo.length)return;
@@ -1029,9 +1035,9 @@ async function llmPrompts(lines){
 function imgPlan(){clearTimeout(imgPlan.h);imgPlan.h=setTimeout(async()=>{
   const gen=++IMG.gen;if(S.imgSt==='off'||S.tpl!=='lyric'||!S.lines.length){updImgStat();return}
   const lines=[...S.lines];await llmPrompts(lines);if(gen!==IMG.gen)return;
-  const seen=new Set();IMG.jobs=lines.filter(l=>{const k=imgKey(l);if(seen.has(k)||IMG.done.has(k))return false;seen.add(k);return true}).map(l=>({k:imgKey(l),t:l.text.toLowerCase().trim(),st:S.imgSt,i:S.lines.indexOf(l)}));
+  const seen=new Set(),jobs=[];lines.forEach((l,i)=>{const n=shotCount(l);for(let v=0;v<n;v++){const k=imgKey(l)+(v?'#'+v:'');if(seen.has(k)||IMG.done.has(k))continue;seen.add(k);jobs.push({k,t:l.text.toLowerCase().trim(),st:S.imgSt,i:i+v*1e3,v})}});IMG.jobs=jobs;
   // zuerst die Zeile, die gerade läuft, dann der Reihe nach
-  const T=curT(),ci=Math.max(0,S.lines.findLastIndex(l=>l.start<=T));IMG.jobs.sort((a,b)=>((a.i-ci+1e4)%1e4)-((b.i-ci+1e4)%1e4));
+  const T=curT(),ci=Math.max(0,S.lines.findLastIndex(l=>l.start<=T));IMG.jobs.sort((a,b)=>(a.v-b.v)||(((a.i%1e3)-ci+1e3)%1e3)-(((b.i%1e3)-ci+1e3)%1e3));
   updImgStat();imgRun()},700)}
 async function imgRun(){if(IMG.run)return;IMG.run=true;
   while(IMG.jobs.length){const jb=IMG.jobs[0];if(IMG.done.has(jb.k)){IMG.jobs.shift();continue}
@@ -1040,7 +1046,7 @@ async function imgRun(){if(IMG.run)return;IMG.run=true;
     await Promise.all(batch.map(async b=>{const res=await imgFetch(b);if(res==='retry')IMG.jobs.unshift(b)}));updImgStat()}
   IMG.run=false;updImgStat()}
 async function imgFetch(b){
-  const [w,h]=imgSize(),pr=(IMG.prompts.get(b.t)||b.t)+', '+IMGST[b.st]+', no text, no letters, no watermark',seed=hash(b.k)%100000;
+  const [w,h]=imgSize(),pr=(IMG.prompts.get(b.t)||b.t)+(b.v?', '+SHOTS[b.v]:'')+', '+IMGST[b.st]+', no text, no letters, no watermark',seed=hash(b.k)%100000;
   const url=CONFIG.IMG_PROXY?CONFIG.IMG_PROXY.replace(/\/$/,'')+'/image?'+new URLSearchParams({prompt:pr,width:w,height:h,seed}):'https://image.pollinations.ai/prompt/'+encodeURIComponent(pr)+'?width='+w+'&height='+h+'&seed='+seed+'&nologo=true&model=flux';
   try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000);const r=await fetch(url,{signal:ac.signal});clearTimeout(to);
     if(r.status===402||r.status===429||r.status===503){let s=46;try{const j=await r.json(),m=String(j.error&&j.error.message||'').match(/(\d+)\s*s/);if(m)s=+m[1]+1}catch(_){}IMG.wait=Date.now()+s*1000;return'retry'}
@@ -1049,8 +1055,8 @@ async function imgFetch(b){
     if(!CONFIG.IMG_PROXY)IMG.wait=Date.now()+46000;renderTL();return'ok'}
   catch(e){if(++IMG.fail>4){IMG.jobs=[];toast('KI-Bilder gerade nicht erreichbar – es laufen die Neon-Szenen');return'fail'}IMG.wait=Date.now()+5000;return'retry'}}
 function updImgStat(active){const el=$('#imgStat');if(!el)return;if(S.imgSt==='off'||!S.lines.length||S.tpl!=='lyric'){el.style.display='none';return}
-  const keys=[...new Set(S.lines.map(imgKey))],ok=keys.filter(k=>IMG.done.has(k)).length;el.style.display='block';
-  if(ok===keys.length){el.className='tstat ok';el.innerHTML='✓ <b>Alle '+ok+' KI-Bilder fertig</b> – jede Zeile hat ihr eigenes Bild.';return}
+  const keys=[...new Set(S.lines.flatMap(l=>[...Array(shotCount(l))].map((_,v)=>imgKey(l)+(v?'#'+v:''))))],ok=keys.filter(k=>IMG.done.has(k)).length;el.style.display='block';
+  if(ok===keys.length){el.className='tstat ok';el.innerHTML='✓ <b>Alle '+ok+' KI-Bilder fertig</b> – neues Bild etwa alle 1–2 Sekunden, Schnitt immer auf dem Beat.';return}
   const wt=Math.max(0,Math.ceil((IMG.wait-Date.now())/1000));el.className='tstat';
   el.innerHTML='🎨 <b>KI-Bilder: '+ok+' von '+keys.length+' fertig</b>'+(IMG.llm.size?' – Bildideen werden aus deinem Text geschrieben …':IMG.run?(wt>2&&!CONFIG.IMG_PROXY?' – Testzugang: nächstes Bild in '+wt+' s (mit eigenem Bild-Server alle gleichzeitig in ~10 s)':' – wird gemalt …'):'')}
 setInterval(()=>{if(IMG.run)updImgStat()},1000);
