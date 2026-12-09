@@ -1,0 +1,14 @@
+{
+  "name": "Variante C: schlank – Lohnabfüllung, Händler + Weihnachtsmärkte, kaum Werbebudget",
+  "tage_pro_monat": 30,
+  "monate": 12,
+  "passanten_pro_tag": [120, 300],
+  "kaufquote": [0.02, 0.04],
+  "bon": [12, 16],
+  "wareneinsatz_quote": [0.45, 0.55],
+  "fixkosten_monat": [500, 800],
+  "anlaufkurve_monate": 5,
+  "stammkunden_wachstum_monat": [0.0, 0.05],
+  "startkapital": 10000,
+  "anfangsinvestition": 5000
+}

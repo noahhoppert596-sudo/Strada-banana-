@@ -1,0 +1,14 @@
+{
+  "name": "Souvenir-Salz aus dem Kalirevier (eigene Marke, Nebengewerbe)",
+  "tage_pro_monat": 30,
+  "monate": 12,
+  "passanten_pro_tag": [150, 400],
+  "kaufquote": [0.015, 0.035],
+  "bon": [11, 15],
+  "wareneinsatz_quote": [0.38, 0.48],
+  "fixkosten_monat": [1300, 1700],
+  "anlaufkurve_monate": 5,
+  "stammkunden_wachstum_monat": [0.0, 0.05],
+  "startkapital": 10000,
+  "anfangsinvestition": 8000
+}
