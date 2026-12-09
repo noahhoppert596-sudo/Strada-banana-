@@ -269,7 +269,7 @@ footer a:hover{color:var(--tx)}
         </div>
       </div>
 
-      <div class="panel" data-tpl="lyric kinetic phone">
+      <div class="panel" data-tpl="lyric kinetic phone mix">
         <h3><i></i>Text</h3>
         <label class="f">Songtext – eine Zeile = eine Szene</label>
         <textarea class="in" id="lyr" placeholder="Leer lassen – nach dem Hochladen wird dein Text automatisch erkannt.&#10;&#10;Oder hier selbst einfügen, eine Zeile pro Bild:&#10;Wieder *Nacht* in der Stadt&#10;Sie tanzt allein im *Regen*"></textarea>
@@ -277,10 +277,10 @@ footer a:hover{color:var(--tx)}
         <div class="row" style="margin-top:12px"><button class="btn g sm" id="demoBtn">Demo-Text einfügen</button></div>
       </div>
 
-      <div class="panel" data-tpl="lyric kinetic phone">
+      <div class="panel" data-tpl="lyric kinetic phone mix">
         <h3><i></i>Bilder &amp; Timing</h3>
         <div class="tstat" id="tstat"></div>
-        <div class="row" data-tpl="lyric" style="margin:4px 0 6px"><label class="f" style="margin:0">Bilder</label><select class="in" id="imgSt" style="width:auto;padding:7px 10px"><option value="film">KI-Bilder · Film-Look</option><option value="anime">KI-Bilder · Anime</option><option value="toon">KI-Bilder · 3D-Comic</option><option value="dream">KI-Bilder · Traum / Surreal</option><option value="off">Neon-Zeichnungen (ohne KI)</option></select></div>
+        <div class="row" data-tpl="lyric mix" style="margin:4px 0 6px"><label class="f" style="margin:0">Bilder</label><select class="in" id="imgSt" style="width:auto;padding:7px 10px"><option value="film">KI-Bilder · Film-Look</option><option value="anime">KI-Bilder · Anime</option><option value="toon">KI-Bilder · 3D-Comic</option><option value="dream">KI-Bilder · Traum / Surreal</option><option value="off">Neon-Zeichnungen (ohne KI)</option></select></div>
         <div class="tstat" id="imgStat" style="display:none"></div>
         <p class="hint" style="margin:0 0 4px">Zu jeder Zeile erstellt die KI ein eigenes Bild, das zum Satz passt. Bis es fertig ist, läuft eine Neon-Szene. Zeile antippen = Vorschau springt hin.</p>
         <details class="fine"><summary>Feinschliff (optional)</summary>
@@ -933,16 +933,21 @@ const PH_RULES=[['heart',/herz|heart|puls|bpm|atem|breath/],['call',/ruf|anruf|c
  ['achievement',/game|level|gewinn|win|erfolg|sieg|champion|best|blueprint|krone|king/],['calendar',/heute|morgen|tomorrow|today|montag|freitag|wochenende|weekend|tag |day|datum/],['sos',/hilf|help|save me|rette|notfall|emergency|fall/],
  ['playlist',/song|lied|musik|music|hit|charts|album|radio|beat|track/],['search',/such|find|search|google|frag|warum|why|wie |how /],['chat',/schreib|text|nachricht|message|bist du|are you|hey|baby|du |you /],['checklist',/liste|list|plan|muss|need|brauch|todo|erst|dann/]];
 function phPickLocal(l,i,prev){const s=' '+l.text.toLowerCase()+' ';for(const [k,re] of PH_RULES)if(re.test(s)&&k!==prev)return k;const pool=['poster','chat','notify','search','playlist','contact','poster','calendar'];let k=pool[hash(l.text)%pool.length];if(k===prev)k=pool[(hash(l.text)+1)%pool.length];return k}
-async function phPlan(){const gen=++PH.gen;if(S.tpl!=='phone'||!S.lines.length)return;
+const pk=t=>(S.tpl==='mix'?'mix|':'')+t;
+async function phPlan(){const gen=++PH.gen;if((S.tpl!=='phone'&&S.tpl!=='mix')||!S.lines.length)return;const mix=S.tpl==='mix';
   const all=[];S.lines.forEach(l=>phSplit(l.words.map(w=>w.t)).forEach(g=>{const t=g.map(k=>l.words[k].t).join(' ').toLowerCase();if(!all.some(x=>x.text===t))all.push({text:t})}));
-  const todo=all.filter(l=>!PH.plan.has(l.text)&&!PH.busy.has(l.text));if(!todo.length)return;todo.forEach(l=>PH.busy.add(l.text));
+  const todo=all.filter(l=>!PH.plan.has(pk(l.text))&&!PH.busy.has(pk(l.text)));if(!todo.length){mixImgs();return}todo.forEach(l=>PH.busy.add(pk(l.text)));
   const sys='You design smartphone screens for a TikTok lyric video. The lyrics are split into short phrases (each shown ~2 seconds). For EACH phrase choose ONE screen type whose app literally relates to the words of the line, and fill its fields with SHORT values (1-4 words) in the language of the lyrics. Types and fields: chat{name,msgs:[2 short earlier messages]}, notify{app,title}, weather{place,temp,cond}, pay{shop,item,amount}, playlist{title,items:[4 song titles]}, nav{street,dist}, checklist{title,items:[4]}, compass{}, stopwatch{}, alarm{time,label}, translate{from,to,tr: translation of the line}, voicemail{name,date}, fitness{km,kcal,time}, achievement{title,pct}, calendar{title,time,place}, heart{bpm}, sos{}, bank{balance,rows:[{name,amount}]}, search{sugg:[3]}, call{name}, contact{name,place}, location{place}, poster{}. Examples: car/driving -> nav, money -> bank or pay, "call me" -> call, "where are you"/alone -> location, heart -> heart, time -> stopwatch or alarm, night/sleep -> alarm, mother/brother/memories -> voicemail, "help/save me" -> sos, texting someone -> chat. Never the same type twice in a row, vary a lot. No real brand names. Reply ONLY with a JSON array of objects like {"n":1,"a":"weather","f":{"place":"Santorini","temp":"31°","cond":"sonnig"}} where n is the phrase number. Exactly one object per phrase, never merge or skip phrases.';
+  const sysM=sys.replace('You design smartphone screens for a TikTok lyric video.','You direct a TikTok lyric video that MIXES three looks: smartphone app screens, cinematic illustrated scenes, and a neon city backdrop with a big icon.')
+    .replace('Types and fields:','Types and fields: scene{q: English image prompt (max 30 words) that shows the phrase literally, with the recurring main character of the song (define once, repeat the same look), varied camera shots}, city{icon: one of pin,heart,broken,moon,music,plane,car,money,clock,wind,drop,phone,fire,star,crown,eye,lock,gun,rewind,ban}, ')
+    .replace('Never the same type twice in a row, vary a lot.','Mix roughly 40% phone screens, 35% scene, 25% city. Use city for very short punchy phrases and emotions (icon = the key word), scene for people, places, actions and feelings, phone types when an app fits the words. Never the same type twice in a row, vary a lot, make every song look different.');
   for(let i=0;i<todo.length;i+=30){const part=todo.slice(i,i+30);let arr=null;
     try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);const url=CONFIG.IMG_PROXY?CONFIG.IMG_PROXY.replace(/\/$/,'')+'/text':'https://text.pollinations.ai/openai';
-      const r=await fetch(url,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:sys},{role:'user',content:(S.title?'Song: '+S.title+'\n':'')+part.map((l,j)=>(j+1)+'. '+l.text).join('\n')}]})});clearTimeout(to);
+      const r=await fetch(url,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'system',content:mix?sysM:sys},{role:'user',content:(S.title?'Song: '+S.title+'\n':'')+part.map((l,j)=>(j+1)+'. '+l.text).join('\n')}]})});clearTimeout(to);
       const j=await r.json(),m=j.choices[0].message.content.match(/\[[\s\S]*\]/);arr=JSON.parse(m[0])}catch(e){arr=null}
     const byN={};if(Array.isArray(arr))arr.forEach((x,j)=>{if(x&&typeof x==='object')byN[x.n!=null?+x.n-1:j]=x});
-    let prev=null;part.forEach((l,j)=>{PH.busy.delete(l.text);const x=byN[j];const o=x&&PH_TYPES.includes(x.a)?{a:x.a,f:x.f&&typeof x.f==='object'?x.f:{}}:{a:phPickLocal(l,j,prev),f:{}};prev=o.a;PH.plan.set(l.text,o)})}
+    let prev=null;part.forEach((l,j)=>{PH.busy.delete(pk(l.text));const x=byN[j];const ok=x&&(PH_TYPES.includes(x.a)||(mix&&(x.a==='scene'||x.a==='city')));const o=ok?{a:x.a,f:x.f&&typeof x.f==='object'?x.f:{}}:{a:mix?mixPickLocal(l,j,prev):phPickLocal(l,j,prev),f:{}};prev=o.a;PH.plan.set(pk(l.text),o)})}
+  mixImgs();
   if(gen===PH.gen)renderTL()}
 // Zeile in kurze Häppchen (max. ~5 Wörter, an Kommas) teilen – jedes Häppchen bekommt einen eigenen Screen
 function phSplit(words){const out=[];let cur=[];const flush=()=>{if(cur.length)out.push(cur);cur=[]};
@@ -952,7 +957,7 @@ function phSplit(words){const out=[];let cur=[];const flush=()=>{if(cur.length)o
   for(let i=res.length-1;i>0;i--)if(res[i].length===1&&res[i-1].length<=4){res[i-1]=res[i-1].concat(res[i]);res.splice(i,1)}return res}
 function phPhrases(l,dur){const ks=phSplit(l.words.map(w=>w.t)),tt=l.words.map((w,k)=>phWT(l,k,dur));
   return ks.map(g=>({text:g.map(k=>l.words[k].t).join(' ').toLowerCase(),start:g[0]?tt[g[0]]-.08:l.start,words:g.map(k=>({...l.words[k],at:tt[k]}))}))}
-function phFor(l,i){const p=PH.plan.get(l.text);if(p)return p;return{a:phPickLocal(l,i,null),f:{},local:1}}
+function phFor(l,i){const p=PH.plan.get(pk(l.text));if(p)return p;return{a:S.tpl==='mix'?mixPickLocal(l,i,null):phPickLocal(l,i,null),f:{},local:1}}
 // Wortzeiten
 function phWT(l,k,dur){const w=l.words[k];if(w.at!=null)return w.at;const n=l.words.length,span=Math.min(dur*.8,Math.max(.5,n*.34));return l.start+k/n*span}
 // Text Wort für Wort: gesungen = hell, kommt noch = grau. mode 'type' = wird getippt
@@ -1040,12 +1045,13 @@ PHS.poster=(c,o)=>{const {x0,u,th,l,T,dur,H}=o;const g=c.createLinearGradient(0,
   phLyric(c,l,T,dur,-u*31,-u*22,u*62,u*9,{fg:'#1a1a1a',mut:'rgba(0,0,0,.22)',acc:'#1a1a1a'},{wt:800});c.restore()};
 const PH_EMBED=new Set(['chat','notify','translate','voicemail','search','poster','alarm']);
 const PH_DARK=new Set(['nav','stopwatch','compass','heart','sos','alarm','bank','call','fitness']);
-TPL.phone=(c,W,H,T,st,pal,au)=>{
+const phoneFrame=(c,W,H,T,st,pal,au)=>{
   const L=st.lines;let i=-1;for(let j=0;j<L.length;j++)if(L[j].start<=T)i=j;
   const Wd=Math.min(W,H*.5625),x0=(W-Wd)/2,u=Wd/100;
   if(i<0||!L.length){c.fillStyle='#000';c.fillRect(0,0,W,H);ptx(c,(st.title||'dein song').toLowerCase(),W/2,H*.47,u*8,'#fff',800,'center');ptx(c,(st.artist||'').toLowerCase(),W/2,H*.47+u*7,u*3.6,pal.a,600,'center');return}
   const L0=L[i],end0=L[i+1]?L[i+1].start:Math.max(st.dur,L0.start+3),ph=phPhrases(L0,Math.max(.5,end0-L0.start));let pi=0;ph.forEach((x,q)=>{if(T>=x.start||q===0)pi=q});
-  const P=ph[pi],l={text:P.text,words:P.words,start:pi?P.start:L0.start},end=ph[pi+1]?ph[pi+1].start:end0,dur=Math.max(.4,end-l.start),t=T-l.start,p=clamp(t/dur,0,1),pl=st===S?phFor(l,i*10+pi):{a:['chat','weather','nav','heart','location','bank'][(i*2+pi)%6],f:{}};
+  const P=ph[pi],l={text:P.text,words:P.words,start:pi?P.start:L0.start},end=ph[pi+1]?ph[pi+1].start:end0,dur=Math.max(.4,end-l.start),t=T-l.start,p=clamp(t/dur,0,1),pl=st===S?phFor(l,i*10+pi):{a:(st.tpl==='mix'?['scene','chat','city','nav','scene','heart']:['chat','weather','nav','heart','location','bank'])[(i*2+pi)%6],f:{}};
+  if(pl.a==='scene'||pl.a==='city'){mixFrame(c,W,H,T,st,pal,au,{l,t,p,dur,pl,u,x0,i,pi});return}
   const dark=PH_DARK.has(pl.a)?true:pl.a==='weather'||pl.a==='poster'?false:(hash(l.text)%3===0);
   const th=dark?{dark:1,bg:'#000',card:'#1c1c1e',fg:'#fff',mut:'rgba(255,255,255,.32)',sub:'#8e8e93',line:'#38383a',acc:pal.a}:{dark:0,bg:'#f2f2f7',card:'#fff',fg:'#000',mut:'rgba(0,0,0,.22)',sub:'#8e8e93',line:'#e5e5ea',acc:pal.a};
   if(pl.a==='weather'){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#2f7fd6');g.addColorStop(1,'#7cb8ee');c.fillStyle=g;c.fillRect(0,0,W,H);th.fg='#fff';th.card='rgba(255,255,255,.18)';th.mut='rgba(255,255,255,.4)';th.sub='rgba(255,255,255,.75)'}
@@ -1060,7 +1066,59 @@ TPL.phone=(c,W,H,T,st,pal,au)=>{
   if(!embed){const fs=u*7.2,yy=pl.a==='weather'||pl.a==='call'?H-u*30:H*.5>u*90?u*20:u*16;c.save();c.globalAlpha=clamp(t/.15,0,1);phLyric(c,l,T,dur,x0+u*7,yy,u*86,fs,th,{wt:800});c.restore()}
   // harter Schnitt-Blitz
   if(t<.08){c.fillStyle=th.dark?'rgba(255,255,255,'+(1-t/.08)*.25+')':'rgba(0,0,0,'+(1-t/.08)*.15+')';c.fillRect(0,0,W,H)}};
-const TPLS=[{k:'phone',n:'Handy-Story',d:'Jede Zeile wird ein passender Handy-Screen, Text Wort für Wort'},{k:'lyric',n:'Lyric-Video',d:'KI-Bilder passend zum Text, Karaoke Wort für Wort'},{k:'countdown',n:'Countdown',d:'Zahl zählt runter bis zum Drop, Ringe tanzen zum Beat'},{k:'ringe',n:'Ring-Spiel',d:'Ball zerschlägt Ring für Ring, Sound wird klarer'},{k:'cover',n:'Cover-Player',d:'Dein Cover dreht sich, Spektrum + Fortschritt'},{k:'kinetic',n:'Wort für Wort',d:'Riesige Wörter im Takt deines Textes'}];
+TPL.phone=phoneFrame;TPL.mix=phoneFrame;
+function mixPickLocal(l,i,prev){const n=l.words?l.words.length:l.text.split(' ').length,h=hash(l.text);const ph=phPickLocal(l,i,prev);const strong=PH_RULES.some(([k,re])=>re.test(' '+l.text.toLowerCase()+' '));
+  let k=n<=2?'city':strong&&h%3?ph:(h%5<3?'scene':'city');if(k===prev)k=k==='scene'?'city':'scene';return k}
+const MIX_ICONS=[['heart',/herz|heart|lieb|love|verliebt/],['broken',/gebrochen|broken|schmerz|pain|tränen|weh/],['pin',/wo |where|standort|hier|da$|ort/],['moon',/nacht|night|mond|moon|schlaf|dunkel/],['music',/song|lied|tanz|dance|musik|beat|stimme/],['plane',/flug|flieg|fly|plane|reise/],['car',/auto|car|fahr|drive|benz|porsche|coup/],['money',/geld|money|cash|euro|reich|rich|k$/],['clock',/zeit|time|uhr|stund|minute|warte/],['wind',/luft|air|wind|atem|breath/],['drop',/tränen|tears|regen|rain|wein|cry|wasser/],['phone',/ruf|call|anruf|schreib|nachricht|text/],['fire',/feuer|fire|brenn|heiß|hot|flamm/],['star',/star|stern|ruhm|fame|shine|glanz/],['crown',/king|könig|krone|boss|chef|best/],['eye',/sieh|guck|look|seh|blick|eyes|augen/],['lock',/frei|free|gefangen|knast|lock|schloss/],['gun',/schuss|schüsse|shot|waffe|gun|knall/],['rewind',/zurück|back|früher|damals|spul/],['ban',/nein|no |nie|never|kein|nicht/]];
+function mixIcon(pl,l){const f=pl.f&&pl.f.icon;if(f&&MIX_ICONS.some(x=>x[0]===f))return f;const s=' '+l.text.toLowerCase()+' ';for(const [k,re] of MIX_ICONS)if(re.test(s))return k;return['star','heart','moon','music','eye'][hash(l.text)%5]}
+function drawIcon(c,k,x,y,r,col){c.save();c.translate(x,y);c.strokeStyle=col;c.fillStyle=col;c.lineWidth=r*.12;c.lineCap='round';c.lineJoin='round';const P=()=>c.beginPath();
+  if(k==='heart'||k==='broken'){P();c.moveTo(0,r*.55);c.bezierCurveTo(-r*1.1,-r*.1,-r*.5,-r*.9,0,-r*.35);c.bezierCurveTo(r*.5,-r*.9,r*1.1,-r*.1,0,r*.55);c.fill();if(k==='broken'){c.strokeStyle='#111';c.lineWidth=r*.1;P();c.moveTo(0,-r*.35);c.lineTo(-r*.12,0);c.lineTo(r*.1,r*.15);c.lineTo(0,r*.5);c.stroke()}}
+  else if(k==='pin'){P();c.arc(0,-r*.2,r*.5,Math.PI,0);c.lineTo(0,r*.7);c.closePath();c.fill();c.fillStyle='#111';P();c.arc(0,-r*.2,r*.18,0,TAU);c.fill()}
+  else if(k==='moon'){P();c.arc(0,0,r*.6,0,TAU);c.fill();c.globalCompositeOperation='destination-out';P();c.arc(r*.28,-r*.2,r*.5,0,TAU);c.fill()}
+  else if(k==='music'){P();c.arc(-r*.3,r*.4,r*.2,0,TAU);c.arc(r*.35,r*.28,r*.2,0,TAU);c.fill();c.fillRect(-r*.14,-r*.5,r*.1,r*.9);c.fillRect(r*.51,-r*.62,r*.1,r*.9);c.beginPath();c.moveTo(-r*.14,-r*.5);c.lineTo(r*.61,-r*.62);c.lineTo(r*.61,-r*.42);c.lineTo(-r*.14,-r*.3);c.fill()}
+  else if(k==='plane'){c.rotate(-.5);P();c.moveTo(-r*.7,0);c.lineTo(r*.7,0);c.stroke();P();c.moveTo(-r*.1,0);c.lineTo(r*.2,-r*.55);c.lineTo(r*.3,0);c.lineTo(r*.2,r*.55);c.closePath();c.fill();P();c.moveTo(-r*.6,0);c.lineTo(-r*.7,-r*.25);c.lineTo(-r*.5,0);c.fill()}
+  else if(k==='car'){P();c.roundRect(-r*.7,-r*.05,r*1.4,r*.4,r*.1);c.fill();P();c.moveTo(-r*.4,-r*.05);c.lineTo(-r*.25,-r*.35);c.lineTo(r*.3,-r*.35);c.lineTo(r*.45,-r*.05);c.fill();c.fillStyle='#111';[-.4,.4].forEach(a=>{P();c.arc(r*a,r*.35,r*.16,0,TAU);c.fill()})}
+  else if(k==='money'){c.font='900 '+r*1.3+'px Inter';c.textAlign='center';c.textBaseline='middle';c.fillText('€',0,r*.05)}
+  else if(k==='clock'){P();c.arc(0,0,r*.6,0,TAU);c.stroke();P();c.moveTo(0,0);c.lineTo(0,-r*.4);c.moveTo(0,0);c.lineTo(r*.3,r*.1);c.stroke()}
+  else if(k==='wind'){[[-.3,.5],[0,.7],[.3,.4]].forEach(([y,w])=>{P();c.moveTo(-r*.6,r*y);c.lineTo(r*(w-.3),r*y);c.arc(r*(w-.3),r*(y-.12),r*.12,Math.PI/2,-Math.PI*1.2,true);c.stroke()})}
+  else if(k==='drop'){P();c.moveTo(0,-r*.65);c.bezierCurveTo(r*.6,0,r*.45,r*.6,0,r*.6);c.bezierCurveTo(-r*.45,r*.6,-r*.6,0,0,-r*.65);c.fill()}
+  else if(k==='phone'){P();c.roundRect(-r*.35,-r*.65,r*.7,r*1.3,r*.12);c.stroke();P();c.arc(0,r*.45,r*.06,0,TAU);c.fill()}
+  else if(k==='fire'){P();c.moveTo(0,-r*.7);c.bezierCurveTo(r*.6,-r*.1,r*.5,r*.6,0,r*.6);c.bezierCurveTo(-r*.5,r*.6,-r*.6,0,-r*.15,-r*.25);c.bezierCurveTo(-r*.1,0,0,-r*.1,0,-r*.7);c.fill()}
+  else if(k==='star'){P();for(let i=0;i<10;i++){const rr=i%2?r*.28:r*.65,a=i/10*TAU-Math.PI/2;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.fill()}
+  else if(k==='crown'){P();c.moveTo(-r*.6,r*.35);c.lineTo(-r*.6,-r*.35);c.lineTo(-r*.3,0);c.lineTo(0,-r*.5);c.lineTo(r*.3,0);c.lineTo(r*.6,-r*.35);c.lineTo(r*.6,r*.35);c.closePath();c.fill()}
+  else if(k==='eye'){P();c.moveTo(-r*.7,0);c.quadraticCurveTo(0,-r*.6,r*.7,0);c.quadraticCurveTo(0,r*.6,-r*.7,0);c.stroke();P();c.arc(0,0,r*.2,0,TAU);c.fill()}
+  else if(k==='lock'){P();c.roundRect(-r*.45,-r*.05,r*.9,r*.65,r*.1);c.fill();P();c.arc(0,-r*.05,r*.3,Math.PI,0);c.stroke()}
+  else if(k==='gun'){P();c.arc(0,0,r*.12,0,TAU);c.fill();for(let i=0;i<12;i++){const a=i/12*TAU;P();c.moveTo(Math.cos(a)*r*.25,Math.sin(a)*r*.25);c.lineTo(Math.cos(a)*r*.65,Math.sin(a)*r*.65);c.stroke()}}
+  else if(k==='rewind'){[-.35,.1].forEach(dx=>{P();c.moveTo(r*(dx+.35),-r*.4);c.lineTo(r*dx-r*.1,0);c.lineTo(r*(dx+.35),r*.4);c.fill()})}
+  else if(k==='ban'){P();c.arc(0,0,r*.55,0,TAU);c.stroke();P();c.moveTo(-r*.38,r*.38);c.lineTo(r*.38,-r*.38);c.stroke()}
+  c.restore()}
+// Neon-Stadt im Hintergrund (Farben aus der gewählten Farbwelt)
+function drawCity(c,W,H,T,pal,sd,au){const A=hexRGB(pal.a),g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,rgba(A.map(v=>v*.18),1));g.addColorStop(.6,rgba(A.map(v=>v*.32),1));g.addColorStop(1,'#050407');c.fillStyle=g;c.fillRect(0,0,W,H);
+  const cx=W*(.5+((sd%7)-3)*.05),cy=H*.42;for(let k=3;k>=1;k--){c.fillStyle=rgba(A.map(v=>v*(.3+k*.1)),.35);c.beginPath();c.arc(cx,cy,W*(.25+k*.12)*(1+au.bass*.03),0,TAU);c.fill()}
+  const r=rng(sd),base=H*.74;for(let layer=0;layer<2;layer++){let x=-20;while(x<W){const w=W*(.07+r()*.09),h=H*(.1+r()*(layer?.22:.32));c.fillStyle=layer?'#0b0709':'#170c10';c.fillRect(x,base-h+(layer?H*.04:0),w,h+H);
+      if(layer)for(let yy=base-h+H*.06;yy<base;yy+=H*.018)for(let xx=x+w*.15;xx<x+w*.85;xx+=w*.2){const on=(hash(Math.floor(xx)+'_'+Math.floor(yy))+Math.floor(T*.5))%9<2;if(on){c.fillStyle=r()<.5?'#ffd27a':rgba(A,.9);c.fillRect(xx,yy,W*.008,H*.006)}}x+=w+W*.005}}
+  c.fillStyle='#050305';c.fillRect(0,base+H*.04,W,H);c.save();c.strokeStyle=rgba(A,1);c.shadowColor=rgba(A,1);c.shadowBlur=18;c.lineWidth=4;c.beginPath();c.moveTo(0,base+H*.06);c.quadraticCurveTo(W*.5,base+H*.02,W,base+H*.07);c.stroke();c.restore()}
+// große Schrift oben: Wort für Wort, Schlüsselwörter farbig
+function bigCaption(c,W,H,l,T,dur,pal,y0){const n=l.words.length;let fs=W*(n<=2?.15:n<=4?.12:.095);const words=l.words.map(w=>w.t.toUpperCase());
+  const lay=()=>{c.font=fs+'px Anton, Impact, sans-serif';const rows=[[]];let rw=0;const sp=fs*.22;words.forEach((w,k)=>{const ww=c.measureText(w).width;if(rows[rows.length-1].length&&rw+sp+ww>W*.88){rows.push([]);rw=0}rows[rows.length-1].push({w,k,ww});rw+=(rw?sp:0)+ww});return rows};
+  let rows=lay();while(rows.length>3&&fs>W*.05){fs*=.88;rows=lay()}const sp=fs*.22,keys=new Set();let best=-1;words.forEach((w,k)=>{if(l.words[k].acc)keys.add(k);if(w.length>4&&(best<0||w.length>words[best].length))best=k});if(!keys.size&&best>=0&&n>1)keys.add(best);
+  let y=y0+fs;c.textBaseline='alphabetic';for(const row of rows){const rwid=row.reduce((a,b)=>a+b.ww,0)+sp*(row.length-1);let x=W/2-rwid/2;for(const it of row){const t0=phWT(l,it.k,dur),a=clamp((T-t0)/.09,0,1);if(a>0){const sc=1+.25*(1-ease(a));c.save();c.translate(x+it.ww/2,y-fs*.35);c.scale(sc,sc);c.translate(-(x+it.ww/2),-(y-fs*.35));c.globalAlpha=a;
+      c.lineWidth=fs*.08;c.strokeStyle='rgba(0,0,0,.6)';c.lineJoin='round';c.strokeText(it.w,x,y);c.fillStyle=keys.has(it.k)?(it.k%2?pal.b:pal.a):'#fff';c.shadowColor=keys.has(it.k)?c.fillStyle:'rgba(0,0,0,.5)';c.shadowBlur=keys.has(it.k)?24:10;c.fillText(it.w,x,y);c.restore()}x+=it.ww+sp}y+=fs*1.02}}
+const MIXAP=new Map();
+function mixFrame(c,W,H,T,st,pal,au,{l,t,p,dur,pl,u,x0,i,pi}){const sd=hash(l.text)+i*7+pi,bt=Math.exp(-Math.max(0,T-au.lastBeat)*6);
+  if(pl.a==='scene'){const im=st===S&&IMG.done.get('mix|'+l.text);c.save();const z=1+.05*p+bt*.01;c.translate(W/2,H/2);c.scale(z,z);c.translate(-W/2,-H/2);
+    if(im)drawAI(c,W,H,im.img,t,p,sd,bt,pal,T);else{let ap=MIXAP.get(l.text);if(!ap){ap=autoPick(l.text,i,{scene:null,comp:null});MIXAP.set(l.text,ap)}try{(SC[ap.scene]||SC[SCN[0]]).f(c,W,H,t,p,pal,sd,bt,{text:l.text,words:l.words,comp:ap.comp,raw:l.text})}catch(e){bg(c,W,H,pal)}}c.restore();
+    const tg=c.createLinearGradient(0,0,0,H*.35);tg.addColorStop(0,'rgba(0,0,0,.65)');tg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=tg;c.fillRect(0,0,W,H*.35)}
+  else{drawCity(c,W,H,T,pal,hash(st.title||'x')+i,au);const k=mixIcon(pl,l),cx=W/2+(sd%3-1)*W*.22,cy=H*.6,r=Math.min(W,H)*.13*(1+bt*.06),q=ease(clamp(t/.35,0,1));
+    c.save();c.globalAlpha=q;c.translate(0,(1-q)*H*.05);c.shadowColor=pal.a;c.shadowBlur=40;rrect(c,cx-r*1.2,cy-r*1.2,r*2.4,r*2.4,r*.5,'rgba(20,14,18,.92)','rgba(255,255,255,.12)');c.shadowBlur=30;drawIcon(c,k,cx,cy,r*1.3,pal.a);c.restore();
+    // kleine Neben-Kachel
+    const k2=MIX_ICONS[(sd>>3)%MIX_ICONS.length][0],sx=cx<W/2?W*.8:W*.2;c.save();c.globalAlpha=.85*q;rrect(c,sx-r*.6,cy+r*.2,r*1.2,r*1.2,r*.25,'rgba(20,14,18,.9)','rgba(255,255,255,.1)');drawIcon(c,k2,sx,cy+r*.8,r*.7,pal.b);c.restore()}
+  bigCaption(c,W,H,l,T,dur,pal,H*(W<H?.07:.05));
+  if(t<.07){c.fillStyle='rgba(255,255,255,'+(1-t/.07)*.3+')';c.fillRect(0,0,W,H)}}
+// KI-Bilder für Szenen im Mix
+function mixImgs(){if(S.tpl!=='mix'||S.imgSt==='off')return;const jobs=[];let n=0;for(const [k,v] of PH.plan){if(!k.startsWith('mix|')||v.a!=='scene')continue;const t=k.slice(4);if(IMG.done.has(k)||IMG.jobs.some(j=>j.k===k))continue;IMG.prompts.set(t,v.f&&v.f.q?String(v.f.q):'a scene showing: "'+t+'"');jobs.push({k,t,st:S.imgSt,i:n++,v:0})}
+  if(jobs.length){IMG.jobs.push(...jobs);imgRun()}}
+const TPLS=[{k:'mix',n:'Auto-Mix',d:'Stadt, Handy & Bilder – passend zu jedem Wort, jedes Lied anders'},{k:'phone',n:'Handy-Story',d:'Jede Zeile wird ein passender Handy-Screen, Text Wort für Wort'},{k:'lyric',n:'Lyric-Video',d:'KI-Bilder passend zum Text, Karaoke Wort für Wort'},{k:'countdown',n:'Countdown',d:'Zahl zählt runter bis zum Drop, Ringe tanzen zum Beat'},{k:'ringe',n:'Ring-Spiel',d:'Ball zerschlägt Ring für Ring, Sound wird klarer'},{k:'cover',n:'Cover-Player',d:'Dein Cover dreht sich, Spektrum + Fortschritt'},{k:'kinetic',n:'Wort für Wort',d:'Riesige Wörter im Takt deines Textes'}];
 
 /* ============ lyric text ============ */
 function drawLyric(c,W,H,L,t,dur,pal){
@@ -1099,7 +1157,7 @@ function renderFrame(c,cw,T,st,opt={}){
   c.setTransform(1,0,0,1,0,0)}
 
 /* ============ lyrics parsing & timing ============ */
-const S={hero:'w',off:0,asr:null,asrBusy:false,asrUsed:null,beat:false,tpl:'lyric',cdStart:2000,cdDir:'down',cdEnd:'FREI!',rgN:10,rgSnd:'up',rgEnd:'FREI!',cycle:true,cover:null,lines:[],dur:0,title:'',artist:'',pal:'pink',fmt:'9:16',bpm:120,intro:2,mode:'auto',manual:[],over:{}};
+const S={hero:'w',off:0,asr:null,asrBusy:false,asrUsed:null,beat:false,tpl:'mix',cdStart:2000,cdDir:'down',cdEnd:'FREI!',rgN:10,rgSnd:'up',rgEnd:'FREI!',cycle:true,cover:null,lines:[],dur:0,title:'',artist:'',pal:'pink',fmt:'9:16',bpm:120,intro:2,mode:'auto',manual:[],over:{}};
 function parse(){
   const raw=$('#lyr').value.split('\n').map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));let prev={scene:null,comp:null};
   S.lines=raw.map((r,i)=>{let fixed=null;const m=r.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*/);let txt=r;if(m){fixed=+m[1]*60+ +m[2];txt=r.slice(m[0].length)}
@@ -1191,8 +1249,9 @@ async function imgFetch(b){
     const bl=await r.blob(),img=new Image();img.src=URL.createObjectURL(bl);await img.decode();IMG.done.set(b.k,{img,at:performance.now()});IMG.fail=0;
     if(!CONFIG.IMG_PROXY)IMG.wait=Date.now()+46000;renderTL();return'ok'}
   catch(e){if(++IMG.fail>4){IMG.jobs=[];toast('KI-Bilder gerade nicht erreichbar – es laufen die Neon-Szenen');return'fail'}IMG.wait=Date.now()+5000;return'retry'}}
-function updImgStat(active){const el=$('#imgStat');if(!el)return;if(S.imgSt==='off'||!S.lines.length||S.tpl!=='lyric'){el.style.display='none';return}
-  const keys=[...new Set(S.lines.flatMap(l=>[...Array(shotCount(l))].map((_,v)=>imgKey(l)+(v?'#'+v:''))))],ok=keys.filter(k=>IMG.done.has(k)).length;el.style.display='block';
+function updImgStat(active){const el=$('#imgStat');if(!el)return;if(S.imgSt==='off'||!S.lines.length||(S.tpl!=='lyric'&&S.tpl!=='mix')){el.style.display='none';return}
+  const keys=S.tpl==='mix'?[...PH.plan].filter(([k,v])=>k.startsWith('mix|')&&v.a==='scene').map(([k])=>k):[...new Set(S.lines.flatMap(l=>[...Array(shotCount(l))].map((_,v)=>imgKey(l)+(v?'#'+v:''))))];if(!keys.length){el.style.display='none';return}
+  const ok=keys.filter(k=>IMG.done.has(k)).length;el.style.display='block';
   if(ok===keys.length){el.className='tstat ok';el.innerHTML='✓ <b>Alle '+ok+' KI-Bilder fertig</b> – neues Bild etwa alle 1–2 Sekunden, Schnitt immer auf dem Beat.';return}
   const wt=Math.max(0,Math.ceil((IMG.wait-Date.now())/1000));el.className='tstat';
   el.innerHTML='🎨 <b>KI-Bilder: '+ok+' von '+keys.length+' fertig</b>'+(IMG.llm.size?' – Bildideen werden aus deinem Text geschrieben …':IMG.run?(wt>2&&!CONFIG.IMG_PROXY?' – Testzugang: nächstes Bild in '+wt+' s (mit eigenem Bild-Server alle gleichzeitig in ~10 s)':' – wird gemalt …'):'')}
@@ -1380,7 +1439,7 @@ function buildPals(){$('#pals').innerHTML=Object.entries(PALS).map(([k,p])=>`<bu
 function mixHex(h,f){const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=x=>Math.round(x*f).toString(16).padStart(2,'0');return'#'+m(r)+m(g)+m(b)}
 function customPal(){const a=$('#cA').value,b=$('#cB').value,bg=$('#cBg').value;PALS.custom={name:'Eigene',a,b,c:b,bg1:bg,bg2:mixHex(bg,.25)};S.pal='custom';buildPals()}
 ['#cA','#cB','#cBg'].forEach(id=>$(id).addEventListener('input',customPal));
-$('#imgSt').onchange=e=>{S.imgSt=e.target.value;imgPlan();updImgStat()};
+$('#imgSt').onchange=e=>{S.imgSt=e.target.value;imgPlan();mixImgs();updImgStat()};
 $$('#fmts button').forEach(b=>b.onclick=()=>{$$('#fmts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');S.fmt=b.dataset.f;sizePreview()});
 let deb;$('#lyr').oninput=()=>{clearTimeout(deb);deb=setTimeout(parse,250)};
 $('#title').oninput=e=>S.title=e.target.value;$('#artist').oninput=e=>S.artist=e.target.value;
@@ -1402,7 +1461,7 @@ $('#demoBtn').onclick=()=>loadDemo(false);
 $('#heroDemo').onclick=async()=>{location.hash='studio';await loadDemo(true)};
 
 /* ============ templates UI ============ */
-const needsText=()=>S.tpl==='lyric'||S.tpl==='kinetic'||S.tpl==='phone';
+const needsText=()=>['lyric','kinetic','phone','mix'].includes(S.tpl);
 function applyTpl(){setTimeout(imgPlan,0);$$('[data-tpl]').forEach(e=>e.classList.toggle('hide',!e.dataset.tpl.split(' ').includes(S.tpl)));$$('.tpc').forEach(b=>b.classList.toggle('on',b.dataset.k===S.tpl))}
 function buildTpls(){$('#tpls').innerHTML=TPLS.map(t=>`<button class="tpc" data-k="${t.k}"><canvas width="180" height="320"></canvas><b>${t.n}</b><span>${t.d}</span></button>`).join('');
   $$('.tpc').forEach(b=>{b.onclick=()=>{S.tpl=b.dataset.k;applyTpl();seekTo(Math.min(curT(),totalT()))};const st={...S,tpl:b.dataset.k,title:'Neon Nacht',artist:'@neonvers',fmt:'9:16',lines:HERO.lines,dur:12,bpm:140};renderFrame(b.querySelector('canvas').getContext('2d'),180,b.dataset.k==='lyric'?HERO.lines[1].start+1.2:b.dataset.k==='kinetic'?HERO.lines[0].start+.4:4.2,st)});applyTpl()}
