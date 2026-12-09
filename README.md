@@ -35,3 +35,8 @@ Eine Vorlage, vier Branchen (Bau, Gastro, Hotel, Beauty). Per Link personalisier
 Parameter: `n`, `name`, `ort`, `tel`, `str`, `farbe` (Hex ohne #), `von`. Fotos: Unsplash.
 
 Live: https://noahhoppert596-sudo.github.io/Strada-banana-/demo/
+
+## NEONVERS – Lyric-Video-Generator
+Song hochladen (oder Beat generieren), Text einfügen, fertiges Neon-Lyric-Video exportieren. 16 animierte Szenen werden passend zum Text gewählt, Karaoke-Text Wort für Wort, Timing automatisch oder live getippt. Free (720p, 30 Sek., Wasserzeichen) und Premium 9,99 €/Monat (Testmodus – Stripe-Link im CONFIG-Block eintragen). Alles läuft im Browser.
+
+Live: https://noahhoppert596-sudo.github.io/Strada-banana-/neonvers/
