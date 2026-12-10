@@ -1,0 +1,34 @@
+{
+ "ausgabe": "video3_serie_teil1.mp4",
+ "kennzeichnung": "",
+ "teile": [
+  {
+   "karte": "#16110d",
+   "dauer": 2.6,
+   "titel": "Ich hab 32 Dönerläden\num Fulda ohne\nWebsite gefunden"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 0,
+   "dauer": 3.0,
+   "text": "Für jeden hab ich schon\neine Seite gebaut"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 5,
+   "dauer": 3.4,
+   "text": "Mit Speisekarte, Karte\nund Anruf-Knopf"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 12.5,
+   "dauer": 2.8,
+   "text": "Morgen geh ich vorbei\nund zeig sie ihnen"
+  },
+  {
+   "karte": "#ff6a1a",
+   "dauer": 3.0,
+   "titel": "Wie viele sagen ja?\nTeil 2 folgt"
+  }
+ ]
+}

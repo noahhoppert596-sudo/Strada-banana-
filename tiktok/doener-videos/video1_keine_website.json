@@ -1,0 +1,40 @@
+{
+ "ausgabe": "video1_keine_website.mp4",
+ "kennzeichnung": "",
+ "teile": [
+  {
+   "karte": "#16110d",
+   "dauer": 2.4,
+   "titel": "Dein Dönerladen hat\nkeine Website?"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 0,
+   "dauer": 3.2,
+   "text": "So könnte sie aussehen"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 4.2,
+   "dauer": 3.3,
+   "text": "Speisekarte direkt am Handy"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 8.5,
+   "dauer": 3.3,
+   "text": "Öffnungszeiten +\n„Jetzt geöffnet“ live"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 12.4,
+   "dauer": 3.0,
+   "text": "Ein Tipp – und der Kunde ruft an"
+  },
+  {
+   "karte": "#ff6a1a",
+   "dauer": 3.2,
+   "titel": "Imbiss in Osthessen?\nSchreib mir „DÖNER“"
+  }
+ ]
+}

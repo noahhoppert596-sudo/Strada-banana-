@@ -1,0 +1,12 @@
+{
+ "ausgabe": "fertig.mp4",
+ "kennzeichnung": "Werbung · KI-generierte Szenen",
+ "teile": [
+  {"karte": "#111111", "dauer": 2.2, "titel": "Was steckt in diesem\nSerum, das gerade\nalle kaufen?"},
+  {"datei": "flow_produkt_closeup.mp4", "start": 0, "dauer": 3.0, "text": "Über 10.000 Verkäufe im TikTok Shop"},
+  {"datei": "flow_zutat1.mp4", "start": 0, "dauer": 3.0, "text": "Niacinamid – laut Hersteller\nfür ebenmäßigere Haut"},
+  {"datei": "handy_anwendung.mp4", "start": 1, "dauer": 3.5, "text": "So benutzt man es:\n2 Pumpstöße, morgens & abends"},
+  {"bild": "produkt_foto.jpg", "dauer": 2.5, "text": "Gerade 24,99 € statt 34,99 €"},
+  {"karte": "#ff3b6b", "dauer": 2.5, "titel": "Link im Video"}
+ ]
+}

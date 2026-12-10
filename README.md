@@ -44,3 +44,11 @@ Vorlage für Döner-/Kebab-Läden mit animiertem Spieß, Speisekarte mit Reitern
 - Eigene Angaben (Telefon, Preise) oben in `seiten_bauen.py` bei „EDIT“ eintragen
 
 Live (fiktiver Beispielbetrieb): https://noahhoppert596-sudo.github.io/Strada-banana-/doener/
+
+## TikTok-Werkzeuge
+- `tiktok/schnitt.py` – schneidet Clips, Fotos und Texttafeln zu einem fertigen 9:16-Video mit Untertiteln und Kennzeichnung
+- `tiktok/website_aufnahme.js` – nimmt eine Website als Handy-Scroll-Video auf (1080×1920)
+- `tiktok/doener-videos/` – 3 fertige Videos fürs Website-Angebot
+- `tiktok/shop/` – Leitfaden, Skripte und Beispiel-Plan für TikTok-Shop-Affiliate
+
+Der 2-Tage-Startplan steht in `START-HIER.md`.

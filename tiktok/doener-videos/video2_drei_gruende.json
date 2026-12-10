@@ -1,0 +1,34 @@
+{
+ "ausgabe": "video2_drei_gruende.mp4",
+ "kennzeichnung": "",
+ "teile": [
+  {
+   "karte": "#16110d",
+   "dauer": 2.6,
+   "titel": "3 Gründe, warum\ndein Imbiss eine\nWebsite braucht"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 0.5,
+   "dauer": 3.4,
+   "text": "1. Leute googeln, bevor sie losgehen"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 4.5,
+   "dauer": 3.4,
+   "text": "2. Speisekarte & Preise ohne Anruf"
+  },
+  {
+   "datei": "clips/demo_scroll.mp4",
+   "start": 9.5,
+   "dauer": 3.4,
+   "text": "3. Wirkt seriöser als nur\nein Google-Eintrag"
+  },
+  {
+   "karte": "#ff6a1a",
+   "dauer": 3.2,
+   "titel": "Ich bau sie dir.\nFulda & Umgebung"
+  }
+ ]
+}
