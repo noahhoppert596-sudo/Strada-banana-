@@ -35,3 +35,12 @@ Eine Vorlage, vier Branchen (Bau, Gastro, Hotel, Beauty). Per Link personalisier
 Parameter: `n`, `name`, `ort`, `tel`, `str`, `farbe` (Hex ohne #), `von`. Fotos: Unsplash.
 
 Live: https://noahhoppert596-sudo.github.io/Strada-banana-/demo/
+
+## Döner-Vorlage – Websites für Imbisse (Akquise-Werkzeug)
+Vorlage für Döner-/Kebab-Läden mit animiertem Spieß, Speisekarte mit Reitern, Live-Status „Jetzt geöffnet“, Öffnungszeiten, Karte und Anruf-Leiste am Handy.
+
+- `doener/tools/laeden_suchen.py` – sucht Läden ohne Website aus OpenStreetMap (Standard: 100 km um Fulda) → `doener/tools/daten/laeden.csv`
+- `doener/tools/seiten_bauen.py` – baut pro Laden eine Vorschauseite (`doener/l/<name>/`, mit Entwurfs-Hinweis, nicht für Google) und Flyer mit QR-Code
+- Eigene Angaben (Telefon, Preise) oben in `seiten_bauen.py` bei „EDIT“ eintragen
+
+Live (fiktiver Beispielbetrieb): https://noahhoppert596-sudo.github.io/Strada-banana-/doener/
