@@ -4,204 +4,300 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kebab Star Pizza – Döner &amp; mehr</title>
-<meta name="description" content="Kebab Star Pizza: Döner, Dürüm, Teller und mehr. Öffnungszeiten, Speisekarte und Anfahrt.">
+<meta name="description" content="Kebab Star Pizza: Döner, Dürüm, Lahmacun, Teller und mehr. Speisekarte, Öffnungszeiten, Anfahrt und Vorbestellung.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#16110d">
+<meta name="theme-color" content="#120d0a">
+<link rel="preload" as="image" href="../../img/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#16110d;--bg2:#1f1812;--card:#241c15;--line:#3a2e23;--fg:#f8efe4;--muted:#b9a894;
---fire:#ff6a1a;--fire2:#ffb238;--herb:#8fc46a;--ink:#16110d;
+:root{--bg:#120d0a;--bg2:#1a130e;--card:#211812;--line:#33271e;--fg:#fbf3ea;--muted:#bba893;
+--fire:#ff5a14;--fire2:#ffae3b;--herb:#8fc46a;--ink:#120d0a;--r:22px;
 --display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;overflow-x:hidden;padding-bottom:76px}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%}
 a{color:inherit}
-.w{width:min(1120px,100% - 32px);margin:0 auto}
-h1,h2,h3{font-family:var(--display);line-height:.95;letter-spacing:-.02em;text-wrap:balance}
-.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--fire2);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+button{font:inherit;color:inherit}
+.w{width:min(1180px,100% - 36px);margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:.93;letter-spacing:-.025em;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--fire2);font-weight:700}
+.h2{font-size:clamp(40px,6.4vw,88px);font-weight:800;margin-top:12px}
+.sub{color:var(--muted);max-width:560px;margin-top:16px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
 .btn:hover{transform:translateY(-2px)}
-.btn.fire{background:linear-gradient(135deg,var(--fire),var(--fire2));color:var(--ink);box-shadow:0 10px 30px -10px rgba(255,106,26,.7)}
-.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg)}
-.btn svg{width:18px;height:18px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--fire2);outline-offset:3px}
+.btn.fire{background:linear-gradient(135deg,var(--fire),var(--fire2));color:var(--ink);box-shadow:0 14px 34px -12px rgba(255,90,20,.8)}
+.btn.ghost{border:1px solid rgba(255,255,255,.22);background:rgba(18,13,10,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn svg{width:18px;height:18px;flex:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--fire2);outline-offset:3px}
 
-/* Entwurfs-Hinweis */
-.draft{position:relative;z-index:30;background:var(--fire2);color:var(--ink);font-size:13px;text-align:center;padding:8px 14px;font-weight:500}
-.draft b{font-weight:700}
+/* Lade-Bildschirm */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.weg{opacity:0;visibility:hidden}
+#loader .in{text-align:center}
+#loader .fl{width:46px;height:62px;margin:0 auto 18px;background:radial-gradient(ellipse at 50% 85%,#ffe19a 0 18%,var(--fire2) 30%,var(--fire) 55%,transparent 72%);border-radius:50% 50% 45% 45%/62% 62% 38% 38%;animation:flk .5s ease-in-out infinite alternate;filter:blur(.6px)}
+@keyframes flk{to{transform:scaleY(1.12) scaleX(.92) skewX(4deg)}}
+#loader b{font-family:var(--display);font-size:42px;font-weight:800}
+#loader small{display:block;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;font-size:11px;margin-top:6px}
 
-nav{position:sticky;top:0;z-index:20;background:rgba(22,17,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.logo{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.logo i{font-style:normal;color:var(--fire)}
-nav .links{display:flex;gap:22px;font-size:14px}
-nav .links a{text-decoration:none;color:var(--muted)}
+.draft{position:relative;z-index:40;background:var(--fire2);color:var(--ink);font-size:13px;text-align:center;padding:8px 14px;font-weight:500}
+.draft b{font-weight:800}
+
+/* Navigation */
+nav{position:fixed;left:0;right:0;top:0;z-index:30;transition:background .35s,border-color .35s,top .2s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(18,13,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:68px;gap:14px}
+.logo{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+nav .links{display:flex;gap:24px;font-size:14px;font-weight:500}
+nav .links a{text-decoration:none;color:rgba(251,243,234,.75)}
 nav .links a:hover{color:var(--fg)}
+.navr{display:flex;align-items:center;gap:12px}
 .status{font-size:13px;display:inline-flex;align-items:center;gap:8px;color:var(--muted);white-space:nowrap}
 .status .dot{width:9px;height:9px;border-radius:50%;background:#777}
-.status.open .dot{background:var(--herb);box-shadow:0 0 0 0 rgba(143,196,106,.6);animation:pulse 2s infinite}
 .status.open{color:var(--fg)}
-@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(143,196,106,0)}100%{box-shadow:0 0 0 0 rgba(143,196,106,0)}}
-@media (max-width:820px){nav .links{display:none}}
+.status.open .dot{background:var(--herb);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(143,196,106,.6)}70%{box-shadow:0 0 0 10px rgba(143,196,106,0)}100%{box-shadow:0 0 0 0 rgba(143,196,106,0)}}
+.cartbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(18,13,10,.4);cursor:pointer;display:grid;place-items:center}
+.cartbtn svg{width:20px;height:20px}
+.cartbtn i{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--fire);color:var(--ink);font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.cartbtn i.on{transform:scale(1)}
+@media (max-width:900px){nav .links{display:none}.status{display:none}}
 
 /* Hero */
-.hero{position:relative;padding:70px 0 40px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:auto -20% -40% 30%;height:120%;background:radial-gradient(closest-side,rgba(255,106,26,.28),transparent 70%);filter:blur(10px);animation:glow 5s ease-in-out infinite alternate}
-@keyframes glow{to{opacity:.6;transform:scale(1.08)}}
-.hero .w{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;position:relative}
-.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:800;margin-top:16px}
-.hero h1 span{display:block;background:linear-gradient(90deg,var(--fire),var(--fire2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:clamp(16px,1.7vw,20px);color:var(--muted);max-width:520px;margin-top:22px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .addr{margin-top:22px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
-.spit{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 30px 60px rgba(255,106,26,.25))}
-@media (max-width:820px){.hero .w{grid-template-columns:1fr}.spit{max-width:260px;order:-1}}
-
-/* Döner-Spieß Animation */
-.layers{animation:turn 2.4s linear infinite}
-@keyframes turn{to{transform:translateY(-24px)}}
-.flame{transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}
-.flame.f2{animation-duration:.8s;animation-delay:-.3s}
-.flame.f3{animation-duration:1.3s;animation-delay:-.6s}
-@keyframes flick{0%{transform:scaleY(.82) skewX(-3deg)}100%{transform:scaleY(1.08) skewX(3deg)}}
-.steam{animation:steam 3.2s ease-in infinite;opacity:0}
-.steam.s2{animation-delay:1.1s}.steam.s3{animation-delay:2.1s}
-@keyframes steam{0%{transform:translateY(10px);opacity:0}30%{opacity:.5}100%{transform:translateY(-50px);opacity:0}}
-.knife{transform-origin:330px 230px;animation:slice 1.6s ease-in-out infinite}
-@keyframes slice{0%,100%{transform:translateY(-30px) rotate(-4deg)}50%{transform:translateY(40px) rotate(4deg)}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero .bild{position:absolute;inset:-6% 0 0;z-index:-3}
+.hero .bild img{width:100%;height:100%;object-fit:cover;object-position:30% 40%;animation:kb 22s ease-in-out infinite alternate;transform-origin:30% 40%}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(18,13,10,.92) 0%,rgba(18,13,10,.65) 38%,rgba(18,13,10,.05) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 35%)}
+.hero .glut{position:absolute;z-index:-2;left:4%;top:20%;width:46%;height:70%;background:radial-gradient(closest-side,rgba(255,120,30,.38),transparent);mix-blend-mode:screen;animation:glut 2.6s ease-in-out infinite alternate}
+@keyframes glut{0%{opacity:.55}30%{opacity:.85}55%{opacity:.6}80%{opacity:1}100%{opacity:.7}}
+canvas.funken{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero .w{padding:150px 0 90px;position:relative}
+.hero .inhalt{max-width:640px}
+.hero h1{font-size:clamp(54px,9.5vw,138px);font-weight:800;margin-top:18px}
+.hero h1 .z{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .z span{display:inline-block;transform:translateY(105%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.hero h1 .z.f span{background:linear-gradient(90deg,var(--fire),var(--fire2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bereit .hero h1 .z span{transform:none}
+.bereit .hero h1 .z:nth-child(2) span{transition-delay:.12s}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:rgba(251,243,234,.82);max-width:500px;margin-top:24px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .addr{margin-top:22px;font-size:14px;color:rgba(251,243,234,.75);display:flex;align-items:center;gap:8px}
+.hero .addr svg{width:16px;height:16px}
+.scrollhint{position:absolute;right:28px;bottom:34px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scrollhint::after{content:"";width:1px;height:60px;background:linear-gradient(var(--fire2),transparent);animation:sh 1.8s ease-in-out infinite}
+@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:820px){
+  .hero .bild img{object-position:35% 30%}
+  .hero::before{background:linear-gradient(0deg,var(--bg) 6%,rgba(18,13,10,.82) 45%,rgba(18,13,10,.15) 100%)}
+  .hero .glut{left:0;top:8%;width:90%;height:55%}
+  .hero .w{padding:120px 0 60px}.scrollhint{display:none}}
 
 /* Laufband */
 .ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--bg2)}
-.ticker div{display:inline-block;padding:16px 0;animation:tk 38s linear infinite;font-family:var(--display);font-weight:800;font-size:clamp(18px,2.4vw,26px);color:var(--muted)}
-.ticker span{margin:0 26px}.ticker b{color:var(--fire);font-weight:800}
+.ticker div{display:inline-block;padding:18px 0;animation:tk 40s linear infinite;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.6vw,30px);color:rgba(251,243,234,.55)}
+.ticker span{margin:0 26px}.ticker b{color:var(--fire)}
 @keyframes tk{to{transform:translateX(-50%)}}
 
-section{padding:90px 0}
-.h2{font-size:clamp(36px,6vw,76px);font-weight:800;margin-top:12px}
-.sub{color:var(--muted);max-width:560px;margin-top:14px}
+section{padding:110px 0}
 
-/* Favoriten */
-.favs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
-.fav{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
-.fav:hover{transform:translateY(-6px);border-color:var(--fire)}
-.fav svg{width:100%;height:150px;display:block;margin-bottom:16px}
-.fav h3{font-size:28px}
-.fav p{color:var(--muted);font-size:15px;margin-top:8px}
-.fav .pr{position:absolute;top:18px;right:18px;background:var(--fire);color:var(--ink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+/* Klassiker */
+.favs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:50px}
+.fav{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.fav .im{aspect-ratio:4/3.4;overflow:hidden;position:relative}
+.fav .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(1.05)}
+.fav:hover .im img{transform:scale(1.08);filter:saturate(1.2)}
+.fav .im::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,13,10,.7),transparent 50%)}
+.fav .pr{position:absolute;z-index:2;top:16px;right:16px;background:var(--fire);color:var(--ink);font-weight:800;font-size:15px;padding:7px 13px;border-radius:999px}
+.fav .t{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fav h3{font-size:30px}
+.fav p{color:var(--muted);font-size:15px}
+.add{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600;font-size:14px;transition:.25s}
+.add:hover{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.add.ok{background:var(--herb);color:var(--ink);border-color:var(--herb)}
 @media (max-width:820px){.favs{grid-template-columns:1fr}}
 
+/* Scroll-Geschichte */
+.story{height:320vh;padding:0;position:relative}
+.story .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.story .bilder{position:relative;height:100%;overflow:hidden}
+.story .bilder figure{position:absolute;inset:0;opacity:0;transition:opacity .9s;will-change:opacity}
+.story .bilder figure.an{opacity:1}
+.story .bilder img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 6s ease-out}
+.story .bilder figure.an img{transform:scale(1)}
+.story .bilder .haze{filter:url(#hitze)}
+.story .bilder::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,var(--bg))}
+.story .texte{position:relative;height:60vh}
+.story .schritt{position:absolute;inset:0;padding:0 7vw 0 5vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(40px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.story .schritt.an{opacity:1;transform:none}
+.story .nr{font-family:var(--display);font-size:16px;font-weight:700;color:var(--fire2);letter-spacing:.1em}
+.story h3{font-size:clamp(40px,5.4vw,76px);font-weight:800;margin-top:14px}
+.story p{color:var(--muted);font-size:18px;max-width:440px;margin-top:18px}
+.story .fort{position:absolute;left:5vw;right:7vw;bottom:-6vh;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.story .fort i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--fire),var(--fire2))}
+@media (max-width:820px){
+  .story .sticky{grid-template-columns:1fr;grid-template-rows:50% 50%}
+  .story .bilder::after{background:linear-gradient(0deg,var(--bg),transparent 40%)}
+  .story .texte{height:100%}
+  .story .schritt{padding:0 22px 40px;justify-content:flex-start;padding-top:18px}
+  .story h3{font-size:36px}.story p{font-size:16px}
+  .story .fort{bottom:24px;left:22px;right:22px}}
+
 /* Speisekarte */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
-.tabs button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--muted);height:42px;padding:0 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:38px}
+.tabs button{font-weight:600;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--muted);height:44px;padding:0 20px;border-radius:999px;cursor:pointer;transition:.25s}
 .tabs button[aria-selected=true]{background:var(--fg);color:var(--ink);border-color:var(--fg)}
-.menu{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
-.item{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px dashed var(--line);animation:in .4s both}
+.menu{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px dashed var(--line);animation:in .45s both}
+.item .txt{flex:1;min-width:0}
 .item h4{font-size:17px;font-weight:600}
 .item p{font-size:14px;color:var(--muted);margin-top:2px}
-.item .dots{flex:1}
-.item .p{font-family:var(--display);font-weight:800;font-size:20px;color:var(--fire2);white-space:nowrap}
-.veg{display:inline-block;font-size:11px;font-weight:700;color:var(--ink);background:var(--herb);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.item .p{font-family:var(--display);font-weight:800;font-size:21px;color:var(--fire2);white-space:nowrap}
+.item .plus{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px;line-height:1;transition:.25s}
+.item .plus:hover{background:var(--fire);color:var(--ink);border-color:var(--fire)}
+.item .plus.ok{background:var(--herb);border-color:var(--herb);color:var(--ink)}
+.veg{display:inline-block;font-size:10px;font-weight:800;color:var(--ink);background:var(--herb);border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px;letter-spacing:.05em}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
 .note{font-size:13px;color:var(--muted);margin-top:22px}
 @media (max-width:820px){.menu{grid-template-columns:1fr}}
 
-/* Öffnungszeiten + Karte */
-.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:44px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+/* Galerie */
+.galerie{padding:40px 0 110px;overflow:hidden}
+.galerie .spur{display:flex;gap:18px;will-change:transform;padding-left:18px}
+.galerie figure{flex:none;width:clamp(260px,34vw,460px);aspect-ratio:4/5;border-radius:var(--r);overflow:hidden}
+.galerie figure:nth-child(even){aspect-ratio:4/3.3;align-self:center}
+.galerie img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.galerie figure:hover img{transform:scale(1.06)}
+
+/* Über uns */
+.ueber{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ueber .foto{border-radius:var(--r);overflow:hidden;aspect-ratio:4/4.6;position:relative}
+.ueber .foto img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.werte{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.werte div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.werte b{font-family:var(--display);font-size:22px;display:block}
+.werte span{font-size:13px;color:var(--muted)}
+@media (max-width:820px){.ueber{grid-template-columns:1fr;gap:34px}.werte{grid-template-columns:1fr}}
+
+/* Bewertungen + FAQ */
+.bew{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px}
+.bew .sterne{font-size:28px;letter-spacing:4px;color:var(--fire2)}
+.bew h3{font-size:30px;margin-top:6px}
+.bew p{color:var(--muted);margin-top:6px;max-width:520px}
+.faq{margin-top:50px;max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font-weight:600;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font-size:28px;color:var(--fire2);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 22px;max-width:680px}
+
+/* Besuch */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:46px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
 .hours{width:100%;border-collapse:collapse;margin-top:8px}
-.hours td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .hours td:last-child{text-align:right;color:var(--muted)}
-.hours tr.today td{color:var(--fire2);font-weight:600}
+.hours tr.today td{color:var(--fire2);font-weight:700}
 .contact{margin-top:22px;display:grid;gap:10px;font-size:15px}
 .contact a{text-decoration:none}
-.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:360px;position:relative;background:var(--bg2)}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.4) invert(.9) hue-rotate(180deg) contrast(.9)}
+.map{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);min-height:380px;position:relative;background:var(--bg2)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) invert(.92) hue-rotate(180deg) contrast(.9)}
 @media (max-width:820px){.visit{grid-template-columns:1fr}}
 
-/* Bewertungs-Aufruf */
-.big{text-align:center;padding:110px 0;background:radial-gradient(60% 80% at 50% 100%,rgba(255,106,26,.25),transparent),var(--bg2);border-block:1px solid var(--line)}
-.big h2{font-size:clamp(40px,8vw,110px)}
-.big .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+/* Abschluss */
+.big{position:relative;text-align:center;padding:170px 0;overflow:hidden;isolation:isolate}
+.big img{position:absolute;inset:-10% 0;width:100%;height:120%;object-fit:cover;z-index:-2;will-change:transform}
+.big::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 70% at 50% 60%,rgba(18,13,10,.35),rgba(18,13,10,.9)),linear-gradient(var(--bg),transparent 25%,transparent 75%,var(--bg))}
+.big h2{font-size:clamp(46px,9vw,130px)}
+.big .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
 
-footer{padding:40px 0 30px;color:var(--muted);font-size:13px}
-footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer{padding:44px 0 34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer .w{display:flex;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
 footer a{color:var(--muted)}
+footer .cred{flex-basis:100%;font-size:11px;opacity:.7}
+
+/* Warenkorb */
+.overlay{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:.35s}
+.overlay.an{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:61;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.drawer.an{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:28px}
+.x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px}
+.drawer .body{flex:1;overflow:auto;padding:10px 24px}
+.ci{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci .n{flex:1;font-weight:600}
+.ci .n small{display:block;color:var(--muted);font-weight:400}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.leer{color:var(--muted);padding:40px 0;text-align:center}
+.drawer footer{border-top:1px solid var(--line);padding:20px 24px;display:block;color:var(--fg)}
+.summe{display:flex;justify-content:space-between;font-family:var(--display);font-size:26px;font-weight:800;margin-bottom:14px}
+.drawer .btn{width:100%}
+form.co{display:grid;gap:12px;padding:14px 0}
+form.co label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+form.co input,form.co select,form.co textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.test{font-size:12px;color:var(--ink);background:var(--fire2);border-radius:8px;padding:8px 10px;font-weight:600}
+.danke{text-align:center;padding:40px 6px}
+.danke .ok{width:74px;height:74px;border-radius:50%;background:var(--herb);color:var(--ink);display:grid;place-items:center;font-size:36px;margin:0 auto 18px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.danke h4{font-family:var(--display);font-size:30px}
+.danke p{color:var(--muted);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:96px;z-index:70;transform:translate(-50%,20px);opacity:0;background:var(--fg);color:var(--ink);font-weight:600;padding:12px 18px;border-radius:999px;transition:.35s;pointer-events:none;white-space:nowrap}
+.toast.an{opacity:1;transform:translate(-50%,0)}
 
 /* Mobile Leiste */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(22,17,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
-.bar .btn{flex:1;height:48px;padding:0 12px;white-space:nowrap;font-size:15px}
-@media (max-width:820px){.bar{display:flex}}
-@media (min-width:821px){body{padding-bottom:0}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,13,10,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar .btn{flex:1;height:50px;padding:0 12px;font-size:15px}
+@media (max-width:820px){.bar{display:flex}body{padding-bottom:76px}.toast{bottom:100px}}
 
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.75,.2,1)}
 .rv.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 .z span{transform:none}.story .bilder .haze{filter:none}}
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="in"><div class="fl"></div><b id="pct">0%</b><small>Der Grill heizt an</small></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="hitze" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.045" numOctaves="2" seed="3" result="n">
+      <animate attributeName="baseFrequency" dur="6s" values="0.012 0.045;0.014 0.06;0.012 0.045" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
 <div class="draft"><b>Entwurf</b> · Unverbindlicher Website-Vorschlag von Webwerk Osthessen für Kebab Star Pizza – keine offizielle Seite des Betriebs. <a href="https://noahhoppert596-sudo.github.io/Strada-banana-/studio/#kontakt">Gefällt sie Ihnen?</a></div>
 
-<nav><div class="w">
+<nav id="nav"><div class="w">
   <a class="logo" href="#top">Kebab Star Pizza</a>
-  <div class="links"><a href="#karte">Speisekarte</a><a href="#zeiten">Öffnungszeiten</a><a href="#anfahrt">Anfahrt</a></div>
-  <span class="status" id="status"><span class="dot"></span><span id="statusText">Öffnungszeiten</span></span>
+  <div class="links"><a href="#karte">Speisekarte</a><a href="#ueber">Über uns</a><a href="#zeiten">Öffnungszeiten</a><a href="#anfahrt">Anfahrt</a></div>
+  <div class="navr">
+    <span class="status" id="status"><span class="dot"></span><span id="statusText">Öffnungszeiten</span></span>
+    <button class="cartbtn" id="cartOpen" aria-label="Vorbestellung öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><i id="cartN">0</i></button>
+  </div>
 </div></nav>
 
-<header class="hero" id="top"><div class="w">
-  <div>
+<header class="hero" id="top">
+  <div class="bild" id="heroBild"><img src="../../img/hero.webp" alt="Döner wird frisch vom Spieß geschnitten" fetchpriority="high"></div>
+  <div class="glut"></div>
+  <canvas class="funken" data-n="70"></canvas>
+  <div class="w"><div class="inhalt">
     <div class="eyebrow rv">Döner &amp; Grill</div>
-    <h1 class="rv">Kebab Star Pizza<span>Frisch vom Spieß.</span></h1>
+    <h1><span class="z"><span>Kebab Star Pizza</span></span><span class="z f"><span>Frisch vom Spieß.</span></span></h1>
     <p class="lead rv">Knuspriges Brot, saftiges Fleisch, hausgemachte Soßen und frischer Salat. Zum Mitnehmen oder direkt hier essen.</p>
     <div class="cta rv">
       <a class="btn fire" href="https://www.google.com/maps/dir/?api=1&destination=50.6260165,9.5070762" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg> Route planen</a>
       <a class="btn ghost" href="#karte">Speisekarte ansehen</a>
     </div>
     
-  </div>
-  <svg class="spit rv" viewBox="0 0 420 480" role="img" aria-label="Illustration: Dönerspieß mit Flammen">
-    <defs>
-      <linearGradient id="meat" x1="0" x2="1"><stop offset="0" stop-color="#7a3a17"/><stop offset=".45" stop-color="#c86a2c"/><stop offset=".7" stop-color="#e08a3e"/><stop offset="1" stop-color="#6b3214"/></linearGradient>
-      <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d0a"/><stop offset=".6" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></linearGradient>
-      <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#555"/><stop offset=".5" stop-color="#ddd"/><stop offset="1" stop-color="#555"/></linearGradient>
-      <clipPath id="cone"><path d="M150 70 Q210 55 270 70 L255 400 Q210 412 165 400 Z"/></clipPath>
-    </defs>
-    <!-- Grill-Rückwand -->
-    <rect x="300" y="60" width="70" height="360" rx="14" fill="#2b211a" stroke="#3a2e23"/>
-    <g>
-      <path class="flame" d="M318 120 q14 -30 10 -50 q22 30 12 60 q-10 18 -22 -10z" fill="url(#fl)"/>
-      <path class="flame f2" d="M332 210 q18 -36 8 -60 q26 34 14 70 q-12 18 -22 -10z" fill="url(#fl)"/>
-      <path class="flame f3" d="M320 300 q14 -30 10 -50 q22 30 12 60 q-10 18 -22 -10z" fill="url(#fl)"/>
-      <path class="flame" d="M334 380 q16 -32 8 -54 q24 32 12 64 q-12 16 -20 -10z" fill="url(#fl)"/>
-    </g>
-    <!-- Spieß -->
-    <rect x="205" y="20" width="10" height="440" rx="5" fill="url(#steel)"/>
-    <ellipse cx="210" cy="420" rx="70" ry="12" fill="#3a2e23"/>
-    <g clip-path="url(#cone)">
-      <rect x="140" y="50" width="140" height="380" fill="url(#meat)"/>
-      <g class="layers" stroke="#5a2a10" stroke-opacity=".55" stroke-width="3" fill="none">
-        <path d="M140 76 q70 10 140 0"/><path d="M140 100 q70 10 140 0"/><path d="M140 124 q70 10 140 0"/><path d="M140 148 q70 10 140 0"/>
-        <path d="M140 172 q70 10 140 0"/><path d="M140 196 q70 10 140 0"/><path d="M140 220 q70 10 140 0"/><path d="M140 244 q70 10 140 0"/>
-        <path d="M140 268 q70 10 140 0"/><path d="M140 292 q70 10 140 0"/><path d="M140 316 q70 10 140 0"/><path d="M140 340 q70 10 140 0"/>
-        <path d="M140 364 q70 10 140 0"/><path d="M140 388 q70 10 140 0"/><path d="M140 412 q70 10 140 0"/><path d="M140 436 q70 10 140 0"/>
-      </g>
-      <rect x="236" y="50" width="40" height="380" fill="#ffb238" opacity=".18"/>
-    </g>
-    <ellipse cx="210" cy="66" rx="62" ry="12" fill="#a2522a"/>
-    <!-- Messer -->
-    <g class="knife">
-      <path d="M262 180 L330 196 L330 210 L262 214 Z" fill="#d8d8d8"/>
-      <rect x="330" y="194" width="56" height="18" rx="6" fill="#2a2a2a"/>
-    </g>
-    <!-- Dampf -->
-    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
-      <path class="steam" d="M180 50 q-12 -14 0 -28 q12 -14 0 -28"/>
-      <path class="steam s2" d="M215 40 q-12 -14 0 -28 q12 -14 0 -28"/>
-      <path class="steam s3" d="M245 50 q-12 -14 0 -28 q12 -14 0 -28"/>
-    </g>
-  </svg>
-</div></header>
+  </div></div>
+  <div class="scrollhint">Scrollen</div>
+</header>
 
 <div class="ticker" aria-hidden="true"><div>
   <span>Döner</span><span><b>✦</b></span><span>Dürüm</span><span><b>✦</b></span><span>Lahmacun</span><span><b>✦</b></span><span>Teller</span><span><b>✦</b></span><span>Falafel</span><span><b>✦</b></span><span>Pizza</span><span><b>✦</b></span><span>Hausgemachte Soßen</span><span><b>✦</b></span>
@@ -212,32 +308,83 @@ footer a{color:var(--muted)}
   <div class="eyebrow rv">Unsere Klassiker</div>
   <h2 class="h2 rv">Was alle bestellen.</h2>
   <div class="favs">
-    <div class="fav rv"><span class="pr" data-fav="0"></span>
-      <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M20 70 Q100 20 180 70 L170 95 Q100 120 30 95Z" fill="#e7b876"/><path d="M34 74 Q100 40 166 74 L160 86 Q100 104 40 86Z" fill="#c86a2c"/><g fill="#8fc46a"><circle cx="60" cy="70" r="7"/><circle cx="90" cy="62" r="6"/><circle cx="130" cy="66" r="7"/></g><g fill="#e0413a"><circle cx="75" cy="66" r="5"/><circle cx="115" cy="62" r="5"/><circle cx="148" cy="72" r="5"/></g><path d="M50 80 Q100 60 150 80" stroke="#fff" stroke-width="4" fill="none" opacity=".85"/></svg>
-      <h3>Döner im Brot</h3><p>Fladenbrot vom Grill, Fleisch vom Spieß, Salat, Tomate, Zwiebel, Soße nach Wahl.</p></div>
-    <div class="fav rv"><span class="pr" data-fav="1"></span>
-      <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="40" y="40" width="120" height="70" rx="35" fill="#f0d3a0" transform="rotate(-12 100 75)"/><rect x="40" y="52" width="120" height="46" rx="23" fill="#c86a2c" transform="rotate(-12 100 75)" opacity=".9"/><path d="M60 70 L150 52" stroke="#8fc46a" stroke-width="6" stroke-linecap="round" transform="rotate(-2 100 75)"/><path d="M58 86 L148 66" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><rect x="36" y="64" width="50" height="40" rx="6" fill="#d8d8d8" transform="rotate(-12 60 84)"/></svg>
-      <h3>Dürüm</h3><p>Dünnes Yufka-Brot, fest gerollt mit allem, was dazugehört.</p></div>
-    <div class="fav rv"><span class="pr" data-fav="2"></span>
-      <svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="90" rx="86" ry="38" fill="#efe6d8"/><ellipse cx="100" cy="86" rx="70" ry="28" fill="#fff8ee"/><path d="M50 84 Q80 64 100 84 Q80 96 50 84Z" fill="#c86a2c"/><path d="M104 78 q20 -16 46 0 q-20 18 -46 0z" fill="#f4d27a"/><g fill="#8fc46a"><circle cx="118" cy="96" r="7"/><circle cx="132" cy="98" r="6"/></g><circle cx="84" cy="100" r="8" fill="#fff" stroke="#ddd"/></svg>
-      <h3>Döner-Teller</h3><p>Fleisch, Pommes oder Reis, Salat und Soßen – für den großen Hunger.</p></div>
+    <article class="fav rv"><div class="im"><img src="../../img/duerum.webp" alt="Dürüm mit Fleisch und Salat" loading="lazy"></div><span class="pr" data-preis="Dürüm"></span>
+      <div class="t"><h3>Dürüm</h3><p>Dünnes Yufka-Brot, fest gerollt mit Fleisch vom Spieß, Salat und Soße.</p><button class="add" data-add="Dürüm">+ Vorbestellen</button></div></article>
+    <article class="fav rv"><div class="im"><img src="../../img/teller.webp" alt="Döner-Teller mit Pommes und Salat" loading="lazy"></div><span class="pr" data-preis="Döner-Teller"></span>
+      <div class="t"><h3>Döner-Teller</h3><p>Fleisch, Pommes oder Reis, Salat und Soßen – für den großen Hunger.</p><button class="add" data-add="Döner-Teller">+ Vorbestellen</button></div></article>
+    <article class="fav rv"><div class="im"><img src="../../img/lahmacun.webp" alt="Lahmacun mit Tomaten und Kräutern" loading="lazy"></div><span class="pr" data-preis="Lahmacun"></span>
+      <div class="t"><h3>Lahmacun</h3><p>Hauchdünn aus dem Ofen, mit Salat und Zitrone gerollt.</p><button class="add" data-add="Lahmacun">+ Vorbestellen</button></div></article>
   </div>
 </div></section>
 
-<section id="karte" style="padding-top:20px"><div class="w">
+<section class="story" id="story">
+  <div class="sticky">
+    <div class="bilder">
+      <figure class="an"><img class="haze" src="../../img/spiess.webp" alt="Glühender Dönerspieß" loading="lazy"><canvas class="funken" data-n="45"></canvas></figure>
+      <figure><img src="../../img/hero.webp" alt="Fleisch wird vom Spieß geschnitten" loading="lazy" style="object-position:20% 50%"></figure>
+      <figure><img src="../../img/wrap.webp" alt="Gerollter Wrap mit Pommes und Soße" loading="lazy"></figure>
+    </div>
+    <div class="texte">
+      <div class="schritt an"><span class="nr">01 — DER SPIESS</span><h3>Langsam gegart. Schicht für Schicht.</h3><p>Jeden Tag frisch gesteckt und am Grill gedreht, bis außen alles knusprig ist.</p></div>
+      <div class="schritt"><span class="nr">02 — DAS MESSER</span><h3>Frisch abgeschnitten.</h3><p>Nicht vorgeschnitten, nicht warmgehalten – direkt vom Spieß, wenn du bestellst.</p></div>
+      <div class="schritt"><span class="nr">03 — DEINE HAND</span><h3>Und ab damit zu dir.</h3><p>Mit Salat, Soße nach Wahl und Brot vom Grill. Hier essen oder mitnehmen.</p></div>
+      <div class="fort"><i id="fort"></i></div>
+    </div>
+  </div>
+</section>
+
+<section id="karte"><div class="w">
   <div class="eyebrow rv">Speisekarte</div>
   <h2 class="h2 rv">Hunger? Hier entlang.</h2>
+  <p class="sub rv">Antippen, vorbestellen, abholen – ohne Warten.</p>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="menu" id="menu" role="tabpanel"></div>
   <p class="note">Beispiel-Speisekarte – wird mit Ihren echten Gerichten und Preisen ersetzt.</p>
 </div></section>
 
-<section id="zeiten" style="padding-top:20px"><div class="w">
+<div class="galerie" id="galerie"><div class="spur" id="spur">
+  <figure><img src="../../img/tisch.webp" alt="Lahmacun und Dürüm mit frischem Gemüse" loading="lazy"></figure>
+  <figure><img src="../../img/lahmacun2.webp" alt="Lahmacun mit Tomaten" loading="lazy"></figure>
+  <figure><img src="../../img/zitrone.webp" alt="Zitrone über frischem Lahmacun" loading="lazy"></figure>
+  <figure><img src="../../img/falafel.webp" alt="Falafel mit Hummus und Beilagen" loading="lazy"></figure>
+  <figure><img src="../../img/teller.webp" alt="Döner-Teller" loading="lazy"></figure>
+  <figure><img src="../../img/spiess.webp" alt="Dönerspieß am Grill" loading="lazy"></figure>
+</div></div>
+
+<section id="ueber" style="padding-top:20px"><div class="w ueber">
+  <div class="foto rv"><img id="ueberBild" src="../../img/zitrone.webp" alt="Frisch angerichtetes Essen" loading="lazy"></div>
+  <div>
+    <div class="eyebrow rv">Über uns</div>
+    <h2 class="h2 rv">Ehrliches Essen. Frisch gemacht.</h2>
+    <p class="sub rv">Bei Kebab Star Pizza wird nichts kompliziert: gutes Fleisch, frisches Gemüse, Brot vom Grill und Soßen nach eigenem Rezept. Schnell auf die Hand oder in Ruhe am Tisch.</p>
+    <div class="werte rv">
+      <div><b>Frisch</b><span>Salat & Gemüse jeden Tag neu</span></div>
+      <div><b>Hausgemacht</b><span>Soßen nach eigenem Rezept</span></div>
+      <div><b>Schnell</b><span>Vorbestellen & abholen</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="w">
+  <div class="bew rv">
+    <div><div class="sterne">★★★★★</div><h3>Schon da gewesen?</h3><p>Erzähl anderen, wie es dir geschmeckt hat – oder lies, was unsere Gäste sagen.</p></div>
+    <a class="btn fire" href="https://www.google.com/maps/search/?api=1&query=Kebab%20Star%20Pizza" target="_blank" rel="noopener">Bewertungen auf Google</a>
+  </div>
+  <div class="faq">
+    <div class="eyebrow rv">Häufige Fragen</div>
+    <details class="rv"><summary>Kann ich vorbestellen?</summary><p>Ja – über den Warenkorb auf dieser Seite oder telefonisch. Sag uns, wann du kommst, dann ist alles fertig.</p></details>
+    <details class="rv"><summary>Gibt es vegetarische Gerichte?</summary><p>Ja, zum Beispiel Falafel, Halloumi-Dürüm und Gemüse-Döner. In der Speisekarte sind sie grün markiert.</p></details>
+    <details class="rv"><summary>Kann ich die Soße selbst wählen?</summary><p>Klar: Knoblauch, Kräuter, scharf oder gemischt – einfach beim Bestellen sagen.</p></details>
+    <details class="rv"><summary>Habt ihr an Feiertagen offen?</summary><p>Die aktuellen Zeiten stehen unten. An Feiertagen am besten kurz anrufen.</p></details>
+  </div>
+</div></section>
+
+<section id="zeiten" style="padding-top:30px"><div class="w">
   <div class="eyebrow rv">Besuch</div>
   <h2 class="h2 rv">Wann &amp; wo.</h2>
   <div class="visit" id="anfahrt">
     <div class="box rv">
-      <h3 style="font-size:26px">Öffnungszeiten</h3>
+      <h3 style="font-size:28px">Öffnungszeiten</h3>
       <table class="hours" id="hours"></table>
       <div class="contact">
         
@@ -247,7 +394,7 @@ footer a{color:var(--muted)}
   </div>
 </div></section>
 
-<section class="big"><div class="w">
+<section class="big"><img id="bigBild" src="../../img/flammen.webp" alt="" loading="lazy"><canvas class="funken" data-n="50"></canvas><div class="w">
   <h2 class="rv">Bis gleich<br>bei <span style="color:var(--fire)">Kebab Star Pizza</span>.</h2>
   <div class="cta rv">
     <a class="btn fire" href="https://www.google.com/maps/dir/?api=1&destination=50.6260165,9.5070762" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg> Route planen</a>
@@ -259,53 +406,136 @@ footer a{color:var(--muted)}
   <span>© <span id="y"></span> Kebab Star Pizza</span>
   <span><a href="#impressum" onclick="alert('Impressum und Datenschutz werden mit Ihren Angaben ergänzt.');return false">Impressum</a> · <a href="#datenschutz" onclick="alert('Impressum und Datenschutz werden mit Ihren Angaben ergänzt.');return false">Datenschutz</a></span>
   <span>Website-Entwurf: <a href="https://noahhoppert596-sudo.github.io/Strada-banana-/studio/#kontakt">Webwerk Osthessen</a></span>
+  <span class="cred">Fotos: Pexels (Ezginur Varlı, Mouktik Joshi, Shameel Mukkath, Valeria Boltneva, Oben Kural, Kürşad Ç., Orhan Pergel, Fauzan Fitria, Ali Dashti, Hilal İlhan) · Karte © OpenStreetMap-Mitwirkende</span>
 </div></footer>
 
 <div class="bar">
   <a class="btn fire" href="https://www.google.com/maps/dir/?api=1&destination=50.6260165,9.5070762" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg> Route planen</a><a class="btn ghost" href="#karte">Speisekarte</a>
 </div>
 
+<div class="overlay" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Vorbestellung">
+  <header><h3 id="dTitel">Vorbestellung</h3><button class="x" id="cartClose" aria-label="Schließen">×</button></header>
+  <div class="body" id="dBody"></div>
+  <footer id="dFuss"></footer>
+</aside>
+<div class="toast" id="toast"></div>
+
 <script>
-const HOURS = null;   // [[Mo],[Di],...,[So]] je Liste von ["11:00","23:00"]
+const HOURS = null;
 const MENU = [{"name": "Döner & Dürüm", "items": [["Döner im Brot", "Fladenbrot, Fleisch vom Spieß, Salat, Soße", 7.5], ["Dürüm", "Yufka-Rolle mit Fleisch, Salat, Soße", 8.5], ["Döner-Box", "Fleisch mit Pommes und Soße", 7.0], ["Lahmacun", "Türkische Pizza mit Salat, gerollt", 6.5], ["Lahmacun mit Döner", "Mit Fleisch vom Spieß", 8.5], ["Pide mit Käse & Sucuk", "Aus dem Ofen", 9.0]]}, {"name": "Pizza", "items": [["Pizza Margherita", "Tomaten, Käse", 9.0, 1], ["Pizza Döner", "Fleisch vom Spieß, Zwiebeln, Soße", 12.0], ["Pizza Sucuk", "Knoblauchwurst, Käse", 11.0], ["Pizza Salami", "Salami, Käse", 10.5]]}, {"name": "Teller", "items": [["Döner-Teller", "Fleisch, Pommes oder Reis, Salat, Soße", 13.5], ["Iskender", "Fleisch auf Brotwürfeln, Tomatensoße, Joghurt, Butter", 15.0], ["Adana-Teller", "Hackfleischspieß vom Grill, Reis, Salat", 14.5], ["Falafel-Teller", "Mit Hummus, Salat und Brot", 12.0, 1]]}, {"name": "Vegetarisch", "items": [["Falafel im Brot", "Hausgemachte Falafel, Salat, Soße", 7.0, 1], ["Halloumi-Dürüm", "Gegrillter Halloumi, Salat, Soße", 8.5, 1], ["Gemüse-Döner", "Gegrilltes Gemüse, Feta, Salat", 7.0, 1], ["Pommes", "Mit Ketchup oder Mayo", 4.0, 1]]}, {"name": "Getränke", "items": [["Ayran", "0,25 l", 2.5], ["Softdrinks", "0,33 l Dose", 3.0], ["Wasser", "0,5 l", 2.5], ["Türkischer Tee", "Glas", 2.0]]}];
 const PHONE = null;
-
-// Speisekarte
-const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
+const TESTMODUS = true;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const eur=v=>v.toFixed(2).replace('.',',')+' €';
-function show(i){
-  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
-  menu.innerHTML=MENU[i].items.map((it,k)=>`<div class="item" style="animation-delay:${k*40}ms"><div><h4>${it[0]}${it[3]?'<span class="veg">VEGGIE</span>':''}</h4>${it[1]?`<p>${it[1]}</p>`:''}</div><span class="dots"></span><span class="p">${eur(it[2])}</span></div>`).join('');
-}
-MENU.forEach((c,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=c.name;b.onclick=()=>show(i);tabs.appendChild(b)});
-show(0);
-// Preise der Klassiker
-const all=MENU.flatMap(c=>c.items);
-document.querySelectorAll('[data-fav]').forEach(el=>{const n=['Döner im Brot','Dürüm','Döner-Teller'][+el.dataset.fav];const it=all.find(x=>x[0]===n);if(it)el.textContent=eur(it[2]);else el.remove()});
+const ALL=MENU.flatMap(c=>c.items);
+const finde=n=>ALL.find(x=>x[0]===n);
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Öffnungszeiten + Status
-const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
-const now=new Date(),today=(now.getDay()+6)%7;
-const ht=document.getElementById('hours');
+/* Lade-Bildschirm */
+(()=>{let p=0;const el=$('#pct');const t=setInterval(()=>{p=Math.min(99,p+Math.ceil((100-p)/7));el.textContent=p+'%'},60);
+ const fertig=()=>{clearInterval(t);el.textContent='100%';setTimeout(()=>{$('#loader').classList.add('weg');document.body.classList.add('bereit')},180)};
+ const img=$('#heroBild img');if(img.complete)setTimeout(fertig,500);else{img.addEventListener('load',fertig);setTimeout(fertig,2200)}})();
+
+/* Navigation */
+const nav=$('#nav'),draft=$('.draft');
+function navPos(){const h=draft?draft.offsetHeight:0;nav.style.top=Math.max(0,h-scrollY)+'px';nav.classList.toggle('solid',scrollY>40)}
+addEventListener('scroll',navPos,{passive:true});navPos();
+
+/* Glutfunken */
+$$('canvas.funken').forEach(cv=>{
+  if(ruhig)return;
+  const ctx=cv.getContext('2d');let W,H,dpr=Math.min(2,devicePixelRatio||1),aktiv=false;
+  const n=+cv.dataset.n*(innerWidth<820?.55:1);
+  const P=[];const neu=(init)=>({x:Math.random(),y:init?Math.random():1.05,v:.0012+Math.random()*.0028,s:.6+Math.random()*2.2,w:Math.random()*6.28,a:.5+Math.random()*.5,l:0});
+  for(let i=0;i<n;i++)P.push(neu(true));
+  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  new IntersectionObserver(e=>{aktiv=e[0].isIntersecting;if(aktiv)requestAnimationFrame(loop)}).observe(cv);
+  function loop(){if(!aktiv)return;ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+    for(const p of P){p.y-=p.v;p.w+=.05;p.x+=Math.sin(p.w)*.0008;p.l++;
+      const fl=.6+.4*Math.sin(p.l*.3+p.w*3),x=p.x*W,y=p.y*H,r=p.s*(.6+p.y*.6);
+      const g=ctx.createRadialGradient(x,y,0,x,y,r*5);g.addColorStop(0,`rgba(255,220,150,${p.a*fl})`);g.addColorStop(.25,`rgba(255,130,40,${p.a*fl*.7})`);g.addColorStop(1,'rgba(255,80,10,0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r*5,0,7);ctx.fill();
+      if(p.y<-.05)Object.assign(p,neu(false));}
+    requestAnimationFrame(loop)}
+});
+
+/* Parallax */
+const par=[[$('#heroBild'),.25],[$('#ueberBild'),-.12],[$('#bigBild'),-.15]];
+const spur=$('#spur'),gal=$('#galerie');
+function parallax(){
+  for(const [el,f] of par){if(!el)continue;const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const max=r.height*.08,v=Math.max(-max,Math.min(max,(r.top+r.height/2-innerHeight/2)*f*-1));el.style.transform=`translate3d(0,${v}px,0)`}
+  const g=gal.getBoundingClientRect();if(g.top<innerHeight&&g.bottom>0){const p=(innerHeight-g.top)/(innerHeight+g.height);spur.style.transform=`translate3d(${-p*(spur.scrollWidth-innerWidth+40)}px,0,0)`}
+  story();
+}
+if(!ruhig)addEventListener('scroll',()=>requestAnimationFrame(parallax),{passive:true});
+
+/* Scroll-Geschichte */
+const st=$('#story'),figs=$$('.story figure'),schritte=$$('.story .schritt'),fort=$('#fort');
+function story(){const r=st.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  const i=Math.min(2,Math.floor(p*3));figs.forEach((f,j)=>f.classList.toggle('an',j===i));schritte.forEach((s,j)=>s.classList.toggle('an',j===i));fort.style.width=(p*100)+'%'}
+parallax();
+
+/* Speisekarte */
+const tabs=$('#tabs'),menu=$('#menu');
+function zeige(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  menu.innerHTML=MENU[i].items.map((it,k)=>`<div class="item" style="animation-delay:${k*45}ms"><div class="txt"><h4>${it[0]}${it[3]?'<span class="veg">VEGGIE</span>':''}</h4>${it[1]?`<p>${it[1]}</p>`:''}</div><span class="p">${eur(it[2])}</span><button class="plus" data-add="${it[0]}" aria-label="${it[0]} vorbestellen">+</button></div>`).join('')}
+MENU.forEach((c,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=c.name;b.onclick=()=>zeige(i);tabs.appendChild(b)});
+zeige(0);
+$$('[data-preis]').forEach(el=>{const it=finde(el.dataset.preis);if(it)el.textContent=eur(it[2]);else el.remove()});
+
+/* Warenkorb (Testmodus) */
+let korb=JSON.parse(localStorage.getItem('korb_'+location.pathname)||'{}');
+const spar=()=>localStorage.setItem('korb_'+location.pathname,JSON.stringify(korb));
+const anzahl=()=>Object.values(korb).reduce((a,b)=>a+b,0);
+const summe=()=>Object.entries(korb).reduce((s,[n,q])=>s+(finde(n)?.[2]||0)*q,0);
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('an');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('an'),1600)}
+function zaehler(){const n=anzahl(),el=$('#cartN');el.textContent=n;el.classList.toggle('on',n>0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const n=b.dataset.add;if(!finde(n))return;
+  korb[n]=(korb[n]||0)+1;spar();zaehler();toast(n+' hinzugefügt');b.classList.add('ok');setTimeout(()=>b.classList.remove('ok'),700)});
+const ov=$('#ov'),dr=$('#drawer');
+function auf(){dr.classList.add('an');ov.classList.add('an');liste()}
+function zu(){dr.classList.remove('an');ov.classList.remove('an')}
+$('#cartOpen').onclick=auf;$('#cartClose').onclick=zu;ov.onclick=zu;addEventListener('keydown',e=>e.key==='Escape'&&zu());
+function liste(){$('#dTitel').textContent='Vorbestellung';
+  const e=Object.entries(korb);
+  $('#dBody').innerHTML=e.length?e.map(([n,q])=>`<div class="ci"><div class="n">${n}<small>${eur(finde(n)[2])}</small></div><div class="qty"><button data-q="${n}" data-d="-1" aria-label="weniger">−</button><span>${q}</span><button data-q="${n}" data-d="1" aria-label="mehr">+</button></div></div>`).join(''):'<p class="leer">Noch nichts ausgewählt.<br>Tippe in der Speisekarte auf +.</p>';
+  $('#dFuss').innerHTML=e.length?`<div class="summe"><span>Summe</span><span>${eur(summe())}</span></div><button class="btn fire" id="weiter">Zur Abholung</button>`:'';
+  const w=$('#weiter');if(w)w.onclick=kasse}
+$('#dBody').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const n=b.dataset.q;korb[n]+=+b.dataset.d;if(korb[n]<=0)delete korb[n];spar();zaehler();liste()});
+function kasse(){$('#dTitel').textContent='Abholung';
+  const jetzt=new Date(),opts=['So schnell wie möglich'];for(let m=15;m<=90;m+=15){const d=new Date(jetzt.getTime()+m*6e4);opts.push(`${String(d.getHours()).padStart(2,'0')}:${String(Math.floor(d.getMinutes()/5)*5).padStart(2,'0')} Uhr`)}
+  $('#dBody').innerHTML=`<form class="co" id="co">${TESTMODUS?'<div class="test">Testmodus: Die Bestellung wird nicht gesendet.</div>':''}
+    <label>Name<input required name="n" autocomplete="name"></label>
+    <label>Telefon<input required name="t" type="tel" autocomplete="tel"></label>
+    <label>Abholzeit<select name="z">${opts.map(o=>`<option>${o}</option>`).join('')}</select></label>
+    <label>Wünsche (Soße, ohne Zwiebeln …)<textarea name="h" rows="2"></textarea></label></form>`;
+  $('#dFuss').innerHTML=`<div class="summe"><span>Zu zahlen bei Abholung</span><span>${eur(summe())}</span></div><button class="btn fire" form="co" type="submit">Verbindlich vorbestellen</button>`;
+  $('#co').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+    const nr=Math.floor(1000+Math.random()*9000);korb={};spar();zaehler();
+    $('#dTitel').textContent='Danke!';
+    $('#dBody').innerHTML=`<div class="danke"><div class="ok">✓</div><h4>Bestellung #${nr}</h4><p>${f.get('n')}, wir legen los. Abholung: ${f.get('z')}.</p>${TESTMODUS?'<p style="margin-top:14px;font-size:13px">(Testmodus – im Entwurf wird nichts an den Laden gesendet.)</p>':''}</div>`;
+    $('#dFuss').innerHTML='<button class="btn ghost" id="ende" style="width:100%">Schließen</button>';$('#ende').onclick=zu}}
+zaehler();
+
+/* Öffnungszeiten + Status */
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const now=new Date(),heute=(now.getDay()+6)%7,ht=$('#hours');
 if(HOURS){
-  ht.innerHTML=DAYS.map((d,i)=>`<tr class="${i===today?'today':''}"><td>${d}</td><td>${HOURS[i].length?HOURS[i].map(r=>r[0]+' – '+r[1]+' Uhr').join('<br>'):'Ruhetag'}</td></tr>`).join('');
-  const m=t=>{const[h,mi]=t.split(':').map(Number);return h*60+mi};
-  const cur=now.getHours()*60+now.getMinutes();
-  const prev=(today+6)%7;
-  let open=null;
-  for(const [a,b] of HOURS[today]){const A=m(a),B=m(b);if(B>A?cur>=A&&cur<B:cur>=A){open=b}}
-  for(const [a,b] of HOURS[prev]){const A=m(a),B=m(b);if(B<=A&&cur<B){open=b}}
-  const st=document.getElementById('status'),tx=document.getElementById('statusText');
-  if(open){st.classList.add('open');tx.textContent='Jetzt geöffnet · bis '+open}
-  else{const nx=HOURS[today].find(([a])=>m(a)>cur);tx.textContent=nx?'Öffnet heute um '+nx[0]:'Gerade geschlossen'}
-}else{
-  ht.innerHTML='<tr><td colspan="2" style="color:var(--muted)">Öffnungszeiten werden ergänzt.</td></tr>';
-}
-document.getElementById('y').textContent=now.getFullYear();
+  ht.innerHTML=TAGE.map((d,i)=>`<tr class="${i===heute?'today':''}"><td>${d}</td><td>${HOURS[i].length?HOURS[i].map(r=>r[0]+' – '+r[1]+' Uhr').join('<br>'):'Ruhetag'}</td></tr>`).join('');
+  const m=t=>{const[h,mi]=t.split(':').map(Number);return h*60+mi},cur=now.getHours()*60+now.getMinutes(),vor=(heute+6)%7;let offen=null;
+  for(const [a,b] of HOURS[heute]){const A=m(a),B=m(b);if(B>A?cur>=A&&cur<B:cur>=A)offen=b}
+  for(const [a,b] of HOURS[vor]){const A=m(a),B=m(b);if(B<=A&&cur<B)offen=b}
+  const st=$('#status'),tx=$('#statusText');
+  if(offen){st.classList.add('open');tx.textContent='Jetzt geöffnet · bis '+offen}
+  else{const nx=HOURS[heute].find(([a])=>m(a)>cur);tx.textContent=nx?'Öffnet heute um '+nx[0]:'Gerade geschlossen'}
+}else ht.innerHTML='<tr><td colspan="2" style="color:var(--muted)">Öffnungszeiten werden ergänzt.</td></tr>';
+$('#y').textContent=now.getFullYear();
 
-// Einblenden beim Scrollen
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+/* Einblenden */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
 </script>
 </body>
 </html>

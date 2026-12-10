@@ -37,7 +37,7 @@ Parameter: `n`, `name`, `ort`, `tel`, `str`, `farbe` (Hex ohne #), `von`. Fotos:
 Live: https://noahhoppert596-sudo.github.io/Strada-banana-/demo/
 
 ## Döner-Vorlage – Websites für Imbisse (Akquise-Werkzeug)
-Vorlage für Döner-/Kebab-Läden mit animiertem Spieß, Speisekarte mit Reitern, Live-Status „Jetzt geöffnet“, Öffnungszeiten, Karte und Anruf-Leiste am Handy.
+Vorlage für Döner-/Kebab-Läden mit echten Fotos (Pexels), Glutfunken und Hitzeflimmern, Scroll-Geschichte „Vom Spieß in deine Hand“, Fotogalerie, Speisekarte mit Vorbestellung (Test-Warenkorb), FAQ, Live-Status „Jetzt geöffnet“, Öffnungszeiten, Karte und Anruf-Leiste am Handy.
 
 - `doener/tools/laeden_suchen.py` – sucht Läden ohne Website aus OpenStreetMap (Standard: 100 km um Fulda) → `doener/tools/daten/laeden.csv`
 - `doener/tools/seiten_bauen.py` – baut pro Laden eine Vorschauseite (`doener/l/<name>/`, mit Entwurfs-Hinweis, nicht für Google) und Flyer mit QR-Code

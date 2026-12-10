@@ -11,7 +11,7 @@ Ausgabe:
     doener/l/<slug>/index.html      Vorschauseite (mit Entwurfs-Hinweis, nicht für Google)
     doener/tools/ausgabe/flyer.html Flyer zum Ausdrucken (A6, 4 pro A4-Seite)
 """
-import argparse, csv, html, json, os, re
+import argparse, csv, html, json, os, re, urllib.parse
 
 # ---- EDIT: deine Angaben ------------------------------------------------------
 ANBIETER = "Webwerk Osthessen"
@@ -112,7 +112,7 @@ def e(x):
     return html.escape(x or "", quote=True)
 
 
-def seite(l, entwurf=True):
+def seite(l, entwurf=True, img="../../img/"):
     v = open(os.path.join(DOENER, "vorlage.html"), encoding="utf-8").read()
     name, ort = l["name"].strip(), (l.get("ort") or "").strip()
     tel = re.sub(r"[^\d+]", "", l.get("telefon") or "")
@@ -159,6 +159,9 @@ def seite(l, entwurf=True):
         "HOURS_JSON": json.dumps(oeffnungszeiten(l.get("oeffnungszeiten"))),
         "MENU_JSON": json.dumps(karte, ensure_ascii=False),
         "PHONE_JSON": json.dumps(tel or None),
+        "IMG": img,
+        "GOOGLE_URL": "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(" ".join(x for x in (name, adresse or ort) if x)),
+        "TESTMODUS": "true",  # Vorbestellung wird nicht gesendet – für echte Kunden später an Telefon/WhatsApp/E-Mail anbinden
     }
     for k, wert in ersatz.items():
         v = v.replace("{{" + k + "}}", wert)
@@ -201,7 +204,7 @@ def main():
         demo = {"name": "Spieß & Glut", "ort": "Fulda", "strasse": "Musterstraße 1", "plz": "36037", "telefon": "",
                 "oeffnungszeiten": "Mo-Th 11:00-23:00; Fr,Sa 11:00-02:00; Su 12:00-23:00",
                 "kueche": "kebab;pizza", "lat": 50.5536, "lon": 9.6766}
-        html_ = seite(demo, entwurf=False).replace(
+        html_ = seite(demo, entwurf=False, img="img/").replace(
             "</footer>", "</footer>\n<!-- Fiktiver Beispielbetrieb – Demo von Webwerk Osthessen -->")
         open(os.path.join(DOENER, "index.html"), "w", encoding="utf-8").write(html_)
         print("Beispielseite → doener/index.html")
