@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alanya Pizzeria – Petersberg</title>
+<meta name="description" content="Alanya Pizzeria in Petersberg: Döner, Dürüm, Teller und mehr. Öffnungszeiten, Speisekarte und Anfahrt.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#16110d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#16110d;--bg2:#1f1812;--card:#241c15;--line:#3a2e23;--fg:#f8efe4;--muted:#b9a894;
+--fire:#ff6a1a;--fire2:#ffb238;--herb:#8fc46a;--ink:#16110d;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.55;overflow-x:hidden;padding-bottom:76px}
+a{color:inherit}
+.w{width:min(1120px,100% - 32px);margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:.95;letter-spacing:-.02em;text-wrap:balance}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--fire2);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fire{background:linear-gradient(135deg,var(--fire),var(--fire2));color:var(--ink);box-shadow:0 10px 30px -10px rgba(255,106,26,.7)}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--fg)}
+.btn svg{width:18px;height:18px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--fire2);outline-offset:3px}
+
+/* Entwurfs-Hinweis */
+.draft{position:relative;z-index:30;background:var(--fire2);color:var(--ink);font-size:13px;text-align:center;padding:8px 14px;font-weight:500}
+.draft b{font-weight:700}
+
+nav{position:sticky;top:0;z-index:20;background:rgba(22,17,13,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo i{font-style:normal;color:var(--fire)}
+nav .links{display:flex;gap:22px;font-size:14px}
+nav .links a{text-decoration:none;color:var(--muted)}
+nav .links a:hover{color:var(--fg)}
+.status{font-size:13px;display:inline-flex;align-items:center;gap:8px;color:var(--muted);white-space:nowrap}
+.status .dot{width:9px;height:9px;border-radius:50%;background:#777}
+.status.open .dot{background:var(--herb);box-shadow:0 0 0 0 rgba(143,196,106,.6);animation:pulse 2s infinite}
+.status.open{color:var(--fg)}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(143,196,106,0)}100%{box-shadow:0 0 0 0 rgba(143,196,106,0)}}
+@media (max-width:820px){nav .links{display:none}}
+
+/* Hero */
+.hero{position:relative;padding:70px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -20% -40% 30%;height:120%;background:radial-gradient(closest-side,rgba(255,106,26,.28),transparent 70%);filter:blur(10px);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.6;transform:scale(1.08)}}
+.hero .w{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;position:relative}
+.hero h1{font-size:clamp(46px,8.4vw,112px);font-weight:800;margin-top:16px}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--fire),var(--fire2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(16px,1.7vw,20px);color:var(--muted);max-width:520px;margin-top:22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .addr{margin-top:22px;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.spit{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 30px 60px rgba(255,106,26,.25))}
+@media (max-width:820px){.hero .w{grid-template-columns:1fr}.spit{max-width:260px;order:-1}}
+
+/* Döner-Spieß Animation */
+.layers{animation:turn 2.4s linear infinite}
+@keyframes turn{to{transform:translateY(-24px)}}
+.flame{transform-origin:center bottom;animation:flick 1.1s ease-in-out infinite alternate}
+.flame.f2{animation-duration:.8s;animation-delay:-.3s}
+.flame.f3{animation-duration:1.3s;animation-delay:-.6s}
+@keyframes flick{0%{transform:scaleY(.82) skewX(-3deg)}100%{transform:scaleY(1.08) skewX(3deg)}}
+.steam{animation:steam 3.2s ease-in infinite;opacity:0}
+.steam.s2{animation-delay:1.1s}.steam.s3{animation-delay:2.1s}
+@keyframes steam{0%{transform:translateY(10px);opacity:0}30%{opacity:.5}100%{transform:translateY(-50px);opacity:0}}
+.knife{transform-origin:330px 230px;animation:slice 1.6s ease-in-out infinite}
+@keyframes slice{0%,100%{transform:translateY(-30px) rotate(-4deg)}50%{transform:translateY(40px) rotate(4deg)}}
+
+/* Laufband */
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--bg2)}
+.ticker div{display:inline-block;padding:16px 0;animation:tk 38s linear infinite;font-family:var(--display);font-weight:800;font-size:clamp(18px,2.4vw,26px);color:var(--muted)}
+.ticker span{margin:0 26px}.ticker b{color:var(--fire);font-weight:800}
+@keyframes tk{to{transform:translateX(-50%)}}
+
+section{padding:90px 0}
+.h2{font-size:clamp(36px,6vw,76px);font-weight:800;margin-top:12px}
+.sub{color:var(--muted);max-width:560px;margin-top:14px}
+
+/* Favoriten */
+.favs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.fav{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.fav:hover{transform:translateY(-6px);border-color:var(--fire)}
+.fav svg{width:100%;height:150px;display:block;margin-bottom:16px}
+.fav h3{font-size:28px}
+.fav p{color:var(--muted);font-size:15px;margin-top:8px}
+.fav .pr{position:absolute;top:18px;right:18px;background:var(--fire);color:var(--ink);font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+@media (max-width:820px){.favs{grid-template-columns:1fr}}
+
+/* Speisekarte */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
+.tabs button{font:inherit;font-weight:600;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--muted);height:42px;padding:0 18px;border-radius:999px;cursor:pointer;transition:.2s}
+.tabs button[aria-selected=true]{background:var(--fg);color:var(--ink);border-color:var(--fg)}
+.menu{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.item{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px dashed var(--line);animation:in .4s both}
+.item h4{font-size:17px;font-weight:600}
+.item p{font-size:14px;color:var(--muted);margin-top:2px}
+.item .dots{flex:1}
+.item .p{font-family:var(--display);font-weight:800;font-size:20px;color:var(--fire2);white-space:nowrap}
+.veg{display:inline-block;font-size:11px;font-weight:700;color:var(--ink);background:var(--herb);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+@media (max-width:820px){.menu{grid-template-columns:1fr}}
+
+/* Öffnungszeiten + Karte */
+.visit{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:44px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.hours{width:100%;border-collapse:collapse;margin-top:8px}
+.hours td{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours td:last-child{text-align:right;color:var(--muted)}
+.hours tr.today td{color:var(--fire2);font-weight:600}
+.contact{margin-top:22px;display:grid;gap:10px;font-size:15px}
+.contact a{text-decoration:none}
+.map{border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:360px;position:relative;background:var(--bg2)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.4) invert(.9) hue-rotate(180deg) contrast(.9)}
+@media (max-width:820px){.visit{grid-template-columns:1fr}}
+
+/* Bewertungs-Aufruf */
+.big{text-align:center;padding:110px 0;background:radial-gradient(60% 80% at 50% 100%,rgba(255,106,26,.25),transparent),var(--bg2);border-block:1px solid var(--line)}
+.big h2{font-size:clamp(40px,8vw,110px)}
+.big .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+
+footer{padding:40px 0 30px;color:var(--muted);font-size:13px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+/* Mobile Leiste */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(22,17,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar .btn{flex:1;height:48px;padding:0 12px;white-space:nowrap;font-size:15px}
+@media (max-width:820px){.bar{display:flex}}
+@media (min-width:821px){body{padding-bottom:0}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="draft"><b>Entwurf</b> · Unverbindlicher Website-Vorschlag von Webwerk Osthessen für Alanya Pizzeria – keine offizielle Seite des Betriebs. <a href="https://noahhoppert596-sudo.github.io/Strada-banana-/studio/#kontakt">Gefällt sie Ihnen?</a></div>
+
+<nav><div class="w">
+  <a class="logo" href="#top">Alanya Pizzeria</a>
+  <div class="links"><a href="#karte">Speisekarte</a><a href="#zeiten">Öffnungszeiten</a><a href="#anfahrt">Anfahrt</a></div>
+  <span class="status" id="status"><span class="dot"></span><span id="statusText">Öffnungszeiten</span></span>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+  <div>
+    <div class="eyebrow rv">Döner &amp; Grill · Petersberg</div>
+    <h1 class="rv">Alanya Pizzeria<span>Frisch vom Spieß.</span></h1>
+    <p class="lead rv">Knuspriges Brot, saftiges Fleisch, hausgemachte Soßen und frischer Salat. Zum Mitnehmen oder direkt hier essen.</p>
+    <div class="cta rv">
+      <a class="btn fire" href="tel:+4966164059"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg> Jetzt anrufen</a>
+      <a class="btn ghost" href="#karte">Speisekarte ansehen</a>
+    </div>
+    <div class="addr rv"><svg width=16 height=16 viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg> Steinweg 19a, 36100 Petersberg</div>
+  </div>
+  <svg class="spit rv" viewBox="0 0 420 480" role="img" aria-label="Illustration: Dönerspieß mit Flammen">
+    <defs>
+      <linearGradient id="meat" x1="0" x2="1"><stop offset="0" stop-color="#7a3a17"/><stop offset=".45" stop-color="#c86a2c"/><stop offset=".7" stop-color="#e08a3e"/><stop offset="1" stop-color="#6b3214"/></linearGradient>
+      <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d0a"/><stop offset=".6" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></linearGradient>
+      <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#555"/><stop offset=".5" stop-color="#ddd"/><stop offset="1" stop-color="#555"/></linearGradient>
+      <clipPath id="cone"><path d="M150 70 Q210 55 270 70 L255 400 Q210 412 165 400 Z"/></clipPath>
+    </defs>
+    <!-- Grill-Rückwand -->
+    <rect x="300" y="60" width="70" height="360" rx="14" fill="#2b211a" stroke="#3a2e23"/>
+    <g>
+      <path class="flame" d="M318 120 q14 -30 10 -50 q22 30 12 60 q-10 18 -22 -10z" fill="url(#fl)"/>
+      <path class="flame f2" d="M332 210 q18 -36 8 -60 q26 34 14 70 q-12 18 -22 -10z" fill="url(#fl)"/>
+      <path class="flame f3" d="M320 300 q14 -30 10 -50 q22 30 12 60 q-10 18 -22 -10z" fill="url(#fl)"/>
+      <path class="flame" d="M334 380 q16 -32 8 -54 q24 32 12 64 q-12 16 -20 -10z" fill="url(#fl)"/>
+    </g>
+    <!-- Spieß -->
+    <rect x="205" y="20" width="10" height="440" rx="5" fill="url(#steel)"/>
+    <ellipse cx="210" cy="420" rx="70" ry="12" fill="#3a2e23"/>
+    <g clip-path="url(#cone)">
+      <rect x="140" y="50" width="140" height="380" fill="url(#meat)"/>
+      <g class="layers" stroke="#5a2a10" stroke-opacity=".55" stroke-width="3" fill="none">
+        <path d="M140 76 q70 10 140 0"/><path d="M140 100 q70 10 140 0"/><path d="M140 124 q70 10 140 0"/><path d="M140 148 q70 10 140 0"/>
+        <path d="M140 172 q70 10 140 0"/><path d="M140 196 q70 10 140 0"/><path d="M140 220 q70 10 140 0"/><path d="M140 244 q70 10 140 0"/>
+        <path d="M140 268 q70 10 140 0"/><path d="M140 292 q70 10 140 0"/><path d="M140 316 q70 10 140 0"/><path d="M140 340 q70 10 140 0"/>
+        <path d="M140 364 q70 10 140 0"/><path d="M140 388 q70 10 140 0"/><path d="M140 412 q70 10 140 0"/><path d="M140 436 q70 10 140 0"/>
+      </g>
+      <rect x="236" y="50" width="40" height="380" fill="#ffb238" opacity=".18"/>
+    </g>
+    <ellipse cx="210" cy="66" rx="62" ry="12" fill="#a2522a"/>
+    <!-- Messer -->
+    <g class="knife">
+      <path d="M262 180 L330 196 L330 210 L262 214 Z" fill="#d8d8d8"/>
+      <rect x="330" y="194" width="56" height="18" rx="6" fill="#2a2a2a"/>
+    </g>
+    <!-- Dampf -->
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+      <path class="steam" d="M180 50 q-12 -14 0 -28 q12 -14 0 -28"/>
+      <path class="steam s2" d="M215 40 q-12 -14 0 -28 q12 -14 0 -28"/>
+      <path class="steam s3" d="M245 50 q-12 -14 0 -28 q12 -14 0 -28"/>
+    </g>
+  </svg>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>Döner</span><span><b>✦</b></span><span>Dürüm</span><span><b>✦</b></span><span>Lahmacun</span><span><b>✦</b></span><span>Teller</span><span><b>✦</b></span><span>Falafel</span><span><b>✦</b></span><span>Pizza</span><span><b>✦</b></span><span>Hausgemachte Soßen</span><span><b>✦</b></span>
+  <span>Döner</span><span><b>✦</b></span><span>Dürüm</span><span><b>✦</b></span><span>Lahmacun</span><span><b>✦</b></span><span>Teller</span><span><b>✦</b></span><span>Falafel</span><span><b>✦</b></span><span>Pizza</span><span><b>✦</b></span><span>Hausgemachte Soßen</span><span><b>✦</b></span>
+</div></div>
+
+<section><div class="w">
+  <div class="eyebrow rv">Unsere Klassiker</div>
+  <h2 class="h2 rv">Was alle bestellen.</h2>
+  <div class="favs">
+    <div class="fav rv"><span class="pr" data-fav="0"></span>
+      <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M20 70 Q100 20 180 70 L170 95 Q100 120 30 95Z" fill="#e7b876"/><path d="M34 74 Q100 40 166 74 L160 86 Q100 104 40 86Z" fill="#c86a2c"/><g fill="#8fc46a"><circle cx="60" cy="70" r="7"/><circle cx="90" cy="62" r="6"/><circle cx="130" cy="66" r="7"/></g><g fill="#e0413a"><circle cx="75" cy="66" r="5"/><circle cx="115" cy="62" r="5"/><circle cx="148" cy="72" r="5"/></g><path d="M50 80 Q100 60 150 80" stroke="#fff" stroke-width="4" fill="none" opacity=".85"/></svg>
+      <h3>Döner im Brot</h3><p>Fladenbrot vom Grill, Fleisch vom Spieß, Salat, Tomate, Zwiebel, Soße nach Wahl.</p></div>
+    <div class="fav rv"><span class="pr" data-fav="1"></span>
+      <svg viewBox="0 0 200 150" aria-hidden="true"><rect x="40" y="40" width="120" height="70" rx="35" fill="#f0d3a0" transform="rotate(-12 100 75)"/><rect x="40" y="52" width="120" height="46" rx="23" fill="#c86a2c" transform="rotate(-12 100 75)" opacity=".9"/><path d="M60 70 L150 52" stroke="#8fc46a" stroke-width="6" stroke-linecap="round" transform="rotate(-2 100 75)"/><path d="M58 86 L148 66" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><rect x="36" y="64" width="50" height="40" rx="6" fill="#d8d8d8" transform="rotate(-12 60 84)"/></svg>
+      <h3>Dürüm</h3><p>Dünnes Yufka-Brot, fest gerollt mit allem, was dazugehört.</p></div>
+    <div class="fav rv"><span class="pr" data-fav="2"></span>
+      <svg viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="90" rx="86" ry="38" fill="#efe6d8"/><ellipse cx="100" cy="86" rx="70" ry="28" fill="#fff8ee"/><path d="M50 84 Q80 64 100 84 Q80 96 50 84Z" fill="#c86a2c"/><path d="M104 78 q20 -16 46 0 q-20 18 -46 0z" fill="#f4d27a"/><g fill="#8fc46a"><circle cx="118" cy="96" r="7"/><circle cx="132" cy="98" r="6"/></g><circle cx="84" cy="100" r="8" fill="#fff" stroke="#ddd"/></svg>
+      <h3>Döner-Teller</h3><p>Fleisch, Pommes oder Reis, Salat und Soßen – für den großen Hunger.</p></div>
+  </div>
+</div></section>
+
+<section id="karte" style="padding-top:20px"><div class="w">
+  <div class="eyebrow rv">Speisekarte</div>
+  <h2 class="h2 rv">Hunger? Hier entlang.</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="menu" id="menu" role="tabpanel"></div>
+  <p class="note">Beispiel-Speisekarte – wird mit Ihren echten Gerichten und Preisen ersetzt.</p>
+</div></section>
+
+<section id="zeiten" style="padding-top:20px"><div class="w">
+  <div class="eyebrow rv">Besuch</div>
+  <h2 class="h2 rv">Wann &amp; wo.</h2>
+  <div class="visit" id="anfahrt">
+    <div class="box rv">
+      <h3 style="font-size:26px">Öffnungszeiten</h3>
+      <table class="hours" id="hours"></table>
+      <div class="contact">
+        <a href="https://www.google.com/maps/dir/?api=1&destination=50.6199947,9.7194754" target="_blank" rel="noopener">📍 Steinweg 19a, 36100 Petersberg</a>
+        <a href="tel:+4966164059">📞 +49 661 64059</a>
+      </div>
+    </div>
+    <div class="map rv"><iframe title="Karte" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=9.713075400000001,50.6159947,9.7258754,50.6239947&amp;layer=mapnik&amp;marker=50.6199947,9.7194754"></iframe></div>
+  </div>
+</div></section>
+
+<section class="big"><div class="w">
+  <h2 class="rv">Bis gleich<br>bei <span style="color:var(--fire)">Alanya Pizzeria</span>.</h2>
+  <div class="cta rv">
+    <a class="btn fire" href="tel:+4966164059"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg> Jetzt anrufen</a>
+    <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=50.6199947,9.7194754" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg> Route planen</a>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <span>© <span id="y"></span> Alanya Pizzeria in Petersberg</span>
+  <span><a href="#impressum" onclick="alert('Impressum und Datenschutz werden mit Ihren Angaben ergänzt.');return false">Impressum</a> · <a href="#datenschutz" onclick="alert('Impressum und Datenschutz werden mit Ihren Angaben ergänzt.');return false">Datenschutz</a></span>
+  <span>Website-Entwurf: <a href="https://noahhoppert596-sudo.github.io/Strada-banana-/studio/#kontakt">Webwerk Osthessen</a></span>
+</div></footer>
+
+<div class="bar">
+  <a class="btn fire" href="tel:+4966164059"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg> Anrufen</a><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&destination=50.6199947,9.7194754" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg> Route</a>
+</div>
+
+<script>
+const HOURS = [[], [["11:00", "21:00"]], [["11:00", "21:00"]], [["11:00", "21:00"]], [["11:00", "21:00"]], [["11:00", "21:00"]], [["11:00", "21:00"]]];   // [[Mo],[Di],...,[So]] je Liste von ["11:00","23:00"]
+const MENU = [{"name": "Döner & Dürüm", "items": [["Döner im Brot", "Fladenbrot, Fleisch vom Spieß, Salat, Soße", 7.5], ["Dürüm", "Yufka-Rolle mit Fleisch, Salat, Soße", 8.5], ["Döner-Box", "Fleisch mit Pommes und Soße", 7.0], ["Lahmacun", "Türkische Pizza mit Salat, gerollt", 6.5], ["Lahmacun mit Döner", "Mit Fleisch vom Spieß", 8.5], ["Pide mit Käse & Sucuk", "Aus dem Ofen", 9.0]]}, {"name": "Pizza", "items": [["Pizza Margherita", "Tomaten, Käse", 9.0, 1], ["Pizza Döner", "Fleisch vom Spieß, Zwiebeln, Soße", 12.0], ["Pizza Sucuk", "Knoblauchwurst, Käse", 11.0], ["Pizza Salami", "Salami, Käse", 10.5]]}, {"name": "Teller", "items": [["Döner-Teller", "Fleisch, Pommes oder Reis, Salat, Soße", 13.5], ["Iskender", "Fleisch auf Brotwürfeln, Tomatensoße, Joghurt, Butter", 15.0], ["Adana-Teller", "Hackfleischspieß vom Grill, Reis, Salat", 14.5], ["Falafel-Teller", "Mit Hummus, Salat und Brot", 12.0, 1]]}, {"name": "Vegetarisch", "items": [["Falafel im Brot", "Hausgemachte Falafel, Salat, Soße", 7.0, 1], ["Halloumi-Dürüm", "Gegrillter Halloumi, Salat, Soße", 8.5, 1], ["Gemüse-Döner", "Gegrilltes Gemüse, Feta, Salat", 7.0, 1], ["Pommes", "Mit Ketchup oder Mayo", 4.0, 1]]}, {"name": "Getränke", "items": [["Ayran", "0,25 l", 2.5], ["Softdrinks", "0,33 l Dose", 3.0], ["Wasser", "0,5 l", 2.5], ["Türkischer Tee", "Glas", 2.0]]}];
+const PHONE = "+4966164059";
+
+// Speisekarte
+const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+function show(i){
+  [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',i===j));
+  menu.innerHTML=MENU[i].items.map((it,k)=>`<div class="item" style="animation-delay:${k*40}ms"><div><h4>${it[0]}${it[3]?'<span class="veg">VEGGIE</span>':''}</h4>${it[1]?`<p>${it[1]}</p>`:''}</div><span class="dots"></span><span class="p">${eur(it[2])}</span></div>`).join('');
+}
+MENU.forEach((c,i)=>{const b=document.createElement('button');b.role='tab';b.textContent=c.name;b.onclick=()=>show(i);tabs.appendChild(b)});
+show(0);
+// Preise der Klassiker
+const all=MENU.flatMap(c=>c.items);
+document.querySelectorAll('[data-fav]').forEach(el=>{const n=['Döner im Brot','Dürüm','Döner-Teller'][+el.dataset.fav];const it=all.find(x=>x[0]===n);if(it)el.textContent=eur(it[2]);else el.remove()});
+
+// Öffnungszeiten + Status
+const DAYS=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const now=new Date(),today=(now.getDay()+6)%7;
+const ht=document.getElementById('hours');
+if(HOURS){
+  ht.innerHTML=DAYS.map((d,i)=>`<tr class="${i===today?'today':''}"><td>${d}</td><td>${HOURS[i].length?HOURS[i].map(r=>r[0]+' – '+r[1]+' Uhr').join('<br>'):'Ruhetag'}</td></tr>`).join('');
+  const m=t=>{const[h,mi]=t.split(':').map(Number);return h*60+mi};
+  const cur=now.getHours()*60+now.getMinutes();
+  const prev=(today+6)%7;
+  let open=null;
+  for(const [a,b] of HOURS[today]){const A=m(a),B=m(b);if(B>A?cur>=A&&cur<B:cur>=A){open=b}}
+  for(const [a,b] of HOURS[prev]){const A=m(a),B=m(b);if(B<=A&&cur<B){open=b}}
+  const st=document.getElementById('status'),tx=document.getElementById('statusText');
+  if(open){st.classList.add('open');tx.textContent='Jetzt geöffnet · bis '+open}
+  else{const nx=HOURS[today].find(([a])=>m(a)>cur);tx.textContent=nx?'Öffnet heute um '+nx[0]:'Gerade geschlossen'}
+}else{
+  ht.innerHTML='<tr><td colspan="2" style="color:var(--muted)">Öffnungszeiten werden ergänzt.</td></tr>';
+}
+document.getElementById('y').textContent=now.getFullYear();
+
+// Einblenden beim Scrollen
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+</script>
+</body>
+</html>
