@@ -16,7 +16,7 @@
 ## Tag 2 – TikTok Shop vorbereiten + Döner-Runde 2
 - [ ] Vormittag: zweiten TikTok-Account für eine Produkt-Nische anlegen (z. B. Hautpflege erklärt). `tiktok/shop/LEITFADEN.md` lesen.
 - [ ] Im Affiliate-Marktplatz (sobald freigeschaltet) bzw. in der Shop-Suche 5 Produkte nach den Kriterien im Leitfaden notieren.
-- [ ] 1 Video aus `tiktok/shop/skripte.md` (Format 1 oder 7) bauen: Flow-Clips + `python3 tiktok/schnitt.py plan.json`. Posten mit KI-/Werbe-Kennzeichnung.
+- [ ] 1 Video aus `tiktok/shop/skripte.md` (Format 1 oder 7) bauen: Flow-Clips + `python3 .claude/skills/video-schnitt/scripts/schnitt.py plan.json`. Posten mit KI-/Werbe-Kennzeichnung.
 - [ ] Nachmittag: Döner-Runde 2 (Künzell, Petersberg – siehe `laeden.csv`) + Läden von Tag 1 mit „Chef nicht da“ nochmal.
 - [ ] Abends: Döner-Video 1 oder 2 posten bzw. Teil 2 der Serie (ehrlich: wie viele Ja/Nein gesagt haben).
 
@@ -31,6 +31,6 @@
 | Läden suchen / Seiten + Flyer bauen | `doener/tools/laeden_suchen.py` · `doener/tools/seiten_bauen.py` |
 | Gesprächsleitfaden, Route, Einwände | `doener/AKQUISE.md` |
 | Fertige TikTok-Videos (Website-Angebot) | `tiktok/doener-videos/*.mp4` |
-| Website als Handy-Video aufnehmen | `node tiktok/website_aufnahme.js <url> clip.mp4 16` |
-| Video automatisch schneiden | `python3 tiktok/schnitt.py plan.json` |
+| Website als Handy-Video aufnehmen | `node .claude/skills/video-schnitt/scripts/website_aufnahme.js <url> clip.mp4 16` |
+| Video automatisch schneiden | `python3 .claude/skills/video-schnitt/scripts/schnitt.py plan.json` |
 | TikTok-Shop-Leitfaden + Skripte | `tiktok/shop/LEITFADEN.md` · `tiktok/shop/skripte.md` · `tiktok/shop/beispiel_plan.json` |
