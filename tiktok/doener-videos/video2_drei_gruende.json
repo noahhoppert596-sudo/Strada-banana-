@@ -28,7 +28,8 @@
   {
    "karte": "#ff6a1a",
    "dauer": 3.2,
-   "titel": "Ich bau sie dir.\nFulda & Umgebung"
+   "titel": "Ich bau sie dir.\nFulda & Umgebung",
+   "effekt": "boom"
   }
  ]
 }

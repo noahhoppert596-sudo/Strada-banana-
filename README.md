@@ -46,7 +46,7 @@ Vorlage für Döner-/Kebab-Läden mit animiertem Spieß, Speisekarte mit Reitern
 Live (fiktiver Beispielbetrieb): https://noahhoppert596-sudo.github.io/Strada-banana-/doener/
 
 ## TikTok-Werkzeuge
-- `tiktok/schnitt.py` – schneidet Clips, Fotos und Texttafeln zu einem fertigen 9:16-Video mit Untertiteln und Kennzeichnung
+- `tiktok/schnitt.py` – schneidet Clips, Fotos und Texttafeln zu einem fertigen 9:16-Video mit Untertiteln, Kennzeichnung und automatischen Soundeffekten (`tiktok/sounds.py`)
 - `tiktok/website_aufnahme.js` – nimmt eine Website als Handy-Scroll-Video auf (1080×1920)
 - `tiktok/doener-videos/` – 3 fertige Videos fürs Website-Angebot
 - `tiktok/shop/` – Leitfaden, Skripte und Beispiel-Plan für TikTok-Shop-Affiliate

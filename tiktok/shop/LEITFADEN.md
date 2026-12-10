@@ -41,7 +41,7 @@ Siehe `skripte.md` – 8 Formate mit Hook, Ablauf, Text und Google-Flow-Prompts.
 1. Skript aus `skripte.md` nehmen, auf dein Produkt anpassen.
 2. Clips machen: echte Handy-Aufnahmen vom Produkt **und/oder** Google-Flow-Clips aus den Prompts (9:16, je 3–5 s).
 3. Clips in einen Ordner legen, `beispiel_plan.json` daneben kopieren und anpassen.
-4. `python3 tiktok/schnitt.py ordner/plan.json` → fertiges 1080×1920-Video mit Untertiteln und Kennzeichnung.
+4. `python3 tiktok/schnitt.py ordner/plan.json` → fertiges 1080×1920-Video mit Untertiteln, Kennzeichnung und Soundeffekten (Riser am Anfang, Whoosh bei Übergängen, Pop bei Text, Tippen bei Titeln, `"effekt": "boom"` für Überraschungen).
 5. In TikTok hochladen, Produkt verlinken, trending Sound leise drunter, Schalter für KI-Inhalt + Werbung an.
 
 ## Skalieren (ehrlich)

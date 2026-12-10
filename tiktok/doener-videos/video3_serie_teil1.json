@@ -28,7 +28,8 @@
   {
    "karte": "#ff6a1a",
    "dauer": 3.0,
-   "titel": "Wie viele sagen ja?\nTeil 2 folgt"
+   "titel": "Wie viele sagen ja?\nTeil 2 folgt",
+   "effekt": "boom"
   }
  ]
 }

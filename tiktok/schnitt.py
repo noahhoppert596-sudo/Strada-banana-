@@ -13,10 +13,16 @@ Plan (JSON):
     {"karte": "#ff6a1a", "dauer": 2, "titel": "Großer Text"}               // farbige Texttafel
   ]
 }
+Soundeffekte (automatisch, abschaltbar mit "sounds": false):
+  Riser am Anfang · Whoosh bei jedem Übergang · Pop wenn Text erscheint · Tippen bei Titeln (Schreibmaschinen-Effekt)
+  Pro Teil zusätzlich "effekt": "boom" | "pop" | "riser" | "whoosh" | "klick" (z. B. boom bei Überraschungen).
+  "sound_lautstaerke": 0.55 (Standard), "start_riser": false schaltet den Riser am Anfang ab.
 Pfade im Plan sind relativ zur Plan-Datei. Ton: Original-Ton der Clips, sonst Stille.
 Musik am besten erst in der TikTok-App drunterlegen (lizenzierte Sounds).
 """
 import json, os, subprocess, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sounds
 
 B, H, FPS = 1080, 1920, 30
 FONT = "Inter"
@@ -99,18 +105,47 @@ def main():
             "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
         ]
         pop = "{\\fad(80,0)\\fscx88\\fscy88\\t(0,140,\\fscx100\\fscy100)}"
-        for a, e, t in zeiten:
+        mit_sound = plan.get("sounds", True)
+        ereignisse = []  # (Zeit, Samples) für die Soundeffekt-Spur
+        for i, (a, e, t) in enumerate(zeiten):
             if t.get("text"):
                 ass.append(f"Dialogue: 1,{ass_zeit(a)},{ass_zeit(e)},Text,,0,0,0,,{pop}{ass_text(t['text'])}")
+                ereignisse.append((a + 0.02, sounds.pop()))
             if t.get("titel"):
-                ass.append(f"Dialogue: 1,{ass_zeit(a)},{ass_zeit(e)},Titel,,0,0,0,,{pop}{ass_text(t['titel'])}")
+                # Schreibmaschinen-Effekt: Buchstabe für Buchstabe, Rest unsichtbar (Layout springt nicht)
+                txt = t["titel"]
+                tipp = min(1.1, 0.035 * len(txt), (e - a) * 0.6)
+                schritt = tipp / max(1, len(txt))
+                for k in range(1, len(txt) + 1):
+                    s0 = a + (k - 1) * schritt
+                    s1 = a + k * schritt if k < len(txt) else e
+                    sichtbar, rest = ass_text(txt[:k]), ass_text(txt[k:])
+                    ass.append(f"Dialogue: 1,{ass_zeit(s0)},{ass_zeit(s1)},Titel,,0,0,0,,{sichtbar}{{\\alpha&HFF&}}{rest}")
+                ereignisse.append((a, sounds.tippen(tipp)))
+            if i > 0:
+                ereignisse.append((a - 0.22, sounds.whoosh()))
+            eff = t.get("effekt")
+            if eff in sounds.EFFEKTE:
+                x = sounds.EFFEKTE[eff]()
+                ereignisse.append((a - (len(x) / sounds.SR if eff == "riser" else 0), x))
+        if zeiten and plan.get("start_riser", True):
+            r = sounds.riser(min(1.2, zeiten[0][1]))
+            ereignisse.append((0, r))
         if plan.get("kennzeichnung"):
             ass.append(f"Dialogue: 2,{ass_zeit(0)},{ass_zeit(t0)},Etikett,,0,0,0,,{ass_text(plan['kennzeichnung'])}")
         ass_datei = os.path.join(tmp, "text.ass")
         open(ass_datei, "w", encoding="utf-8").write("\n".join(ass) + "\n")
 
-        ffmpeg("-i", roh, "-vf", f"ass={ass_datei}", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
-               "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", aus)
+        if mit_sound:
+            sfx = os.path.join(tmp, "sfx.wav")
+            sounds.spur(ereignisse, t0, sfx, float(plan.get("sound_lautstaerke", 0.55)))
+            ffmpeg("-i", roh, "-i", sfx, "-filter_complex",
+                   f"[0:v]ass={ass_datei}[v];[0:a][1:a]amix=inputs=2:duration=first:normalize=0[a]",
+                   "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                   "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", aus)
+        else:
+            ffmpeg("-i", roh, "-vf", f"ass={ass_datei}", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                   "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", aus)
     print(f"Fertig: {aus}  ({t0:.1f} s)")
 
 
