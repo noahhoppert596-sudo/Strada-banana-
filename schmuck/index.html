@@ -115,6 +115,23 @@ nav .links a:hover{color:var(--ink)}
 @media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
 .notes h3{font-size:24px;margin-bottom:8px}
 
+/* Fertigung in 3D */
+.asm{background:radial-gradient(110% 80% at 70% 20%,#1f1f2a 0%,#121218 55%,#0c0c10 100%);border-top:1px solid var(--line)}
+.asmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,48px);align-items:stretch;margin-top:28px}
+@media(max-width:900px){.asmgrid{grid-template-columns:minmax(0,1fr)}}
+.asmview{position:relative;min-height:520px;border-radius:20px;overflow:hidden;background:#101017;border:1px solid var(--line)}
+@media(max-width:900px){.asmview{order:-1;height:60vh;min-height:400px}}
+#asm{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.asmload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;pointer-events:none}
+.asmbar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px}
+.asmbar .play{flex:none;min-width:110px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:#111;font-weight:700;cursor:pointer}
+.asmbar input{flex:1;accent-color:var(--topaz)}
+.asmtag{position:absolute;top:16px;left:16px;padding:8px 14px;border-radius:999px;background:rgba(23,23,31,.85);border:1px solid var(--line);font-size:14px}
+.stepl{display:flex;flex-direction:column;gap:8px}
+.stepl button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;color:var(--mute)}
+.stepl button b{color:var(--ink);font-weight:600;font-size:16px}
+.stepl button[aria-current=true]{border-color:var(--topaz);background:#16202e;color:#c9d6e6}
+
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
 
@@ -211,6 +228,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
         <span><i style="background:#7fb3ee"></i>Steine, Vergoldung</span>
         <span><i style="background:#5b5b6a"></i>Marge</span>
         <span><i style="background:#33333f"></i>USt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band asm" id="fertigung">
+  <div class="wrap">
+    <h2>Vom Einzelteil zur fertigen Kette</h2>
+    <p class="lead" style="margin-top:14px;max-width:62ch">Jedes Glied wird einzeln aus dem 3D-Modell gefertigt. Spiel den Ablauf ab oder wähle einen Schritt. Kette und Material folgen deiner Auswahl oben.</p>
+    <div class="asmgrid">
+      <div class="stepl" id="asmSteps">
+        <button data-s="0"><b>Einzelteile</b>Jedes Glied wird aus dem 3D-Modell als Form gedruckt und einzeln ausgelegt.</button>
+        <button data-s="1"><b>Guss</b>Die Formen werden ausgebrannt und mit flüssigem Metall gefüllt. Die Rohlinge sind noch matt.</button>
+        <button data-s="2"><b>Polieren und Fassen</b>Jedes Teil wird poliert. Steine kommen in ihre Krappen, Rahmen werden vergoldet.</button>
+        <button data-s="3"><b>Verketten</b>Von Hand wird Glied für Glied mit Ringen verbunden, vom Mittelstück bis zum Verschluss.</button>
+        <button data-s="4"><b>Fertig</b>Stempel, Nummer der Edition und Zertifikat. Dann geht die Kette versichert zu dir.</button>
+      </div>
+      <div class="asmview">
+        <canvas id="asm" aria-label="3D-Animation: Fertigung der Kette aus Einzelteilen"></canvas>
+        <div class="asmload" id="asmLoad">Wird geladen …</div>
+        <span class="asmtag" id="asmTag">Einzelteile</span>
+        <div class="asmbar">
+          <button class="play" id="asmPlay">Abspielen</button>
+          <input type="range" id="asmT" min="0" max="1000" value="0" aria-label="Fortschritt der Fertigung">
+        </div>
       </div>
     </div>
   </div>
@@ -394,9 +436,11 @@ async function fetchModel(url){
   const all = new Uint8Array(got); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
   return JSON.parse(new TextDecoder().decode(all));
 }
+const rawCache = {};
+const getRaw = url => rawCache[url] || (rawCache[url] = fetchModel(url));
 function build(data){
   const sc = data.scale, out = new THREE.Group();
-  for (const part of data.parts) {
+  data.parts.forEach((part, pi) => {
     const p = part.points, n = p.length / 3, pos = new Float32Array(p.length);
     let x = 0, y = 0, z = 0;
     for (let i = 0; i < n; i++) { x += p[3*i]; y += p[3*i+1]; z += p[3*i+2]; pos[3*i] = x*sc; pos[3*i+1] = y*sc; pos[3*i+2] = z*sc; }
@@ -412,9 +456,10 @@ function build(data){
       mm.elements[12] *= sc; mm.elements[13] *= sc; mm.elements[14] *= sc;
       mm.decompose(mesh.position, mesh.quaternion, mesh.scale);
       mesh.userData.kind = kindOf(cp.color);
+      mesh.userData.part = pi;
       out.add(mesh);
     }
-  }
+  });
   const box = new THREE.Box3().setFromObject(out), ctr = box.getCenter(new THREE.Vector3());
   out.children.forEach(m => { m.position.sub(ctr); m.userData.base = m.position.clone();
     const lc = m.geometry.boundingBox.getCenter(new THREE.Vector3()).applyQuaternion(m.quaternion).add(m.position);
@@ -472,7 +517,7 @@ async function setChain(c){
   if (group) scene.remove(group);
   $('load').style.display = 'grid';
   try {
-    if (!loaded[c]) loaded[c] = build(await fetchModel(CHAINS[c].file));
+    if (!loaded[c]) loaded[c] = build(await getRaw(CHAINS[c].file));
     group = loaded[c]; scene.add(group);
     edges = group.userData.edges || (addEdges(), group.userData.edges = edges);
     applyExplode(); paint(); frame(); renderTech();
@@ -500,10 +545,192 @@ let visible = true;
 new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
 function loop(){ requestAnimationFrame(loop); if (!visible) return; controls.update(); renderer.render(scene, camera); }
 
+// ---------- Fertigung in 3D ----------
+const asm = {t:0, playing:false, chain:null, groups:{}};
+const STEP_NAMES = ['Einzelteile','Guss','Polieren und Fassen','Verketten','Fertig'];
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+function makeAssembly(data){
+  const g = build(data), root = new THREE.Group(), byKey = new Map();
+  // Teile mit gleicher Lage gehören zu einem Stück (z. B. Engel + geschwärzte Flächen)
+  for (const m of [...g.children]) {
+    const k = m.position.toArray().map(v => v.toFixed(2)).join() + m.quaternion.toArray().map(v => v.toFixed(3)).join();
+    if (!byKey.has(k)) byKey.set(k, []);
+    byKey.get(k).push(m);
+  }
+  const pieces = [];
+  for (const ms of byKey.values()) {
+    const p = new THREE.Group();
+    p.userData.fP = ms[0].position.clone(); p.userData.fQ = ms[0].quaternion.clone();
+    p.userData.stone = ms.every(m => m.userData.kind === 'stone');
+    p.userData.part = Math.min(...ms.map(m => m.userData.part));
+    for (const m of ms) { m.position.set(0, 0, 0); m.quaternion.identity(); p.add(m); }
+    pieces.push(p);
+  }
+  const links = pieces.filter(p => !p.userData.stone), stones = pieces.filter(p => p.userData.stone);
+  for (const p of links) { root.add(p); p.position.copy(p.userData.fP); p.quaternion.copy(p.userData.fQ); }
+  // Steine sitzen im nächstgelegenen Glied und reisen mit ihm
+  for (const st of stones) {
+    let best = links[0], bd = Infinity;
+    for (const l of links) { const d = l.userData.fP.distanceTo(st.userData.fP); if (d < bd) { bd = d; best = l; } }
+    root.add(st); st.position.copy(st.userData.fP); st.quaternion.copy(st.userData.fQ);
+    best.updateMatrixWorld(); st.updateMatrixWorld();
+    const rel = new THREE.Matrix4().copy(best.matrixWorld).invert().multiply(st.matrixWorld);
+    best.add(st); rel.decompose(st.position, st.quaternion, st.scale);
+    st.userData.seat = st.position.clone();
+  }
+  // Auslegen: flach, nach Teil-Art in Reihen, größte zuerst
+  const info = links.map(p => {
+    const bb = new THREE.Box3();
+    p.children.forEach(m => { if (!m.userData.stone) { m.geometry.boundingBox && bb.union(m.geometry.boundingBox.clone()); } });
+    const sz = bb.getSize(new THREE.Vector3()), q = new THREE.Quaternion();
+    if (sz.y < sz.x && sz.y < sz.z) q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
+    else if (sz.x < sz.y && sz.x < sz.z) q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
+    const w = new THREE.Box3().copy(bb).applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q));
+    return {p, q, box:w, size:w.getSize(new THREE.Vector3())};
+  });
+  const types = new Map();
+  for (const it of info) { const k = it.p.userData.part; if (!types.has(k)) types.set(k, []); types.get(k).push(it); }
+  const rows = [...types.values()].sort((a, b) => b[0].size.x * b[0].size.y - a[0].size.x * a[0].size.y);
+  const items = rows.flat(), gap = 3;
+  const maxW = Math.max(g.userData.size.x * 1.25, 150);
+  const lines = [[]]; let lw = 0;
+  for (const it of items) {
+    if (lw + it.size.x > maxW && lines.at(-1).length) { lines.push([]); lw = 0; }
+    lines.at(-1).push(it); lw += it.size.x + gap;
+  }
+  let y = 0;
+  for (const line of lines) {
+    const w = line.reduce((a, it) => a + it.size.x + gap, -gap), h = Math.max(...line.map(it => it.size.y));
+    let x = -w / 2;
+    for (const it of line) {
+      const c = it.box.getCenter(new THREE.Vector3());
+      it.lP = new THREE.Vector3(x + it.size.x / 2 - c.x, y - h / 2 - c.y, -c.z); it.lQ = it.q;
+      x += it.size.x + gap;
+    }
+    y -= h + gap * 1.6;
+  }
+  const lb = new THREE.Box3();
+  items.forEach(it => { lb.expandByPoint(new THREE.Vector3(it.lP.x - it.size.x / 2, it.lP.y - it.size.y / 2, 0)); lb.expandByPoint(new THREE.Vector3(it.lP.x + it.size.x / 2, it.lP.y + it.size.y / 2, 0)); });
+  const off = lb.getCenter(new THREE.Vector3()); off.x = 0;
+  items.forEach(it => { it.lP.sub(off); it.p.userData.lP = it.lP; it.p.userData.lQ = it.lQ; });
+  // Reihenfolge beim Verketten: vom Mittelstück unten nach beiden Seiten hoch
+  const cy = Math.min(...links.map(p => p.userData.fP.y));
+  links.forEach(p => { p.userData.order = Math.abs(Math.atan2(p.userData.fP.x, -(p.userData.fP.y - (cy + 100)))); });
+  const maxO = Math.max(...links.map(p => p.userData.order)) || 1;
+  links.forEach(p => p.userData.order /= maxO);
+  root.userData = {links, stones, size:g.userData.size, layoutSize:lb.getSize(new THREE.Vector3())};
+  return root;
+}
+const AM = {};
+function asmMats(){
+  if (AM.metal) return AM;
+  AM.metal = new THREE.MeshStandardMaterial({metalness:0});
+  AM.accent = new THREE.MeshStandardMaterial({metalness:0});
+  AM.dark = new THREE.MeshStandardMaterial({metalness:0});
+  AM.stone = new THREE.MeshPhysicalMaterial({color:0x0b4fb8, metalness:.2, roughness:.08, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:.9});
+  return AM;
+}
+const WAX = new THREE.Color(0x3c6a8c), RAW = new THREE.Color(), TMP = new THREE.Color();
+function asmPaint(){
+  const mt = METALS[state.metal], t = asm.t, A = asmMats();
+  const cast = ease(t - 0.6), polish = ease((t - 1.5) / 0.9);
+  const set = (mat, base, roughP) => {
+    RAW.setHex(base).multiplyScalar(0.62);
+    TMP.copy(WAX).lerp(RAW, cast).lerp(new THREE.Color(base), polish);
+    mat.color.copy(TMP); mat.metalness = cast; mat.roughness = 0.75 - (0.75 - roughP) * polish; mat.envMapIntensity = 0.4 + polish * 0.85;
+  };
+  set(A.metal, mt.color, mt.rough);
+  set(A.accent, state.metal === 'ag' && polish > .5 ? METALS.au750.color : mt.color, mt.rough);
+  set(A.dark, mt.dark, .55);
+}
+function asmPose(){
+  const root = asm.root; if (!root) return;
+  const t = asm.t, seat = ease((t - 2) / 0.8), link = t - 2.9;
+  for (const p of root.userData.links) {
+    const k = ease((link - p.userData.order * 0.55) / 0.45);
+    p.position.lerpVectors(p.userData.lP, p.userData.fP, k);
+    p.position.z += Math.sin(k * Math.PI) * 18;
+    p.quaternion.slerpQuaternions(p.userData.lQ, p.userData.fQ, k);
+  }
+  for (const st of root.userData.stones) {
+    st.visible = t > 1.95;
+    st.position.copy(st.userData.seat); st.position.z += (1 - seat) * 14;
+  }
+  const spin = ease(t - 3.95);
+  root.rotation.y = spin * Math.sin(performance.now() / 1600) * 0.5;
+}
+function asmStep(){ return Math.min(4, Math.floor(asm.t + 0.001)); }
+function asmUI(){
+  const s = asmStep();
+  document.querySelectorAll('#asmSteps button').forEach(b => b.setAttribute('aria-current', +b.dataset.s === s));
+  $('asmTag').textContent = STEP_NAMES[s];
+  $('asmT').value = Math.round(asm.t / 4.6 * 1000);
+  $('asmPlay').textContent = asm.playing ? 'Pause' : asm.t >= 4.55 ? 'Nochmal' : 'Abspielen';
+}
+let asmR, asmScene, asmCam, asmCtl, asmVisible = false, asmLast = 0;
+function asmInit(){
+  const cv = $('asm'), box = cv.parentElement;
+  asmR = new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+  asmR.setPixelRatio(Math.min(devicePixelRatio, 2));
+  asmR.outputEncoding = THREE.sRGBEncoding; asmR.toneMapping = THREE.ACESFilmicToneMapping;
+  asmScene = new THREE.Scene();
+  asmScene.environment = new THREE.PMREMGenerator(asmR).fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-200, 300, 400); asmScene.add(key);
+  const rim = new THREE.DirectionalLight(0x9cc4ff, 0.8); rim.position.set(300, -100, -200); asmScene.add(rim);
+  asmScene.add(new THREE.AmbientLight(0xffffff, .2));
+  asmCam = new THREE.PerspectiveCamera(30, 1, 1, 5000);
+  asmCtl = new THREE.OrbitControls(asmCam, cv); asmCtl.enableDamping = true; asmCtl.enableZoom = false;
+  const fit = () => { const w = box.clientWidth, h = box.clientHeight; asmR.setSize(w, h, false); asmCam.aspect = w / h; asmCam.updateProjectionMatrix(); asmFrame(); };
+  new ResizeObserver(fit).observe(box); fit();
+  new IntersectionObserver(es => { asmVisible = es[0].isIntersecting; if (asmVisible && !asm.started && !matchMedia('(prefers-reduced-motion: reduce)').matches) { asm.started = true; asmPlayToggle(true); } }).observe(box);
+  requestAnimationFrame(asmLoop);
+}
+function asmFrame(){
+  if (!asm.root || !asmCam) return;
+  const a = asm.root.userData.size, b = asm.root.userData.layoutSize;
+  const w = Math.max(a.x, b.x) * 1.12, h = Math.max(a.y, b.y) * 1.12 + 30, tf = Math.tan(THREE.MathUtils.degToRad(15));
+  const d = Math.max(h / 2 / tf, w / 2 / (tf * asmCam.aspect));
+  asmCam.position.set(0, -d * .2, d); asmCtl.target.set(0, 0, 0); asmCtl.update();
+}
+async function asmLoad(c){
+  asm.chain = c; $('asmLoad').style.display = 'grid';
+  try {
+    if (!asm.groups[c]) {
+      const g = makeAssembly(await getRaw(CHAINS[c].file)), A = asmMats();
+      g.traverse(o => { if (o.isMesh) o.material = A[o.userData.kind] || A.metal; });
+      asm.groups[c] = g;
+    }
+    if (asm.root) asmScene.remove(asm.root);
+    asm.root = asm.groups[c]; asmScene.add(asm.root); asmFrame();
+    $('asmLoad').style.display = 'none';
+  } catch(e) { $('asmLoad').textContent = '3D-Modell konnte nicht geladen werden.'; }
+}
+function asmPlayToggle(on){
+  asm.playing = on ?? !asm.playing;
+  if (asm.playing && asm.t >= 4.55) asm.t = 0;
+  asmUI();
+}
+function asmLoop(now){
+  requestAnimationFrame(asmLoop);
+  const dt = Math.min(0.05, (now - asmLast) / 1000 || 0); asmLast = now;
+  if (!asmVisible) return;
+  if (asm.chain !== state.chain) asmLoad(state.chain);
+  if (asm.playing) { asm.t += dt / 2.6; if (asm.t >= 4.6) { asm.t = 4.6; asm.playing = false; } asmUI(); }
+  asmPaint(); asmPose(); asmCtl.update(); asmR.render(asmScene, asmCam);
+}
+$('asmPlay').onclick = () => asmPlayToggle();
+$('asmT').oninput = e => { asm.t = e.target.value / 1000 * 4.6; asm.playing = false; asmUI(); };
+$('asmSteps').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  asm.t = +b.dataset.s + (b.dataset.s === '4' ? 0.6 : 0.5); asm.playing = false; asmUI();
+});
+asmUI();
+
 renderPanel();
 if (window.THREE && THREE.OrbitControls && THREE.RoomEnvironment) {
   try { initGL(); setSpin(state.spin); setChain(state.chain); }
   catch(e) { $('load').textContent = '3D wird von diesem Browser nicht unterstützt.'; }
+  try { asmInit(); } catch(e) { $('asmLoad').textContent = '3D wird von diesem Browser nicht unterstützt.'; }
 } else { $('load').textContent = '3D-Bibliothek konnte nicht geladen werden.'; }
 }
 </script>
