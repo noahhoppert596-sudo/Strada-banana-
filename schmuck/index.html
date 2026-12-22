@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nachtgold Ketten</title>
+<meta name="claude:search" content="Schmuck-Webseite für zwei handgefertigte Ketten, eine Engelskette und eine Silberkette mit blauen Steinen. Besucher drehen die 3D-Modelle, schalten in eine technische Ansicht oder Explosionsansicht und wählen zwischen Silber 925, Gold 750 und Feingold 999 mit passendem Preis. Dunkle, edle Optik wie Samt, mit Test-Warenkorb, Preisaufschlüsselung und Ablauf der Fertigung auf Bestellung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c10;--velvet:#17171f;--panel:#1d1d27;--line:#2c2c38;--ink:#eeece6;--mute:#a19f98;--silver:#d6d8dc;--topaz:#3d8fe6;--topaz-ink:#0a1a2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5vw,56px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{font-size:28px}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+
+/* Navigation */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);background:rgba(12,12,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Instrument Serif",serif;font-size:28px;text-decoration:none;margin-right:auto}
+.logo i{color:var(--silver)}
+nav .links{display:flex;gap:22px}
+nav .links a{text-decoration:none;color:var(--mute);font-size:15px}
+nav .links a:hover{color:var(--ink)}
+.cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--velvet);cursor:pointer}
+.cartbtn b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--topaz);color:#fff;font-size:13px}
+@media(max-width:760px){nav .links{display:none}}
+
+/* Konfigurator */
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);min-height:calc(100vh - 73px);background:radial-gradient(120% 90% at 30% 30%,#23232e 0%,#15151c 45%,#0c0c10 100%)}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
+.viewer{position:relative;min-height:520px}
+@media(max-width:900px){.viewer{height:62vh;min-height:420px}}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view:active{cursor:grabbing}
+.load{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--mute);font-size:15px}
+.tools{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;padding:4px;border-radius:999px;background:rgba(23,23,31,.85);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#111}
+.slide{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:999px;background:rgba(23,23,31,.85);border:1px solid var(--line);font-size:15px;color:var(--mute)}
+.slide input{width:120px;accent-color:var(--topaz)}
+.hint{position:absolute;top:16px;left:16px;font-size:13px;color:var(--mute)}
+.techinfo{position:absolute;top:16px;right:16px;display:none;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:rgba(10,26,46,.82);border:1px solid #24486e;font-size:14px;color:#cfe3ff;min-width:200px}
+.techinfo b{font-weight:600;color:#fff}
+.tech .techinfo{display:flex}
+.tech .stagebg{opacity:1}
+.stagebg{position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;background-image:linear-gradient(rgba(90,150,230,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,230,.10) 1px,transparent 1px);background-size:32px 32px;background-color:#0a1220}
+
+.panel{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:22px;justify-content:center;border-left:1px solid var(--line);background:rgba(23,23,31,.55)}
+@media(max-width:900px){.panel{border-left:0;border-top:1px solid var(--line)}}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick button{min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;text-align:left;font-size:15px}
+.pick button[aria-pressed=true]{border-color:var(--silver);background:#262631}
+.lead{font-size:17px;color:#cfccc4;max-width:46ch}
+.metals{display:grid;gap:8px}
+.metal{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;text-align:left}
+.metal[aria-pressed=true]{border-color:var(--silver);background:#262631}
+.metal .dot{flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset -4px -6px 10px rgba(0,0,0,.35),inset 3px 4px 6px rgba(255,255,255,.5)}
+.metal .nm{flex:1;display:flex;flex-direction:column;line-height:1.3}
+.metal .nm small{color:var(--mute);font-size:13px}
+.metal .pr{font-weight:600;white-space:nowrap}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.price strong{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,4.5vw,54px);line-height:1}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.facts div{padding:12px;border-radius:12px;background:var(--velvet);border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.facts b{display:block;font-size:17px;color:var(--ink);font-weight:600}
+.buy{min-height:54px;border:0;border-radius:999px;background:var(--ink);color:#111;font-weight:700;font-size:16px;cursor:pointer}
+.buy:hover{background:#fff}
+.small{font-size:13px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--topaz);outline-offset:2px}
+
+/* Kollektion */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}}
+.card{padding:clamp(20px,3vw,32px);border-radius:20px;background:var(--velvet);border:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.card table{width:100%;border-collapse:collapse;font-size:15px}
+.card td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.card td:first-child{color:var(--mute);width:42%}
+.card .go{align-self:flex-start;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer}
+.card .go:hover{border-color:var(--silver)}
+
+/* Preise */
+.prices{background:var(--velvet);border-block:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.rows{display:flex;flex-direction:column;gap:18px}
+.row .top{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
+.row .top b{font-weight:600}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#101016}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kurs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.kurs div{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.kurs b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;line-height:1.1}
+
+/* Ablauf */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:32px;border-radius:20px;overflow:hidden}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{padding:24px;background:var(--velvet);display:flex;flex-direction:column;gap:8px}
+.steps em{font-style:normal;color:var(--topaz);font-weight:600;font-size:14px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+@media(max-width:800px){.notes{grid-template-columns:minmax(0,1fr)}}
+.notes h3{font-size:24px;margin-bottom:8px}
+
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+
+/* Warenkorb */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(420px,100%);z-index:40;background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.shade{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.shade.open{opacity:1;pointer-events:auto}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.drawer .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:20px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.item{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .dot{flex:none;width:36px;height:36px;border-radius:50%}
+.item div{flex:1;line-height:1.35}
+.item small{color:var(--mute)}
+.item button{min-width:44px;min-height:44px;border:0;background:none;color:var(--mute);cursor:pointer}
+.drawer .sum{padding:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.drawer .sum div{display:flex;justify-content:space-between;font-size:17px}
+.toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,120px);padding:14px 20px;border-radius:999px;background:var(--ink);color:#111;font-weight:600;transition:transform .3s}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">Nacht<i>gold</i></a>
+  <div class="links"><a href="#kollektion">Kollektion</a><a href="#preise">Preise</a><a href="#ablauf">Fertigung</a></div>
+  <button class="cartbtn" id="cartOpen" aria-label="Warenkorb öffnen">Warenkorb <b id="cartCount">0</b></button>
+</nav>
+
+<section class="stage" id="top">
+  <div class="viewer" id="viewer">
+    <div class="stagebg"></div>
+    <canvas id="view" aria-label="3D-Modell der Kette, mit der Maus oder dem Finger drehen"></canvas>
+    <div class="load" id="load">3D-Modell wird geladen …</div>
+    <p class="hint">Ziehen zum Drehen · Scrollen oder zwei Finger zum Zoomen</p>
+    <div class="techinfo" id="techinfo"></div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Ansicht">
+        <button id="modeStudio" aria-pressed="true">Studio</button>
+        <button id="modeTech" aria-pressed="false">Technisch</button>
+      </div>
+      <label class="slide">Explosion <input type="range" id="explode" min="0" max="100" value="0"></label>
+      <div class="seg"><button id="spin" aria-pressed="true">Drehen</button></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="pick" role="group" aria-label="Kette wählen">
+      <button id="pickEngel" aria-pressed="true">Engelskette</button>
+      <button id="pickBlau" aria-pressed="false">Blautopas-Kette</button>
+    </div>
+    <div>
+      <h1 id="chainName">Engelskette</h1>
+      <p class="lead" id="chainLead" style="margin-top:12px"></p>
+    </div>
+    <div class="metals" id="metals" role="group" aria-label="Material wählen"></div>
+    <div class="price"><strong id="price">–</strong><span class="mute">inkl. 19 % USt, versicherter Versand</span></div>
+    <div class="facts">
+      <div><b id="fWeight">–</b>Gewicht</div>
+      <div><b>ca. 45 cm</b>Länge</div>
+      <div><b id="fTime">3 Wochen</b>Fertigung</div>
+    </div>
+    <button class="buy" id="add">In den Warenkorb</button>
+    <p class="small" id="edition">Edition 1 · 25 Stück je Kette und Material, innen nummeriert, mit Zertifikat.</p>
+  </div>
+</section>
+
+<section class="band" id="kollektion">
+  <div class="wrap">
+    <h2>Zwei Ketten, aus einzelnen Gliedern gegossen</h2>
+    <p class="lead" style="margin-top:14px;max-width:62ch">Jedes Glied wird nach deiner Bestellung gegossen, von Hand verkettet und poliert. Die Maße und Gewichte stammen direkt aus den 3D-Modellen.</p>
+    <div class="duo" id="cards"></div>
+  </div>
+</section>
+
+<section class="band prices" id="preise">
+  <div class="wrap grid2">
+    <div>
+      <h2>So entsteht der Preis</h2>
+      <p class="lead" style="margin-top:14px">Der größte Teil ist bei Gold das Metall selbst. Darum richtet sich der Goldpreis nach dem Kurs am Tag der Bestellung.</p>
+      <div class="kurs">
+        <div><b>109,21 €</b><span class="small">Feingold je Gramm, 21.12.2026 (<a href="https://www.gold.de/kurse/goldpreis/">gold.de</a>)</span></div>
+        <div><b>1,31 €</b><span class="small">Feinsilber je Gramm, 13.12.2026 (<a href="https://www.goldsilbermarkt.de/pages/silberpreis">GoldSilberMarkt</a>)</span></div>
+      </div>
+      <p class="small" style="margin-top:18px">Kalkulation: Metall inklusive Guss und Schwund (Silber 2,00 €/g, Gold 750 90,09 €/g, Feingold 117,95 €/g), Arbeit 55 €/h, Aufschlag ×2,0 bei Silber und ×1,4 bei Gold, dann 19 % USt, aufgerundet auf 10 €.</p>
+    </div>
+    <div>
+      <div class="rows" id="bars"></div>
+      <div class="legend">
+        <span><i style="background:#c9cbd0"></i>Metall</span>
+        <span><i style="background:#3d8fe6"></i>Arbeit</span>
+        <span><i style="background:#7fb3ee"></i>Steine, Vergoldung</span>
+        <span><i style="background:#5b5b6a"></i>Marge</span>
+        <span><i style="background:#33333f"></i>USt</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ablauf">
+  <div class="wrap">
+    <h2>Gefertigt erst, wenn du bestellst</h2>
+    <div class="steps">
+      <div><em>Tag 1</em><h3>Bestellung</h3><p class="mute">Du wählst Kette und Material. Der Goldpreis wird zum Tageskurs festgehalten.</p></div>
+      <div><em>Woche 1</em><h3>Guss</h3><p class="mute">Die Glieder werden aus deinem Metall gegossen, jedes einzeln.</p></div>
+      <div><em>Woche 2</em><h3>Fassen und Verketten</h3><p class="mute">Steine werden gefasst, Rahmen vergoldet, alle Glieder von Hand verbunden.</p></div>
+      <div><em>Woche 3</em><h3>Politur und Versand</h3><p class="mute">Stempel, Nummer der Edition, Zertifikat, versicherter Versand.</p></div>
+    </div>
+    <div class="notes">
+      <div><h3>Silber 925</h3><p class="mute">Robust für jeden Tag. Bei der Engelskette sind die Rahmen hinter den Figuren vergoldet.</p></div>
+      <div><h3>Gold 750</h3><p class="mute">18 Karat, hart genug für Fassungen und Ösen. Die beste Wahl für eine Kette fürs Leben.</p></div>
+      <div><h3>Feingold 999</h3><p class="mute">Reines Gold mit tiefer Farbe, aber weich: Ösen und Krappen nutzen sich schneller ab. Eher ein Sammlerstück.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Nachtgold · Schmuck auf Bestellung</span>
+    <span>Vorschau: Shop im Testmodus, Impressum und AGB folgen vor dem Start.</span>
+  </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Warenkorb">
+  <header><h3>Warenkorb</h3><button class="x" id="cartClose" aria-label="Schließen">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="sum">
+    <div><span>Summe</span><b id="total">0 €</b></div>
+    <button class="buy" id="checkout">Zur Kasse</button>
+    <p class="small">Testmodus: Es wird nichts bestellt und nichts bezahlt.</p>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+// ---------- Daten ----------
+const GOLD = 109.21, HOUR = 55, VAT = 0.19;
+const METALS = {
+  ag:   {name:'Silber 925',   note:'Sterlingsilber',    dens:10.36, perG:2.00,             factor:2.0, color:0xdcdee3, dot:'#d6d8dc', dark:0x5f6268, rough:.16},
+  au750:{name:'Gold 750',     note:'18 Karat Gelbgold', dens:15.5,  perG:0.75*GOLD*1.10,   factor:1.4, color:0xdc9e38, dot:'#dcae55', dark:0x6b4f1f, rough:.18},
+  au999:{name:'Feingold 999', note:'24 Karat, sehr weich', dens:19.32, perG:GOLD*1.08,     factor:1.4, color:0xeea21c, dot:'#efb83a', dark:0x7a5414, rough:.2}
+};
+const CHAINS = {
+  engel:{name:'Engelskette', file:'modelle/engel.json', vol:5807, hours:6, parts:73,
+    lead:'Neun Engelsfiguren mit Flügeln, dazwischen feine Dreiecke. Hinter jeder Figur sitzt ein Rahmen in Gold.',
+    extra:m => m==='ag' ? 40 : 0, extraName:'Vergoldung',
+    specs:[['Figuren','9 Engel, Mittelstück 33 × 26 mm'],['Zwischenglieder','12 Dreiecke, 20 Ringe'],['Rahmen','9, hinten aufgelötet'],['Oberfläche','poliert, Vertiefungen geschwärzt'],['Verschluss','Karabiner'],['Länge','ca. 45 cm']]},
+  blau:{name:'Blautopas-Kette', file:'modelle/blautopas.json', vol:3542, hours:5, parts:64,
+    lead:'Mandelförmige Glieder mit je einem blauen Stein in vier Krappen, dazwischen Dreiecke und kleine Pyramiden.',
+    extra:() => 96, extraName:'Steine',
+    specs:[['Steine','12 Blautopase, rund, 5 mm'],['Augen-Glieder','12, je 14 × 9 mm'],['Weitere Glieder','7 Dreiecke, 4 Pyramiden'],['Fassung','4 Krappen, unten offen für Licht'],['Verschluss','Karabiner'],['Länge','ca. 45 cm']]}
+};
+const fmt = n => n.toLocaleString('de-DE',{maximumFractionDigits:0}) + ' €';
+const fmt1 = n => n.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
+function calc(c, m){
+  const ch = CHAINS[c], mt = METALS[m];
+  const grams = ch.vol * mt.dens / 1000;
+  const metal = grams * mt.perG, work = ch.hours * HOUR, extra = ch.extra(m);
+  const cost = metal + work + extra, net = cost * mt.factor;
+  const gross = Math.ceil(net * (1 + VAT) / 10) * 10;
+  return {grams, metal, work, extra, margin: net - cost, vat: gross - net, gross};
+}
+
+// ---------- Zustand ----------
+const $ = id => document.getElementById(id);
+let state = {chain:'engel', metal:'ag', tech:false, explode:0, spin:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('nachtgold-cart') || '[]'); } catch(e) {}
+
+// ---------- Panel ----------
+function renderPanel(){
+  const ch = CHAINS[state.chain];
+  $('chainName').textContent = ch.name;
+  $('chainLead').textContent = ch.lead;
+  $('pickEngel').setAttribute('aria-pressed', state.chain === 'engel');
+  $('pickBlau').setAttribute('aria-pressed', state.chain === 'blau');
+  $('metals').innerHTML = Object.entries(METALS).map(([k, mt]) => {
+    const p = calc(state.chain, k);
+    return `<button class="metal" data-m="${k}" aria-pressed="${state.metal === k}"><span class="dot" style="background:${mt.dot}"></span><span class="nm">${mt.name}<small>${mt.note} · ${fmt1(p.grams)} g</small></span><span class="pr">${fmt(p.gross)}</span></button>`;
+  }).join('');
+  const p = calc(state.chain, state.metal);
+  $('price').textContent = fmt(p.gross);
+  $('fWeight').textContent = fmt1(p.grams) + ' g';
+  $('fTime').textContent = state.metal === 'ag' ? '3 Wochen' : '4 Wochen';
+  renderTech();
+}
+$('metals').addEventListener('click', e => {
+  const b = e.target.closest('.metal'); if (!b) return;
+  state.metal = b.dataset.m; renderPanel(); paint();
+});
+$('pickEngel').onclick = () => setChain('engel');
+$('pickBlau').onclick = () => setChain('blau');
+
+// ---------- Kollektion & Preise ----------
+$('cards').innerHTML = Object.entries(CHAINS).map(([k, ch]) => `
+  <article class="card">
+    <h3>${ch.name}</h3>
+    <p class="mute">${ch.lead}</p>
+    <table><tbody>${ch.specs.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
+      <tr><td>Gewicht</td><td>${Object.keys(METALS).map(m => `${METALS[m].name}: ${fmt1(calc(k, m).grams)} g`).join('<br>')}</td></tr>
+      <tr><td>Preis</td><td>ab ${fmt(calc(k, 'ag').gross)}</td></tr></tbody></table>
+    <button class="go" data-c="${k}">In 3D ansehen</button>
+  </article>`).join('');
+$('cards').addEventListener('click', e => {
+  const b = e.target.closest('.go'); if (!b) return;
+  setChain(b.dataset.c); $('top').scrollIntoView();
+});
+
+const rows = [];
+for (const c of Object.keys(CHAINS)) for (const m of Object.keys(METALS)) rows.push([c, m, calc(c, m)]);
+const maxP = Math.max(...rows.map(r => r[2].gross));
+$('bars').innerHTML = rows.map(([c, m, p]) => {
+  const w = v => (v / maxP * 100).toFixed(2) + '%';
+  return `<div class="row"><div class="top"><span>${CHAINS[c].name} · ${METALS[m].name}</span><b>${fmt(p.gross)}</b></div>
+    <div class="bar" title="Metall ${fmt(p.metal)}, Arbeit ${fmt(p.work)}, ${CHAINS[c].extraName} ${fmt(p.extra)}, Marge ${fmt(p.margin)}, USt ${fmt(p.vat)}">
+      <span style="width:${w(p.metal)};background:#c9cbd0"></span><span style="width:${w(p.work)};background:#3d8fe6"></span><span style="width:${w(p.extra)};background:#7fb3ee"></span><span style="width:${w(p.margin)};background:#5b5b6a"></span><span style="width:${w(p.vat)};background:#33333f"></span>
+    </div></div>`;
+}).join('');
+
+// ---------- Warenkorb ----------
+function saveCart(){ try { localStorage.setItem('nachtgold-cart', JSON.stringify(cart)); } catch(e) {} }
+function renderCart(){
+  $('cartCount').textContent = cart.length;
+  $('items').innerHTML = cart.length ? cart.map((it, i) => `<div class="item"><span class="dot" style="background:${METALS[it.m].dot}"></span><div>${CHAINS[it.c].name}<br><small>${METALS[it.m].name} · ${fmt(it.p)}</small></div><button data-i="${i}" aria-label="Entfernen">Entfernen</button></div>`).join('') : '<p class="mute" style="padding:20px 0">Noch leer.</p>';
+  $('total').textContent = fmt(cart.reduce((s, it) => s + it.p, 0));
+}
+function openCart(o){ $('drawer').classList.toggle('open', o); $('shade').classList.toggle('open', o); }
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
+$('add').onclick = () => { cart.push({c:state.chain, m:state.metal, p:calc(state.chain, state.metal).gross}); saveCart(); renderCart(); toast(CHAINS[state.chain].name + ' liegt im Warenkorb'); };
+$('items').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cart.splice(+b.dataset.i, 1); saveCart(); renderCart(); });
+$('cartOpen').onclick = () => openCart(true);
+$('cartClose').onclick = () => openCart(false);
+$('shade').onclick = () => openCart(false);
+$('checkout').onclick = () => toast(cart.length ? 'Testmodus: Bestellung nicht gesendet' : 'Der Warenkorb ist leer');
+addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+renderCart();
+
+// ---------- 3D ----------
+const canvas = $('view'), host = $('viewer');
+let renderer, scene, camera, controls, group, meshes = [], size = new THREE.Vector3(), loaded = {};
+function initGL(){
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  scene = new THREE.Scene();
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+  camera = new THREE.PerspectiveCamera(30, 1, 1, 5000);
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-200, 300, 400); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x9cc4ff, 0.9); rim.position.set(300, -100, -200); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+  controls = new THREE.OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = .08;
+  controls.autoRotateSpeed = 1.2;
+  controls.addEventListener('start', () => { if (state.spin) setSpin(false); });
+  new ResizeObserver(resize).observe(host);
+  resize(); loop();
+}
+function resize(){
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+async function fetchModel(url){
+  const res = await fetch(url);
+  if (!res.body) return res.json();
+  const reader = res.body.getReader(), chunks = []; let got = 0;
+  for (;;) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got += value.length; $('load').textContent = `3D-Modell wird geladen … ${(got / 1024).toFixed(0)} KB`; }
+  const all = new Uint8Array(got); let o = 0; for (const c of chunks) { all.set(c, o); o += c.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+function build(data){
+  const sc = data.scale, out = new THREE.Group();
+  for (const part of data.parts) {
+    const p = part.points, n = p.length / 3, pos = new Float32Array(p.length);
+    let x = 0, y = 0, z = 0;
+    for (let i = 0; i < n; i++) { x += p[3*i]; y += p[3*i+1]; z += p[3*i+2]; pos[3*i] = x*sc; pos[3*i+1] = y*sc; pos[3*i+2] = z*sc; }
+    const idx = new Uint32Array(part.corners.length); let c = 0;
+    for (let i = 0; i < idx.length; i++) { c += part.corners[i]; idx[i] = c; }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.computeVertexNormals(); g.computeBoundingBox();
+    for (const cp of part.copies) {
+      const mesh = new THREE.Mesh(g);
+      const mm = new THREE.Matrix4().fromArray(cp.matrix);
+      mm.elements[12] *= sc; mm.elements[13] *= sc; mm.elements[14] *= sc;
+      mm.decompose(mesh.position, mesh.quaternion, mesh.scale);
+      mesh.userData.kind = kindOf(cp.color);
+      out.add(mesh);
+    }
+  }
+  const box = new THREE.Box3().setFromObject(out), ctr = box.getCenter(new THREE.Vector3());
+  out.children.forEach(m => { m.position.sub(ctr); m.userData.base = m.position.clone();
+    const lc = m.geometry.boundingBox.getCenter(new THREE.Vector3()).applyQuaternion(m.quaternion).add(m.position);
+    m.userData.dir = lc.setZ(0); });
+  out.userData.size = box.getSize(new THREE.Vector3());
+  return out;
+}
+function kindOf(col){
+  if (col === 0x1c74d0) return 'stone';
+  if (col === 0xd9a441) return 'accent';
+  if (col === 0x777a80 || col === 0x66686d) return 'dark';
+  return 'metal';
+}
+const mats = {};
+function mat(key, make){ return mats[key] || (mats[key] = make()); }
+function paint(){
+  if (!group) return;
+  const mt = METALS[state.metal];
+  for (const m of group.children) {
+    const k = m.userData.kind;
+    if (state.tech) {
+      m.material = k === 'stone' ? mat('tstone', () => new THREE.MeshBasicMaterial({color:0x6fb0ff, wireframe:true, transparent:true, opacity:.55}))
+                                 : mat('tmetal', () => new THREE.MeshBasicMaterial({color:0x2a5a92, wireframe:true, transparent:true, opacity:.35}));
+      continue;
+    }
+    if (k === 'stone') { m.material = mat('stone', () => new THREE.MeshPhysicalMaterial({color:0x0b4fb8, metalness:.2, roughness:.08, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:.9})); continue; }
+    let color = mt.color, rough = mt.rough;
+    if (k === 'accent') color = state.metal === 'ag' ? METALS.au750.color : mt.color;
+    if (k === 'dark') { color = mt.dark; rough = .55; }
+    m.material = mat(state.metal + k, () => new THREE.MeshStandardMaterial({color, metalness:1, roughness:rough, envMapIntensity:1.25}));
+  }
+  edges.forEach(e => e.visible = state.tech);
+}
+let edges = [];
+function addEdges(){
+  edges = group.children.map(m => {
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 35), new THREE.LineBasicMaterial({color:0x9fd0ff, transparent:true, opacity:.9}));
+    m.add(l); l.visible = false; return l;
+  });
+}
+function applyExplode(){
+  if (!group) return;
+  const f = state.explode / 100 * 0.8;
+  for (const m of group.children) m.position.copy(m.userData.base).addScaledVector(m.userData.dir, f).setZ(m.userData.base.z + f * 40 * Math.sin(m.userData.base.x * .05));
+}
+function frame(){
+  const s = group.userData.size, r = Math.max(s.x, s.y) * 0.62;
+  const d = r / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1.25 / camera.aspect : 1);
+  camera.position.set(0, -d * .18, d); controls.target.set(0, 0, 0);
+  controls.minDistance = d * .12; controls.maxDistance = d * 2.2; controls.update();
+}
+async function setChain(c){
+  state.chain = c; renderPanel();
+  if (!renderer) return;
+  if (group) scene.remove(group);
+  $('load').style.display = 'grid';
+  try {
+    if (!loaded[c]) loaded[c] = build(await fetchModel(CHAINS[c].file));
+    group = loaded[c]; scene.add(group);
+    edges = group.userData.edges || (addEdges(), group.userData.edges = edges);
+    applyExplode(); paint(); frame(); renderTech();
+    $('load').style.display = 'none';
+  } catch(e) { $('load').textContent = '3D-Modell konnte nicht geladen werden.'; }
+}
+function renderTech(){
+  const ch = CHAINS[state.chain], s = group && group.userData.size, p = calc(state.chain, state.metal);
+  $('techinfo').innerHTML = `<span><b>${ch.name}</b></span>
+    <span>Ansicht ${s ? Math.round(s.x) + ' × ' + Math.round(s.y) + ' mm' : '–'}, Dicke ${s ? fmt1(s.z) : '–'} mm</span>
+    <span>Teile im Modell: <b>${ch.parts}</b></span>
+    <span>Metall: <b>${fmt1(ch.vol / 1000)} cm³</b> → ${fmt1(p.grams)} g ${METALS[state.metal].name}</span>`;
+  host.classList.toggle('tech', state.tech);
+}
+function setMode(t){
+  state.tech = t; $('modeStudio').setAttribute('aria-pressed', !t); $('modeTech').setAttribute('aria-pressed', t);
+  paint(); renderTech();
+}
+function setSpin(on){ state.spin = on; $('spin').setAttribute('aria-pressed', on); if (controls) controls.autoRotate = on; }
+$('modeStudio').onclick = () => setMode(false);
+$('modeTech').onclick = () => setMode(true);
+$('spin').onclick = () => setSpin(!state.spin);
+$('explode').oninput = e => { state.explode = +e.target.value; applyExplode(); };
+let visible = true;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
+function loop(){ requestAnimationFrame(loop); if (!visible) return; controls.update(); renderer.render(scene, camera); }
+
+renderPanel();
+if (window.THREE && THREE.OrbitControls && THREE.RoomEnvironment) {
+  try { initGL(); setSpin(state.spin); setChain(state.chain); }
+  catch(e) { $('load').textContent = '3D wird von diesem Browser nicht unterstützt.'; }
+} else { $('load').textContent = '3D-Bibliothek konnte nicht geladen werden.'; }
+}
+</script>
+</body>
+</html>
