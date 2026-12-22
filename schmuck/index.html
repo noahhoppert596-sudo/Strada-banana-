@@ -3,21 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nachtgold Ketten</title>
+<title>N&amp;L Schmuckdesign</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="Schmuck-Webseite für zwei handgefertigte Ketten, eine Engelskette und eine Silberkette mit blauen Steinen. Besucher drehen die 3D-Modelle, schalten in eine technische Ansicht oder Explosionsansicht und wählen zwischen Silber 925, Gold 750 und Feingold 999 mit passendem Preis. Dunkle, edle Optik wie Samt, mit Test-Warenkorb, Preisaufschlüsselung und Ablauf der Fertigung auf Bestellung.">
+<meta name="claude:search" content="Webseite von N&amp;L Schmuckdesign für zwei handgefertigte Ketten, eine Engelskette und eine Silberkette mit blauen Steinen. Besucher drehen die 3D-Modelle, schalten in eine technische Ansicht oder Explosionsansicht und wählen zwischen Silber 925, Gold 750 und Feingold 999 mit passendem Preis. Edle Optik mit klassischer Serifenschrift und Schriftzügen in Silber, Gold und Edelstein, in heller und dunkler Variante, mit Test-Warenkorb, Preisaufschlüsselung und Ablauf der Fertigung auf Bestellung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0c0c10;--velvet:#17171f;--panel:#1d1d27;--line:#2c2c38;--ink:#eeece6;--mute:#a19f98;--silver:#d6d8dc;--topaz:#3d8fe6;--topaz-ink:#0a1a2e}
+:root{color-scheme:dark;--bg:#0c0c10;--velvet:#17171f;--panel:#1d1d27;--line:#2c2c38;--ink:#eeece6;--mute:#a19f98;--lead:#cfccc4;--silver:#d6d8dc;--topaz:#3d8fe6;--on:#262631;--glass:rgba(23,23,31,.85);--navbg:rgba(12,12,16,.86);--track:#101016;--cur:#16202e;--curink:#c9d6e6;
+--stage:radial-gradient(120% 90% at 30% 30%,#23232e 0%,#15151c 45%,#0c0c10 100%);--asmbg:radial-gradient(110% 80% at 70% 20%,#1f1f2a 0%,#121218 55%,#0c0c10 100%);--view:#101017;
+--g-silver:linear-gradient(100deg,#80848c 0%,#eef0f3 24%,#ffffff 38%,#a4a9b2 56%,#e6e9ed 74%,#80848c 100%);
+--g-gold:linear-gradient(100deg,#9a7224 0%,#e8c46c 22%,#fff1c2 38%,#c99632 56%,#f1d07a 74%,#9a7224 100%);
+--g-fine:linear-gradient(100deg,#a86d0a 0%,#f2b62e 24%,#ffe9a6 40%,#de9a14 58%,#f7c64a 76%,#a86d0a 100%);
+--g-gem:linear-gradient(120deg,#1550b8 0%,#4fa3f5 28%,#d6efff 44%,#2a86e0 60%,#0f4aa8 100%)}
+:root[data-theme=light]{color-scheme:light;--bg:#f5f1e8;--velvet:#fbf9f4;--panel:#ffffff;--line:#e2dbcb;--ink:#1d1b17;--mute:#6e685c;--lead:#3d3a33;--silver:#8d9098;--topaz:#1f6fc8;--on:#efe8d9;--glass:rgba(251,249,244,.88);--navbg:rgba(245,241,232,.88);--track:#ebe4d4;--cur:#e6eef8;--curink:#2b3f57;
+--stage:radial-gradient(120% 90% at 30% 30%,#ffffff 0%,#f3eee3 50%,#e7dfcd 100%);--asmbg:radial-gradient(110% 80% at 70% 20%,#ffffff 0%,#f4efe4 55%,#ebe3d2 100%);--view:#efe9dc;
+--g-silver:linear-gradient(100deg,#3a3e45 0%,#7b8089 24%,#b4b8bf 38%,#50545c 56%,#868b94 74%,#3a3e45 100%);
+--g-gold:linear-gradient(100deg,#7a5514 0%,#c79a3a 22%,#ecc979 38%,#94681c 56%,#d1a547 74%,#7a5514 100%);
+--g-fine:linear-gradient(100deg,#8a5500 0%,#d8961a 24%,#f3c55a 40%,#a96c05 58%,#e0a52c 76%,#8a5500 100%);
+--g-gem:linear-gradient(120deg,#0b3c8c 0%,#2a7fd6 28%,#8fc8f7 44%,#1863bd 60%,#0a3a86 100%)}
+.silver,.gold,.fine,.gem{background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 7s ease-in-out infinite alternate}
+.silver{background-image:var(--g-silver)}.gold{background-image:var(--g-gold)}.fine{background-image:var(--g-fine)}.gem{background-image:var(--g-gem)}
+@keyframes shine{from{background-position:0% 50%}to{background-position:100% 50%}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
-h1{font-size:clamp(38px,5vw,56px)}
-h2{font-size:clamp(32px,4vw,48px)}
-h3{font-size:28px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:500;line-height:1.05;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(42px,5.4vw,62px)}
+h2{font-size:clamp(34px,4.2vw,52px)}
+h3{font-size:30px}
 p{margin:0}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -26,29 +40,32 @@ button{font:inherit;color:inherit}
 .mute{color:var(--mute)}
 
 /* Navigation */
-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);background:rgba(12,12,16,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-family:"Instrument Serif",serif;font-size:28px;text-decoration:none;margin-right:auto}
-.logo i{color:var(--silver)}
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);background:var(--navbg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{font-family:Cinzel,"Trajan Pro",serif;font-weight:600;font-size:28px;letter-spacing:.04em}
+.logo span{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--ink)}
+.themebtn{min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;font-size:15px}
 nav .links{display:flex;gap:22px}
-nav .links a{text-decoration:none;color:var(--mute);font-size:15px}
+nav .links a{text-decoration:none;color:var(--mute);font-size:17px}
 nav .links a:hover{color:var(--ink)}
 .cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--velvet);cursor:pointer}
 .cartbtn b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--topaz);color:#fff;font-size:13px}
 @media(max-width:760px){nav .links{display:none}}
 
 /* Konfigurator */
-.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);min-height:calc(100vh - 73px);background:radial-gradient(120% 90% at 30% 30%,#23232e 0%,#15151c 45%,#0c0c10 100%)}
+.stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);min-height:calc(100vh - 73px);background:var(--stage)}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}}
 .viewer{position:relative;min-height:520px}
 @media(max-width:900px){.viewer{height:62vh;min-height:420px}}
+@media(min-width:901px){.viewer{position:sticky;top:73px;height:calc(100vh - 73px);align-self:start}}
 #view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #view:active{cursor:grabbing}
 .load{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--mute);font-size:15px}
 .tools{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:flex;padding:4px;border-radius:999px;background:rgba(23,23,31,.85);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
 .seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--ink);color:#111}
-.slide{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:999px;background:rgba(23,23,31,.85);border:1px solid var(--line);font-size:15px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.slide{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:15px;color:var(--mute)}
 .slide input{width:120px;accent-color:var(--topaz)}
 .hint{position:absolute;top:16px;left:16px;font-size:13px;color:var(--mute)}
 .techinfo{position:absolute;top:16px;right:16px;display:none;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:rgba(10,26,46,.82);border:1px solid #24486e;font-size:14px;color:#cfe3ff;min-width:200px}
@@ -57,26 +74,26 @@ nav .links a:hover{color:var(--ink)}
 .tech .stagebg{opacity:1}
 .stagebg{position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;background-image:linear-gradient(rgba(90,150,230,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,230,.10) 1px,transparent 1px);background-size:32px 32px;background-color:#0a1220}
 
-.panel{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:22px;justify-content:center;border-left:1px solid var(--line);background:rgba(23,23,31,.55)}
+.panel{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:22px;justify-content:center;border-left:1px solid var(--line);background:color-mix(in srgb,var(--velvet) 60%,transparent)}
 @media(max-width:900px){.panel{border-left:0;border-top:1px solid var(--line)}}
 .pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pick button{min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;text-align:left;font-size:15px}
-.pick button[aria-pressed=true]{border-color:var(--silver);background:#262631}
-.lead{font-size:17px;color:#cfccc4;max-width:46ch}
+.pick button[aria-pressed=true]{border-color:var(--silver);background:var(--on)}
+.lead{font-size:19px;color:var(--lead);max-width:46ch}
 .metals{display:grid;gap:8px}
 .metal{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;text-align:left}
-.metal[aria-pressed=true]{border-color:var(--silver);background:#262631}
+.metal[aria-pressed=true]{border-color:var(--silver);background:var(--on)}
 .metal .dot{flex:none;width:30px;height:30px;border-radius:50%;box-shadow:inset -4px -6px 10px rgba(0,0,0,.35),inset 3px 4px 6px rgba(255,255,255,.5)}
 .metal .nm{flex:1;display:flex;flex-direction:column;line-height:1.3}
 .metal .nm small{color:var(--mute);font-size:13px}
 .metal .pr{font-weight:600;white-space:nowrap}
 .price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.price strong{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(40px,4.5vw,54px);line-height:1}
+.price strong{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,4.5vw,54px);line-height:1}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .facts div{padding:12px;border-radius:12px;background:var(--velvet);border:1px solid var(--line);font-size:13px;color:var(--mute)}
 .facts b{display:block;font-size:17px;color:var(--ink);font-weight:600}
-.buy{min-height:54px;border:0;border-radius:999px;background:var(--ink);color:#111;font-weight:700;font-size:16px;cursor:pointer}
-.buy:hover{background:#fff}
+.buy{min-height:54px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:18px;letter-spacing:.02em;cursor:pointer}
+.buy:hover{opacity:.88}
 .small{font-size:13px;color:var(--mute)}
 :focus-visible{outline:2px solid var(--topaz);outline-offset:2px}
 
@@ -97,13 +114,13 @@ nav .links a:hover{color:var(--ink)}
 .rows{display:flex;flex-direction:column;gap:18px}
 .row .top{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}
 .row .top b{font-weight:600}
-.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#101016}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;background:var(--track)}
 .bar span{display:block;height:100%}
 .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mute);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .kurs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
 .kurs div{padding:16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.kurs b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;line-height:1.1}
+.kurs b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;line-height:1.1}
 
 /* Ablauf */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:32px;border-radius:20px;overflow:hidden}
@@ -116,21 +133,21 @@ nav .links a:hover{color:var(--ink)}
 .notes h3{font-size:24px;margin-bottom:8px}
 
 /* Fertigung in 3D */
-.asm{background:radial-gradient(110% 80% at 70% 20%,#1f1f2a 0%,#121218 55%,#0c0c10 100%);border-top:1px solid var(--line)}
+.asm{background:var(--asmbg);border-top:1px solid var(--line)}
 .asmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(20px,3vw,48px);align-items:stretch;margin-top:28px}
 @media(max-width:900px){.asmgrid{grid-template-columns:minmax(0,1fr)}}
-.asmview{position:relative;min-height:520px;border-radius:20px;overflow:hidden;background:#101017;border:1px solid var(--line)}
+.asmview{position:relative;min-height:520px;border-radius:20px;overflow:hidden;background:var(--view);border:1px solid var(--line)}
 @media(max-width:900px){.asmview{order:-1;height:60vh;min-height:400px}}
 #asm{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .asmload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;pointer-events:none}
 .asmbar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px}
-.asmbar .play{flex:none;min-width:110px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:#111;font-weight:700;cursor:pointer}
+.asmbar .play{flex:none;min-width:110px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
 .asmbar input{flex:1;accent-color:var(--topaz)}
-.asmtag{position:absolute;top:16px;left:16px;padding:8px 14px;border-radius:999px;background:rgba(23,23,31,.85);border:1px solid var(--line);font-size:14px}
+.asmtag{position:absolute;top:16px;left:16px;padding:8px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px}
 .stepl{display:flex;flex-direction:column;gap:8px}
 .stepl button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;color:var(--mute)}
 .stepl button b{color:var(--ink);font-weight:600;font-size:16px}
-.stepl button[aria-current=true]{border-color:var(--topaz);background:#16202e;color:#c9d6e6}
+.stepl button[aria-current=true]{border-color:var(--topaz);background:var(--cur);color:var(--curink)}
 
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
@@ -150,16 +167,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .item button{min-width:44px;min-height:44px;border:0;background:none;color:var(--mute);cursor:pointer}
 .drawer .sum{padding:20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
 .drawer .sum div{display:flex;justify-content:space-between;font-size:17px}
-.toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,120px);padding:14px 20px;border-radius:999px;background:var(--ink);color:#111;font-weight:600;transition:transform .3s}
+.toast{position:fixed;left:50%;bottom:24px;z-index:50;transform:translate(-50%,120px);padding:14px 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;transition:transform .3s}
 .toast.show{transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 </style>
 </head>
 <body>
 
 <nav>
-  <a class="logo" href="#top">Nacht<i>gold</i></a>
+  <a class="logo" href="#top" aria-label="N&amp;L Schmuckdesign"><b class="gold">N&amp;L</b><span>Schmuckdesign</span></a>
   <div class="links"><a href="#kollektion">Kollektion</a><a href="#preise">Preise</a><a href="#ablauf">Fertigung</a></div>
+  <button class="themebtn" id="themeBtn" aria-label="Hell oder dunkel">Hell</button>
   <button class="cartbtn" id="cartOpen" aria-label="Warenkorb öffnen">Warenkorb <b id="cartCount">0</b></button>
 </nav>
 
@@ -203,7 +221,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band" id="kollektion">
   <div class="wrap">
-    <h2>Zwei Ketten, aus einzelnen Gliedern gegossen</h2>
+    <h2>Zwei Ketten, aus einzelnen <span class="silver">Gliedern</span> gegossen</h2>
     <p class="lead" style="margin-top:14px;max-width:62ch">Jedes Glied wird nach deiner Bestellung gegossen, von Hand verkettet und poliert. Die Maße und Gewichte stammen direkt aus den 3D-Modellen.</p>
     <div class="duo" id="cards"></div>
   </div>
@@ -235,7 +253,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band asm" id="fertigung">
   <div class="wrap">
-    <h2>Vom Einzelteil zur fertigen Kette</h2>
+    <h2 class="gold">Vom Einzelteil zur fertigen Kette</h2>
     <p class="lead" style="margin-top:14px;max-width:62ch">Jedes Glied wird einzeln aus dem 3D-Modell gefertigt. Spiel den Ablauf ab oder wähle einen Schritt. Kette und Material folgen deiner Auswahl oben.</p>
     <div class="asmgrid">
       <div class="stepl" id="asmSteps">
@@ -268,16 +286,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <div><em>Woche 3</em><h3>Politur und Versand</h3><p class="mute">Stempel, Nummer der Edition, Zertifikat, versicherter Versand.</p></div>
     </div>
     <div class="notes">
-      <div><h3>Silber 925</h3><p class="mute">Robust für jeden Tag. Bei der Engelskette sind die Rahmen hinter den Figuren vergoldet.</p></div>
-      <div><h3>Gold 750</h3><p class="mute">18 Karat, hart genug für Fassungen und Ösen. Die beste Wahl für eine Kette fürs Leben.</p></div>
-      <div><h3>Feingold 999</h3><p class="mute">Reines Gold mit tiefer Farbe, aber weich: Ösen und Krappen nutzen sich schneller ab. Eher ein Sammlerstück.</p></div>
+      <div><h3 class="silver">Silber 925</h3><p class="mute">Robust für jeden Tag. Bei der Engelskette sind die Rahmen hinter den Figuren vergoldet.</p></div>
+      <div><h3 class="gold">Gold 750</h3><p class="mute">18 Karat, hart genug für Fassungen und Ösen. Die beste Wahl für eine Kette fürs Leben.</p></div>
+      <div><h3 class="fine">Feingold 999</h3><p class="mute">Reines Gold mit tiefer Farbe, aber weich: Ösen und Krappen nutzen sich schneller ab. Eher ein Sammlerstück.</p></div>
     </div>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap">
-    <span>Nachtgold · Schmuck auf Bestellung</span>
+    <span><b class="gold" style="font-family:Cinzel,serif">N&amp;L</b> Schmuckdesign · Schmuck auf Bestellung</span>
     <span>Vorschau: Shop im Testmodus, Impressum und AGB folgen vor dem Start.</span>
   </div>
 </footer>
@@ -333,10 +351,18 @@ let state = {chain:'engel', metal:'ag', tech:false, explode:0, spin:!matchMedia(
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem('nachtgold-cart') || '[]'); } catch(e) {}
 
+// ---------- Hell / Dunkel ----------
+const rootEl = document.documentElement;
+function curTheme(){ return rootEl.dataset.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
+function applyTheme(t){ rootEl.dataset.theme = t; $('themeBtn').textContent = t === 'dark' ? 'Hell' : 'Dunkel'; }
+try { const saved = localStorage.getItem('nl-theme'); if (saved) applyTheme(saved); else applyTheme(curTheme()); } catch(e) { applyTheme(curTheme()); }
+$('themeBtn').onclick = () => { const t = curTheme() === 'dark' ? 'light' : 'dark'; applyTheme(t); try { localStorage.setItem('nl-theme', t); } catch(e) {} };
+
 // ---------- Panel ----------
 function renderPanel(){
   const ch = CHAINS[state.chain];
   $('chainName').textContent = ch.name;
+  $('chainName').className = state.metal === 'ag' ? (state.chain === 'blau' ? 'gem' : 'silver') : state.metal === 'au750' ? 'gold' : 'fine';
   $('chainLead').textContent = ch.lead;
   $('pickEngel').setAttribute('aria-pressed', state.chain === 'engel');
   $('pickBlau').setAttribute('aria-pressed', state.chain === 'blau');
@@ -360,7 +386,7 @@ $('pickBlau').onclick = () => setChain('blau');
 // ---------- Kollektion & Preise ----------
 $('cards').innerHTML = Object.entries(CHAINS).map(([k, ch]) => `
   <article class="card">
-    <h3>${ch.name}</h3>
+    <h3 class="${k === 'blau' ? 'gem' : 'silver'}">${ch.name}</h3>
     <p class="mute">${ch.lead}</p>
     <table><tbody>${ch.specs.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
       <tr><td>Gewicht</td><td>${Object.keys(METALS).map(m => `${METALS[m].name}: ${fmt1(calc(k, m).grams)} g`).join('<br>')}</td></tr>
@@ -543,7 +569,8 @@ $('spin').onclick = () => setSpin(!state.spin);
 $('explode').oninput = e => { state.explode = +e.target.value; applyExplode(); };
 let visible = true;
 new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
-function loop(){ requestAnimationFrame(loop); if (!visible) return; controls.update(); renderer.render(scene, camera); }
+const expo = () => rootEl.dataset.theme === 'light' ? 0.8 : 1.05;
+function loop(){ requestAnimationFrame(loop); if (!visible) return; renderer.toneMappingExposure = expo(); controls.update(); renderer.render(scene, camera); }
 
 // ---------- Fertigung in 3D ----------
 const asm = {t:0, playing:false, chain:null, groups:{}};
@@ -716,7 +743,7 @@ function asmLoop(now){
   if (!asmVisible) return;
   if (asm.chain !== state.chain) asmLoad(state.chain);
   if (asm.playing) { asm.t += dt / 2.6; if (asm.t >= 4.6) { asm.t = 4.6; asm.playing = false; } asmUI(); }
-  asmPaint(); asmPose(); asmCtl.update(); asmR.render(asmScene, asmCam);
+  asmR.toneMappingExposure = expo(); asmPaint(); asmPose(); asmCtl.update(); asmR.render(asmScene, asmCam);
 }
 $('asmPlay').onclick = () => asmPlayToggle();
 $('asmT').oninput = e => { asm.t = e.target.value / 1000 * 4.6; asm.playing = false; asmUI(); };
