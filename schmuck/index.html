@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>N&amp;L Schmuckdesign</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="Webseite von N&amp;L Schmuckdesign für zwei handgefertigte Ketten, eine Engelskette und eine Silberkette mit blauen Steinen. Besucher drehen die 3D-Modelle, schalten in eine technische Ansicht oder Explosionsansicht und wählen zwischen Silber 925, Gold 750 und Feingold 999 mit passendem Preis. Edle Optik mit klassischer Serifenschrift und Schriftzügen in Silber, Gold und Edelstein, in heller und dunkler Variante, mit Test-Warenkorb, Preisaufschlüsselung und Ablauf der Fertigung auf Bestellung.">
+<meta name="claude:search" content="Webseite von N&amp;L Schmuckdesign mit allen Schmuckstücken als 3D-Modell: fünf Ketten, ein Armband und ein Anhänger. Besucher drehen und zoomen jedes Stück, wechseln zwischen Silber und Gold, ziehen es mit einem Regler auseinander und tippen einzelne Glieder an, um sie herauszunehmen. Dazu Preise je Material, Fertigung in 3D und ein Test-Warenkorb. Edle Optik mit Serifenschrift, hell und dunkel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
 --g-fine:linear-gradient(100deg,#a86d0a 0%,#f2b62e 24%,#ffe9a6 40%,#de9a14 58%,#f7c64a 76%,#a86d0a 100%);
 --g-gem:linear-gradient(120deg,#1550b8 0%,#4fa3f5 28%,#d6efff 44%,#2a86e0 60%,#0f4aa8 100%)}
 :root[data-theme=light]{color-scheme:light;--bg:#f5f1e8;--velvet:#fbf9f4;--panel:#ffffff;--line:#e2dbcb;--ink:#1d1b17;--mute:#6e685c;--lead:#3d3a33;--silver:#8d9098;--topaz:#1f6fc8;--on:#efe8d9;--glass:rgba(251,249,244,.88);--navbg:rgba(245,241,232,.88);--track:#ebe4d4;--cur:#e6eef8;--curink:#2b3f57;
---stage:radial-gradient(120% 90% at 30% 30%,#ffffff 0%,#f3eee3 50%,#e7dfcd 100%);--asmbg:radial-gradient(110% 80% at 70% 20%,#ffffff 0%,#f4efe4 55%,#ebe3d2 100%);--view:#efe9dc;
+--stage:radial-gradient(120% 90% at 30% 30%,#f4efe4 0%,#e6deca 50%,#d2c7ae 100%);--asmbg:radial-gradient(110% 80% at 70% 20%,#f4efe4 0%,#e6deca 55%,#d2c7ae 100%);--view:#efe9dc;
 --g-silver:linear-gradient(100deg,#3a3e45 0%,#7b8089 24%,#b4b8bf 38%,#50545c 56%,#868b94 74%,#3a3e45 100%);
 --g-gold:linear-gradient(100deg,#7a5514 0%,#c79a3a 22%,#ecc979 38%,#94681c 56%,#d1a547 74%,#7a5514 100%);
 --g-fine:linear-gradient(100deg,#8a5500 0%,#d8961a 24%,#f3c55a 40%,#a96c05 58%,#e0a52c 76%,#8a5500 100%);
@@ -51,6 +51,7 @@ nav .links a:hover{color:var(--ink)}
 .cartbtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--velvet);cursor:pointer}
 .cartbtn b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--topaz);color:#fff;font-size:13px}
 @media(max-width:760px){nav .links{display:none}}
+@media(max-width:480px){nav{gap:10px}.logo b{white-space:nowrap}.logo span{display:none}}
 
 /* Konfigurator */
 .stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);min-height:calc(100vh - 73px);background:var(--stage)}
@@ -67,7 +68,7 @@ nav .links a:hover{color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .slide{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:15px;color:var(--mute)}
 .slide input{width:120px;accent-color:var(--topaz)}
-.hint{position:absolute;top:16px;left:16px;font-size:13px;color:var(--mute)}
+.hint{position:absolute;top:16px;left:16px;max-width:34ch;pointer-events:none;font-size:13px;color:var(--mute)}
 .techinfo{position:absolute;top:16px;right:16px;display:none;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:rgba(10,26,46,.82);border:1px solid #24486e;font-size:14px;color:#cfe3ff;min-width:200px}
 .techinfo b{font-weight:600;color:#fff}
 .tech .techinfo{display:flex}
@@ -76,9 +77,10 @@ nav .links a:hover{color:var(--ink)}
 
 .panel{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;gap:22px;justify-content:center;border-left:1px solid var(--line);background:color-mix(in srgb,var(--velvet) 60%,transparent)}
 @media(max-width:900px){.panel{border-left:0;border-top:1px solid var(--line)}}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pick button{min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;text-align:left;font-size:15px}
-.pick button[aria-pressed=true]{border-color:var(--silver);background:var(--on)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 8px;border-radius:12px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;font-size:14px;line-height:1.15;text-align:center}
+.pick img{width:100%;aspect-ratio:1;object-fit:contain}
+.pick button[aria-pressed=true]{border-color:var(--topaz);background:var(--on)}
 .lead{font-size:19px;color:var(--lead);max-width:46ch}
 .metals{display:grid;gap:8px}
 .metal{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--velvet);cursor:pointer;text-align:left}
@@ -97,10 +99,36 @@ nav .links a:hover{color:var(--ink)}
 .small{font-size:13px;color:var(--mute)}
 :focus-visible{outline:2px solid var(--topaz);outline-offset:2px}
 
+.swap{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:2}
+.swap .seg button{min-height:44px;padding:0 22px;font-size:17px;display:flex;align-items:center;gap:8px}
+.swap i{width:16px;height:16px;border-radius:50%;box-shadow:inset -2px -3px 5px rgba(0,0,0,.35),inset 2px 2px 3px rgba(255,255,255,.6)}
+.tools .take{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--topaz);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.tools button:disabled,.slide:has(input:disabled){opacity:.4;cursor:default}
+.partinfo{position:absolute;left:16px;bottom:78px;max-width:calc(100% - 32px);padding:12px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px);font-size:15px;line-height:1.35}
+.partinfo b{font-size:18px;font-weight:600}
+.partinfo[hidden]{display:none}
+@media(max-width:900px){.hint{top:72px;left:0;right:0;max-width:none;text-align:center;padding:0 16px}.techinfo{top:72px}.tech .hint{display:none}.partinfo{bottom:128px}.viewer{height:78vh!important}}
+
+.drawer .sum .pay{display:grid;gap:6px}.drawer .sum .pay[hidden]{display:none}
+.pay label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+.pay input{accent-color:var(--topaz);width:18px;height:18px}
+.done{padding:24px 0;text-align:center}
+.done svg{width:84px;height:84px;display:block;margin:0 auto 14px}
+.done path{stroke-dasharray:240;animation:draw 1.1s ease-out both}
+@keyframes draw{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.done path{animation:none}}
+
 /* Kollektion */
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
-@media(max-width:800px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+@media(max-width:1000px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.duo{grid-template-columns:minmax(0,1fr)}}
 .card{padding:clamp(20px,3vw,32px);border-radius:20px;background:var(--velvet);border:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.card .pic{display:block;width:100%;padding:0;border:0;border-radius:14px;background:var(--stage);cursor:pointer;overflow:hidden}
+.card .pic img{display:block;width:100%;aspect-ratio:1;object-fit:contain;transition:transform .5s}
+.card .pic:hover img{transform:scale(1.06)}
+.card .go{margin-top:auto}
+@media(min-width:641px){.duo .card:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:32px;align-content:start}.duo .card:last-child .pic{grid-row:1/span 5;align-self:center}.duo .card:last-child .go{justify-self:start}}
+.head{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}
 .card table{width:100%;border-collapse:collapse;font-size:15px}
 .card td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
 .card td:first-child{color:var(--mute);width:42%}
@@ -184,25 +212,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <section class="stage" id="top">
   <div class="viewer" id="viewer">
     <div class="stagebg"></div>
-    <canvas id="view" aria-label="3D-Modell der Kette, mit der Maus oder dem Finger drehen"></canvas>
+    <canvas id="view" aria-label="3D-Modell des Schmuckstücks, mit der Maus oder dem Finger drehen"></canvas>
     <div class="load" id="load">3D-Modell wird geladen …</div>
-    <p class="hint">Ziehen zum Drehen · Scrollen oder zwei Finger zum Zoomen</p>
+    <div class="swap"><div class="seg" role="group" aria-label="Silber oder Gold" data-swap></div></div>
+    <p class="hint">Ziehen zum Drehen, Teil antippen zum Herausnehmen</p>
     <div class="techinfo" id="techinfo"></div>
+    <div class="partinfo" id="partinfo" role="status" hidden></div>
     <div class="tools">
+      <button class="take" id="take">Auseinandernehmen</button>
       <div class="seg" role="group" aria-label="Ansicht">
         <button id="modeStudio" aria-pressed="true">Studio</button>
         <button id="modeTech" aria-pressed="false">Technisch</button>
       </div>
-      <label class="slide">Explosion <input type="range" id="explode" min="0" max="100" value="0"></label>
+      <label class="slide">Abstand <input type="range" id="explode" min="0" max="100" value="0"></label>
       <div class="seg"><button id="spin" aria-pressed="true">Drehen</button></div>
     </div>
   </div>
 
   <div class="panel">
-    <div class="pick" role="group" aria-label="Kette wählen">
-      <button id="pickEngel" aria-pressed="true">Engelskette</button>
-      <button id="pickBlau" aria-pressed="false">Blautopas-Kette</button>
-    </div>
+    <div class="pick" id="pick" role="group" aria-label="Schmuckstück wählen"></div>
     <div>
       <h1 id="chainName">Engelskette</h1>
       <p class="lead" id="chainLead" style="margin-top:12px"></p>
@@ -211,18 +239,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="price"><strong id="price">–</strong><span class="mute">inkl. 19 % USt, versicherter Versand</span></div>
     <div class="facts">
       <div><b id="fWeight">–</b>Gewicht</div>
-      <div><b>ca. 45 cm</b>Länge</div>
+      <div><b id="fLen">–</b><span id="fLenName">Länge</span></div>
       <div><b id="fTime">3 Wochen</b>Fertigung</div>
     </div>
     <button class="buy" id="add">In den Warenkorb</button>
-    <p class="small" id="edition">Edition 1 · 25 Stück je Kette und Material, innen nummeriert, mit Zertifikat.</p>
+    <p class="small" id="edition">Edition 1 · 25 Stück je Design und Material, innen nummeriert, mit Zertifikat.</p>
   </div>
 </section>
 
 <section class="band" id="kollektion">
   <div class="wrap">
-    <h2>Zwei Ketten, aus einzelnen <span class="silver">Gliedern</span> gegossen</h2>
-    <p class="lead" style="margin-top:14px;max-width:62ch">Jedes Glied wird nach deiner Bestellung gegossen, von Hand verkettet und poliert. Die Maße und Gewichte stammen direkt aus den 3D-Modellen.</p>
+    <div class="head">
+      <div><h2>Alle Stücke, aus einzelnen <span class="silver">Gliedern</span> gebaut</h2>
+      <p class="lead" style="margin-top:14px;max-width:62ch">Fünf Ketten, ein Armband und ein Anhänger. Maße und Gewichte stammen direkt aus den 3D-Modellen.</p></div>
+      <div class="seg" role="group" aria-label="Silber oder Gold" data-swap></div>
+    </div>
     <div class="duo" id="cards"></div>
   </div>
 </section>
@@ -231,19 +262,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="wrap grid2">
     <div>
       <h2>So entsteht der Preis</h2>
-      <p class="lead" style="margin-top:14px">Der größte Teil ist bei Gold das Metall selbst. Darum richtet sich der Goldpreis nach dem Kurs am Tag der Bestellung.</p>
+      <p class="lead" style="margin-top:14px">Hier siehst du das oben gewählte Stück in jedem Material. Bei massivem Gold ist der größte Teil das Metall selbst. Darum richtet sich der Goldpreis nach dem Kurs am Tag der Bestellung.</p>
       <div class="kurs">
         <div><b>109,21 €</b><span class="small">Feingold je Gramm, 21.12.2026 (<a href="https://www.gold.de/kurse/goldpreis/">gold.de</a>)</span></div>
         <div><b>1,31 €</b><span class="small">Feinsilber je Gramm, 13.12.2026 (<a href="https://www.goldsilbermarkt.de/pages/silberpreis">GoldSilberMarkt</a>)</span></div>
       </div>
-      <p class="small" style="margin-top:18px">Kalkulation: Metall inklusive Guss und Schwund (Silber 2,00 €/g, Gold 750 90,09 €/g, Feingold 117,95 €/g), Arbeit 55 €/h, Aufschlag ×2,0 bei Silber und ×1,4 bei Gold, dann 19 % USt, aufgerundet auf 10 €.</p>
+      <p class="small" style="margin-top:18px">Kalkulation: Metall inklusive Guss und Schwund (Silber 2,00 €/g, Gold 750 90,09 €/g, Feingold 117,95 €/g), Arbeit 55 €/h, Vergoldung 80 € je Kette und 40 € bei Armband oder Anhänger, Aufschlag ×2,0 bei Silber und ×1,4 bei Gold, dann 19 % USt, aufgerundet auf 10 €.</p>
     </div>
     <div>
       <div class="rows" id="bars"></div>
       <div class="legend">
         <span><i style="background:#c9cbd0"></i>Metall</span>
         <span><i style="background:#3d8fe6"></i>Arbeit</span>
-        <span><i style="background:#7fb3ee"></i>Steine, Vergoldung</span>
+        <span><i style="background:#7fb3ee"></i>Steine, Bilder, Vergoldung</span>
         <span><i style="background:#5b5b6a"></i>Marge</span>
         <span><i style="background:#33333f"></i>USt</span>
       </div>
@@ -253,15 +284,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band asm" id="fertigung">
   <div class="wrap">
-    <h2 class="gold">Vom Einzelteil zur fertigen Kette</h2>
-    <p class="lead" style="margin-top:14px;max-width:62ch">Jedes Glied wird einzeln aus dem 3D-Modell gefertigt. Spiel den Ablauf ab oder wähle einen Schritt. Kette und Material folgen deiner Auswahl oben.</p>
+    <h2 class="gold">Vom Einzelteil zum fertigen Stück</h2>
+    <p class="lead" style="margin-top:14px;max-width:62ch">Jedes Glied wird einzeln aus dem 3D-Modell gefertigt. Spiel den Ablauf ab oder wähle einen Schritt. Stück und Material folgen deiner Auswahl oben.</p>
     <div class="asmgrid">
       <div class="stepl" id="asmSteps">
         <button data-s="0"><b>Einzelteile</b>Jedes Glied wird aus dem 3D-Modell als Form gedruckt und einzeln ausgelegt.</button>
         <button data-s="1"><b>Guss</b>Die Formen werden ausgebrannt und mit flüssigem Metall gefüllt. Die Rohlinge sind noch matt.</button>
         <button data-s="2"><b>Polieren und Fassen</b>Jedes Teil wird poliert. Steine kommen in ihre Krappen, Rahmen werden vergoldet.</button>
         <button data-s="3"><b>Verketten</b>Von Hand wird Glied für Glied mit Ringen verbunden, vom Mittelstück bis zum Verschluss.</button>
-        <button data-s="4"><b>Fertig</b>Stempel, Nummer der Edition und Zertifikat. Dann geht die Kette versichert zu dir.</button>
+        <button data-s="4"><b>Fertig</b>Stempel, Nummer der Edition und Zertifikat. Dann geht dein Stück versichert zu dir.</button>
       </div>
       <div class="asmview">
         <canvas id="asm" aria-label="3D-Animation: Fertigung der Kette aus Einzelteilen"></canvas>
@@ -280,7 +311,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="wrap">
     <h2>Gefertigt erst, wenn du bestellst</h2>
     <div class="steps">
-      <div><em>Tag 1</em><h3>Bestellung</h3><p class="mute">Du wählst Kette und Material. Der Goldpreis wird zum Tageskurs festgehalten.</p></div>
+      <div><em>Tag 1</em><h3>Bestellung</h3><p class="mute">Du wählst Stück und Material. Der Goldpreis wird zum Tageskurs festgehalten.</p></div>
       <div><em>Woche 1</em><h3>Guss</h3><p class="mute">Die Glieder werden aus deinem Metall gegossen, jedes einzeln.</p></div>
       <div><em>Woche 2</em><h3>Fassen und Verketten</h3><p class="mute">Steine werden gefasst, Rahmen vergoldet, alle Glieder von Hand verbunden.</p></div>
       <div><em>Woche 3</em><h3>Politur und Versand</h3><p class="mute">Stempel, Nummer der Edition, Zertifikat, versicherter Versand.</p></div>
@@ -306,6 +337,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="items" id="items"></div>
   <div class="sum">
     <div><span>Summe</span><b id="total">0 €</b></div>
+    <div class="pay" id="pay" hidden>
+      <p class="mute">Testkasse: Es wird nichts abgebucht und nichts bestellt.</p>
+      <label><input type="radio" name="pay" value="Testkarte" checked> Testkarte, endet auf 4242</label>
+      <label><input type="radio" name="pay" value="Test-Überweisung"> Test-Überweisung</label>
+    </div>
     <button class="buy" id="checkout">Zur Kasse</button>
     <p class="small">Testmodus: Es wird nichts bestellt und nichts bezahlt.</p>
   </div>
@@ -321,25 +357,49 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 const GOLD = 109.21, HOUR = 55, VAT = 0.19;
 const METALS = {
   ag:   {name:'Silber 925',   note:'Sterlingsilber',    dens:10.36, perG:2.00,             factor:2.0, color:0xdcdee3, dot:'#d6d8dc', dark:0x5f6268, rough:.16},
-  au750:{name:'Gold 750',     note:'18 Karat Gelbgold', dens:15.5,  perG:0.75*GOLD*1.10,   factor:1.4, color:0xdc9e38, dot:'#dcae55', dark:0x6b4f1f, rough:.18},
+  agv:  {name:'Silber 925 vergoldet', note:'Goldschicht auf Sterlingsilber', dens:10.36, perG:2.00, factor:2.0, plated:true, color:0xe3982c, dot:'#e2b55c', dark:0x6b4f1f, rough:.17},
+  au750:{name:'Gold 750',     note:'18 Karat Gelbgold', dens:15.5,  perG:0.75*GOLD*1.10,   factor:1.4, color:0xdf942a, dot:'#dcae55', dark:0x6b4f1f, rough:.18},
   au999:{name:'Feingold 999', note:'24 Karat, sehr weich', dens:19.32, perG:GOLD*1.08,     factor:1.4, color:0xeea21c, dot:'#efb83a', dark:0x7a5414, rough:.2}
 };
+// orig = Material des ursprünglichen Entwurfs, extra = Steine, Bilder oder Teilvergoldung in Euro
 const CHAINS = {
-  engel:{name:'Engelskette', file:'modelle/engel.json', vol:5807, hours:6, parts:73,
+  engel:{name:'Engelskette', type:'Kette', file:'modelle/engel.json', vol:5807, hours:6, len:'ca. 45 cm', orig:'ag',
     lead:'Neun Engelsfiguren mit Flügeln, dazwischen feine Dreiecke. Hinter jeder Figur sitzt ein Rahmen in Gold.',
-    extra:m => m==='ag' ? 40 : 0, extraName:'Vergoldung',
-    specs:[['Figuren','9 Engel, Mittelstück 33 × 26 mm'],['Zwischenglieder','12 Dreiecke, 20 Ringe'],['Rahmen','9, hinten aufgelötet'],['Oberfläche','poliert, Vertiefungen geschwärzt'],['Verschluss','Karabiner'],['Länge','ca. 45 cm']]},
-  blau:{name:'Blautopas-Kette', file:'modelle/blautopas.json', vol:3542, hours:5, parts:64,
+    extra:m => m === 'ag' ? 40 : 0, extraName:'Vergoldung',
+    specs:[['Figuren','9 Engel, Mittelstück 33 × 26 mm'],['Dazwischen','12 Dreiecke, 9 Goldrahmen'],['Oberfläche','poliert, Vertiefungen geschwärzt']]},
+  blau:{name:'Blautopas-Kette', type:'Kette', file:'modelle/blautopas.json', vol:3542, hours:5, len:'ca. 45 cm', orig:'ag',
     lead:'Mandelförmige Glieder mit je einem blauen Stein in vier Krappen, dazwischen Dreiecke und kleine Pyramiden.',
     extra:() => 96, extraName:'Steine',
-    specs:[['Steine','12 Blautopase, rund, 5 mm'],['Augen-Glieder','12, je 14 × 9 mm'],['Weitere Glieder','7 Dreiecke, 4 Pyramiden'],['Fassung','4 Krappen, unten offen für Licht'],['Verschluss','Karabiner'],['Länge','ca. 45 cm']]}
+    specs:[['Steine','12 Blautopase, rund, 5 mm'],['Glieder','12 Augen, 7 Dreiecke, 4 Pyramiden'],['Fassung','4 Krappen, unten offen für Licht']]},
+  armband:{name:'Blautopas-Armband', type:'Armband', file:'modelle/armband.json', vol:1614, hours:2.5, len:'ca. 20 cm', orig:'agv',
+    lead:'Die Glieder der Blautopas-Kette als Armband: fünf blaue Steine, im Wechsel mit Dreiecken und Pyramiden.',
+    extra:() => 40, extraName:'Steine',
+    specs:[['Steine','5 Blautopase, rund, 5 mm'],['Glieder','5 Augen, 3 Dreiecke, 2 Pyramiden'],['Verschluss','Karabiner']]},
+  sterne:{name:'Gliederkette mit Sternen', type:'Kette', file:'modelle/sterne.json', vol:2381, hours:5, len:'ca. 50 cm', orig:'agv',
+    lead:'Immer zwei Glieder, dann ein Stern mit vier Zacken und feinen Linien. Ein Stern sitzt genau vorn in der Mitte.',
+    extra:() => 0, extraName:'Steine',
+    specs:[['Sterne','15, je 12 × 18 mm'],['Glieder','32, immer zwei zwischen den Sternen'],['Verschluss','Karabiner im Nacken']]},
+  sonnen:{name:'Sonnen, Bilder und Sterne', type:'Kette', file:'modelle/sonnen.json', vol:2548, hours:6, len:'ca. 45 cm', orig:'agv',
+    lead:'Fünf Sonnen und sechs gefasste Bilder, verbunden durch kleine Sterne. Die Bilder behalten in jedem Metall ihre Farben.',
+    extra:() => 60, extraName:'Bilder',
+    specs:[['Sonnen','5'],['Bilder','6, gedruckt und versenkt gefasst'],['Dazwischen','12 Sterne, 24 Ringe']]},
+  stuck:{name:'Stuckkette mit Dornenkränzen', type:'Kette', file:'modelle/stuck.json', vol:3340, hours:7, len:'ca. 50 cm', orig:'ag',
+    lead:'Geschwungene Stuck-Ornamente im Wechsel mit geflochtenen Dornenkränzen. Jedes zweite Ornament ist gedreht.',
+    extra:() => 0, extraName:'Steine',
+    specs:[['Ornamente','10, je 31 × 13 mm'],['Dornenkränze','11, aus vier Zweigen geflochten'],['Verschluss','Karabiner']]},
+  jesus:{name:'Jesus-Anhänger', type:'Anhänger', file:'modelle/jesus.json', vol:1949, hours:2, len:'47 mm', orig:'au750',
+    lead:'Relief mit Kapuze und Gesicht, samt Ring in einem Stück gegossen und hinten hohl.',
+    extra:() => 0, extraName:'Steine',
+    specs:[['Größe','36 × 47 mm, 9 mm tief'],['Aufbau','ein Guss, hinten hohl'],['Kette','Durchlass 5 mm, Kette nicht enthalten']]}
 };
+const plating = c => CHAINS[c].type === 'Kette' ? 80 : 40;
+const thumb = (c, m) => `bilder/${c}-${m === 'ag' ? 'silber' : 'gold'}.webp`;
 const fmt = n => n.toLocaleString('de-DE',{maximumFractionDigits:0}) + ' €';
 const fmt1 = n => n.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1});
 function calc(c, m){
   const ch = CHAINS[c], mt = METALS[m];
   const grams = ch.vol * mt.dens / 1000;
-  const metal = grams * mt.perG, work = ch.hours * HOUR, extra = ch.extra(m);
+  const metal = grams * mt.perG, work = ch.hours * HOUR, extra = ch.extra(m) + (mt.plated ? plating(c) : 0);
   const cost = metal + work + extra, net = cost * mt.factor;
   const gross = Math.ceil(net * (1 + VAT) / 10) * 10;
   return {grams, metal, work, extra, margin: net - cost, vat: gross - net, gross};
@@ -347,9 +407,9 @@ function calc(c, m){
 
 // ---------- Zustand ----------
 const $ = id => document.getElementById(id);
-let state = {chain:'engel', metal:'ag', tech:false, explode:0, spin:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+let state = {chain:'engel', metal:CHAINS.engel.orig, chosen:false, tech:false, explode:0, spin:!matchMedia('(prefers-reduced-motion: reduce)').matches};
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('nachtgold-cart') || '[]'); } catch(e) {}
+try { cart = JSON.parse(localStorage.getItem('nachtgold-cart') || '[]').filter(it => CHAINS[it.c] && METALS[it.m]); } catch(e) {}
 
 // ---------- Hell / Dunkel ----------
 const rootEl = document.documentElement;
@@ -362,10 +422,12 @@ $('themeBtn').onclick = () => { const t = curTheme() === 'dark' ? 'light' : 'dar
 function renderPanel(){
   const ch = CHAINS[state.chain];
   $('chainName').textContent = ch.name;
-  $('chainName').className = state.metal === 'ag' ? (state.chain === 'blau' ? 'gem' : 'silver') : state.metal === 'au750' ? 'gold' : 'fine';
+  $('chainName').className = state.metal === 'ag' ? 'silver' : state.metal === 'au999' ? 'fine' : 'gold';
   $('chainLead').textContent = ch.lead;
-  $('pickEngel').setAttribute('aria-pressed', state.chain === 'engel');
-  $('pickBlau').setAttribute('aria-pressed', state.chain === 'blau');
+  document.querySelectorAll('#pick button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.c === state.chain); b.querySelector('img').src = thumb(b.dataset.c, state.metal); });
+  document.querySelectorAll('#cards img').forEach(i => { i.src = thumb(i.dataset.c, state.metal); });
+  document.querySelectorAll('[data-swap] button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.m === 'ag') === (state.metal === 'ag')));
+  $('fLen').textContent = ch.len; $('fLenName').textContent = ch.type === 'Anhänger' ? 'Höhe' : 'Länge';
   $('metals').innerHTML = Object.entries(METALS).map(([k, mt]) => {
     const p = calc(state.chain, k);
     return `<button class="metal" data-m="${k}" aria-pressed="${state.metal === k}"><span class="dot" style="background:${mt.dot}"></span><span class="nm">${mt.name}<small>${mt.note} · ${fmt1(p.grams)} g</small></span><span class="pr">${fmt(p.gross)}</span></button>`;
@@ -374,40 +436,45 @@ function renderPanel(){
   $('price').textContent = fmt(p.gross);
   $('fWeight').textContent = fmt1(p.grams) + ' g';
   $('fTime').textContent = state.metal === 'ag' ? '3 Wochen' : '4 Wochen';
-  renderTech();
+  renderBars(); renderTech();
 }
+document.querySelectorAll('[data-swap]').forEach(el => {
+  el.innerHTML = '<button data-m="ag"><i style="background:#d6d8dc"></i>Silber</button><button data-m="agv"><i style="background:#e2b55c"></i>Gold</button>';
+  el.onclick = e => { const b = e.target.closest('button'); if (!b || (b.dataset.m !== 'ag') === (state.metal !== 'ag')) return; setMetal(b.dataset.m); };
+});
+$('pick').innerHTML = Object.entries(CHAINS).map(([k, c]) => `<button data-c="${k}"><img src="${thumb(k, c.orig)}" alt="">${c.name}</button>`).join('');
+$('pick').onclick = e => { const b = e.target.closest('button'); if (b) setChain(b.dataset.c); };
+function setMetal(m){ state.metal = m; state.chosen = true; renderPanel(); paint(); showPart(); }
 $('metals').addEventListener('click', e => {
   const b = e.target.closest('.metal'); if (!b) return;
-  state.metal = b.dataset.m; renderPanel(); paint();
+  setMetal(b.dataset.m);
 });
-$('pickEngel').onclick = () => setChain('engel');
-$('pickBlau').onclick = () => setChain('blau');
 
 // ---------- Kollektion & Preise ----------
 $('cards').innerHTML = Object.entries(CHAINS).map(([k, ch]) => `
   <article class="card">
-    <h3 class="${k === 'blau' ? 'gem' : 'silver'}">${ch.name}</h3>
+    <button class="pic" data-c="${k}" aria-label="${ch.name} in 3D ansehen"><img data-c="${k}" src="${thumb(k, ch.orig)}" alt="${ch.name}" loading="lazy"></button>
+    <h3>${ch.name}</h3>
     <p class="mute">${ch.lead}</p>
     <table><tbody>${ch.specs.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
-      <tr><td>Gewicht</td><td>${Object.keys(METALS).map(m => `${METALS[m].name}: ${fmt1(calc(k, m).grams)} g`).join('<br>')}</td></tr>
+      <tr><td>${ch.type === 'Anhänger' ? 'Höhe' : 'Länge'}</td><td>${ch.len}</td></tr>
+      <tr><td>Gewicht</td><td>${fmt1(calc(k, 'ag').grams)} g in Silber, ${fmt1(calc(k, 'au750').grams)} g in Gold 750</td></tr>
       <tr><td>Preis</td><td>ab ${fmt(calc(k, 'ag').gross)}</td></tr></tbody></table>
     <button class="go" data-c="${k}">In 3D ansehen</button>
   </article>`).join('');
 $('cards').addEventListener('click', e => {
-  const b = e.target.closest('.go'); if (!b) return;
+  const b = e.target.closest('.go,.pic'); if (!b) return;
   setChain(b.dataset.c); $('top').scrollIntoView();
 });
 
-const rows = [];
-for (const c of Object.keys(CHAINS)) for (const m of Object.keys(METALS)) rows.push([c, m, calc(c, m)]);
-const maxP = Math.max(...rows.map(r => r[2].gross));
-$('bars').innerHTML = rows.map(([c, m, p]) => {
+function renderBars(){
+  const c = state.chain, rows = Object.keys(METALS).map(m => [m, calc(c, m)]), maxP = Math.max(...rows.map(r => r[1].gross));
   const w = v => (v / maxP * 100).toFixed(2) + '%';
-  return `<div class="row"><div class="top"><span>${CHAINS[c].name} · ${METALS[m].name}</span><b>${fmt(p.gross)}</b></div>
-    <div class="bar" title="Metall ${fmt(p.metal)}, Arbeit ${fmt(p.work)}, ${CHAINS[c].extraName} ${fmt(p.extra)}, Marge ${fmt(p.margin)}, USt ${fmt(p.vat)}">
+  $('bars').innerHTML = `<h3>${CHAINS[c].name}</h3>` + rows.map(([m, p]) => `<div class="row"><div class="top"><span>${METALS[m].name}</span><b>${fmt(p.gross)}</b></div>
+    <div class="bar" title="Metall ${fmt(p.metal)}, Arbeit ${fmt(p.work)}, Extras ${fmt(p.extra)}, Marge ${fmt(p.margin)}, USt ${fmt(p.vat)}">
       <span style="width:${w(p.metal)};background:#c9cbd0"></span><span style="width:${w(p.work)};background:#3d8fe6"></span><span style="width:${w(p.extra)};background:#7fb3ee"></span><span style="width:${w(p.margin)};background:#5b5b6a"></span><span style="width:${w(p.vat)};background:#33333f"></span>
-    </div></div>`;
-}).join('');
+    </div></div>`).join('');
+}
 
 // ---------- Warenkorb ----------
 function saveCart(){ try { localStorage.setItem('nachtgold-cart', JSON.stringify(cart)); } catch(e) {} }
@@ -419,11 +486,22 @@ function renderCart(){
 function openCart(o){ $('drawer').classList.toggle('open', o); $('shade').classList.toggle('open', o); }
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
 $('add').onclick = () => { cart.push({c:state.chain, m:state.metal, p:calc(state.chain, state.metal).gross}); saveCart(); renderCart(); toast(CHAINS[state.chain].name + ' liegt im Warenkorb'); };
-$('items').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cart.splice(+b.dataset.i, 1); saveCart(); renderCart(); });
+$('items').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cart.splice(+b.dataset.i, 1); saveCart(); renderCart(); if (!cart.length) payUI(0); });
 $('cartOpen').onclick = () => openCart(true);
 $('cartClose').onclick = () => openCart(false);
 $('shade').onclick = () => openCart(false);
-$('checkout').onclick = () => toast(cart.length ? 'Testmodus: Bestellung nicht gesendet' : 'Der Warenkorb ist leer');
+let payStep = 0;                                         // 0 Warenkorb, 1 Zahlart, 2 läuft
+function payUI(s){ payStep = s; $('pay').hidden = s === 0; $('checkout').disabled = s === 2; $('checkout').textContent = ['Zur Kasse', 'Testzahlung ausführen', 'Zahlung läuft …'][s]; }
+$('checkout').onclick = () => {
+  if (!cart.length) return toast('Der Warenkorb ist leer');
+  if (payStep === 0) return payUI(1);
+  const how = document.querySelector('input[name=pay]:checked').value, sum = $('total').textContent;
+  payUI(2);
+  setTimeout(() => {
+    cart.length = 0; saveCart(); renderCart(); payUI(0);
+    $('items').innerHTML = `<div class="done" role="status"><svg viewBox="0 0 84 84" fill="none" stroke="var(--topaz)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 18h44l14 18-36 40L6 36zM6 36h72"/><path d="M28 44l11 11 19-22"/></svg><h3>Testzahlung geklappt</h3><p class="mute">${sum} mit ${how}. Es wurde nichts abgebucht.</p></div>`;
+  }, 1400);
+};
 addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
 renderCart();
 
@@ -464,89 +542,188 @@ async function fetchModel(url){
 }
 const rawCache = {};
 const getRaw = url => rawCache[url] || (rawCache[url] = fetchModel(url));
-function build(data){
-  const sc = data.scale, out = new THREE.Group();
-  data.parts.forEach((part, pi) => {
-    const p = part.points, n = p.length / 3, pos = new Float32Array(p.length);
-    let x = 0, y = 0, z = 0;
-    for (let i = 0; i < n; i++) { x += p[3*i]; y += p[3*i+1]; z += p[3*i+2]; pos[3*i] = x*sc; pos[3*i+1] = y*sc; pos[3*i+2] = z*sc; }
+// Kanten über 35 Grad bleiben scharf, alles andere wird weich schattiert
+function creased(pos, idx){
+  const n = idx.length / 3, V = pos.length / 3, fn = new Float32Array(idx.length), start = new Uint32Array(V + 1), cosA = Math.cos(35 * Math.PI / 180);
+  for (let f = 0; f < n; f++) {
+    const a = 3*idx[3*f], b = 3*idx[3*f+1], c = 3*idx[3*f+2];
+    const ux = pos[b]-pos[a], uy = pos[b+1]-pos[a+1], uz = pos[b+2]-pos[a+2], vx = pos[c]-pos[a], vy = pos[c+1]-pos[a+1], vz = pos[c+2]-pos[a+2];
+    fn[3*f] = uy*vz-uz*vy; fn[3*f+1] = uz*vx-ux*vz; fn[3*f+2] = ux*vy-uy*vx;
+    for (let k = 0; k < 3; k++) start[idx[3*f+k] + 1]++;
+  }
+  for (let v = 0; v < V; v++) start[v+1] += start[v];
+  const fill = start.slice(), at = new Uint32Array(idx.length);
+  for (let i = 0; i < idx.length; i++) at[fill[idx[i]]++] = i / 3 | 0;
+  const len = f => Math.hypot(fn[3*f], fn[3*f+1], fn[3*f+2]) || 1e-9;
+  const P = new Float32Array(idx.length * 3), N = new Float32Array(idx.length * 3);
+  for (let i = 0; i < idx.length; i++) {
+    const f = i / 3 | 0, v = idx[i], lf = len(f); let x = 0, y = 0, z = 0;
+    for (let k = start[v]; k < start[v+1]; k++) {
+      const g = at[k];
+      if ((fn[3*f]*fn[3*g] + fn[3*f+1]*fn[3*g+1] + fn[3*f+2]*fn[3*g+2]) >= cosA * lf * len(g)) { x += fn[3*g]; y += fn[3*g+1]; z += fn[3*g+2]; }
+    }
+    const l = Math.hypot(x, y, z) || 1; N[3*i] = x/l; N[3*i+1] = y/l; N[3*i+2] = z/l;
+    P.set(pos.subarray(3*v, 3*v+3), 3*i);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+  return g;
+}
+// Jedes Stück (Glied, Ring, Stein) ist eine eigene Gruppe um seinen Mittelpunkt
+function geometries(data){
+  const sc = data.scale;
+  return data.geo || (data.geo = data.parts.map(part => {
+    const p = part.points, pos = new Float32Array(p.length); let x = 0, y = 0, z = 0;
+    for (let i = 0; i < p.length; i += 3) { x += p[i]; y += p[i+1]; z += p[i+2]; pos[i] = x*sc; pos[i+1] = y*sc; pos[i+2] = z*sc; }
     const idx = new Uint32Array(part.corners.length); let c = 0;
     for (let i = 0; i < idx.length; i++) { c += part.corners[i]; idx[i] = c; }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    g.setIndex(new THREE.BufferAttribute(idx, 1));
-    g.computeVertexNormals(); g.computeBoundingBox();
-    for (const cp of part.copies) {
-      const mesh = new THREE.Mesh(g);
-      const mm = new THREE.Matrix4().fromArray(cp.matrix);
-      mm.elements[12] *= sc; mm.elements[13] *= sc; mm.elements[14] *= sc;
-      mm.decompose(mesh.position, mesh.quaternion, mesh.scale);
-      mesh.userData.kind = kindOf(cp.color);
-      mesh.userData.part = pi;
-      out.add(mesh);
-    }
-  });
-  const box = new THREE.Box3().setFromObject(out), ctr = box.getCenter(new THREE.Vector3());
-  out.children.forEach(m => { m.position.sub(ctr); m.userData.base = m.position.clone();
-    const lc = m.geometry.boundingBox.getCenter(new THREE.Vector3()).applyQuaternion(m.quaternion).add(m.position);
-    m.userData.dir = lc.setZ(0); });
-  out.userData.size = box.getSize(new THREE.Vector3());
+    const g = creased(pos, idx); g.computeBoundingBox(); return g;
+  }));
+}
+function build(data){
+  const sc = data.scale, geo = geometries(data), out = new THREE.Group();
+  const pieces = data.pieces.map((d, i) => { const g = new THREE.Group(); g.userData = {name:d.name, vol:d.vol, host:d.host, i}; return g; });
+  data.parts.forEach((part, pi) => part.copies.forEach(cp => {
+    const mesh = new THREE.Mesh(geo[pi]), mm = new THREE.Matrix4().fromArray(cp.matrix);
+    mm.elements[12] *= sc; mm.elements[13] *= sc; mm.elements[14] *= sc;
+    mm.decompose(mesh.position, mesh.quaternion, mesh.scale);
+    mesh.userData = {kind:cp.kind, color:cp.color, part:pi};
+    pieces[cp.piece].add(mesh);
+  }));
+  for (const p of pieces) {
+    const q = p.children[0].quaternion.clone(), inv = q.clone().invert();
+    const c = new THREE.Box3().setFromObject(p).getCenter(new THREE.Vector3());
+    p.userData.part = Math.min(...p.children.map(m => m.userData.part));
+    p.children.forEach(m => { m.position.sub(c).applyQuaternion(inv); m.quaternion.premultiply(inv); });
+    p.position.copy(c); p.quaternion.copy(q); out.add(p);
+  }
+  const box = new THREE.Box3().setFromObject(out), ctr = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  const round = size.z > size.y;                       // Armband: steht als Ring im Raum
+  for (const p of pieces) {
+    p.position.sub(ctr); const b = p.userData.base = p.position.clone();
+    p.userData.q = p.quaternion.clone(); p.userData.out = 0;
+    p.userData.dir = round ? new THREE.Vector3(b.x, 0, b.z) : new THREE.Vector3(b.x, b.y, 0);
+    p.userData.front = round ? p.userData.dir.clone().normalize() : new THREE.Vector3(0, 0, 1);
+  }
+  for (const p of pieces) if (p.userData.host !== undefined) { const h = pieces[p.userData.host].userData; p.userData.dir = h.dir; p.userData.front = h.front; }
+  out.userData = {size, pieces, round};
   return out;
 }
-function kindOf(col){
-  if (col === 0x1c74d0) return 'stone';
-  if (col === 0xd9a441) return 'accent';
-  if (col === 0x777a80 || col === 0x66686d) return 'dark';
-  return 'metal';
-}
+const eachMesh = (g, fn) => g.children.forEach(p => p.children.forEach(m => { if (m.isMesh) fn(m, p); }));
 const mats = {};
 function mat(key, make){ return mats[key] || (mats[key] = make()); }
 function paint(){
   if (!group) return;
   const mt = METALS[state.metal];
-  for (const m of group.children) {
+  eachMesh(group, m => {
     const k = m.userData.kind;
     if (state.tech) {
       m.material = k === 'stone' ? mat('tstone', () => new THREE.MeshBasicMaterial({color:0x6fb0ff, wireframe:true, transparent:true, opacity:.55}))
-                                 : mat('tmetal', () => new THREE.MeshBasicMaterial({color:0x2a5a92, wireframe:true, transparent:true, opacity:.35}));
-      continue;
+                                 : mat('tmetal', () => new THREE.MeshBasicMaterial({color:0x2a5a92, wireframe:true, transparent:true, opacity:.22}));
+      return;
     }
-    if (k === 'stone') { m.material = mat('stone', () => new THREE.MeshPhysicalMaterial({color:0x0b4fb8, metalness:.2, roughness:.08, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:.9})); continue; }
+    if (k === 'picture') { m.material = mat('pic' + m.userData.color, () => new THREE.MeshStandardMaterial({color:m.userData.color, metalness:0, roughness:.35, envMapIntensity:.55})); return; }
+    if (k === 'stone') { m.material = mat('stone', () => new THREE.MeshPhysicalMaterial({color:0x0b4fb8, metalness:.2, roughness:.08, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:.9})); return; }
     let color = mt.color, rough = mt.rough;
     if (k === 'accent') color = state.metal === 'ag' ? METALS.au750.color : mt.color;
     if (k === 'dark') { color = mt.dark; rough = .55; }
+    if (k === 'satin') { color = new THREE.Color(mt.color).multiplyScalar(.86).getHex(); rough = .3; }
     m.material = mat(state.metal + k, () => new THREE.MeshStandardMaterial({color, metalness:1, roughness:rough, envMapIntensity:1.25}));
-  }
+  });
   edges.forEach(e => e.visible = state.tech);
 }
 let edges = [];
+const edgeGeo = new Map();
 function addEdges(){
-  edges = group.children.map(m => {
-    const l = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 35), new THREE.LineBasicMaterial({color:0x9fd0ff, transparent:true, opacity:.9}));
-    m.add(l); l.visible = false; return l;
+  const lm = new THREE.LineBasicMaterial({color:0x9fd0ff, transparent:true, opacity:.9}); edges = [];
+  eachMesh(group, m => {
+    if (m.userData.kind === 'picture') return;
+    if (!edgeGeo.has(m.geometry)) edgeGeo.set(m.geometry, new THREE.EdgesGeometry(m.geometry, 35));
+    const l = new THREE.LineSegments(edgeGeo.get(m.geometry), lm); m.add(l); l.visible = false; l.raycast = () => {}; edges.push(l);
   });
 }
+// ---------- Auseinandernehmen ----------
+let picked = null, goal = 0;
+const V1 = new THREE.Vector3(), Q1 = new THREE.Quaternion();
 function applyExplode(){
   if (!group) return;
-  const f = state.explode / 100 * 0.8;
-  for (const m of group.children) m.position.copy(m.userData.base).addScaledVector(m.userData.dir, f).setZ(m.userData.base.z + f * 40 * Math.sin(m.userData.base.x * .05));
+  const f = state.explode / 100, spread = group.userData.round ? 1.1 : .7;
+  const gs = 1 / (1 + f * spread * .9); group.scale.setScalar(gs); group.updateMatrixWorld();   // zerlegt bleibt alles im Bild
+  for (const p of group.userData.pieces) {
+    const u = p.userData, stone = u.host !== undefined;
+    p.position.copy(u.base).addScaledVector(u.dir, f * spread).addScaledVector(u.front, stone ? f * 12 : 0);
+    if (u.out > 0) {                                    // angetippt: vor die Kamera holen, frei gedreht
+      const d = camera.position.distanceTo(controls.target) * .55;
+      V1.copy(camera.position).sub(controls.target).normalize().multiplyScalar(d).add(controls.target);
+      group.worldToLocal(V1); p.position.lerp(V1, u.out); p.scale.setScalar(1 + u.out * (1 / gs - 1));
+      Q1.setFromAxisAngle(new THREE.Vector3(0, 1, 0), performance.now() / 1400);
+      p.quaternion.copy(u.q).slerp(Q1.multiply(group.userData.round ? camera.quaternion : u.q), u.out);
+    } else { p.quaternion.copy(u.q); p.scale.setScalar(1); }
+  }
+}
+function tick(){
+  let moving = false;
+  if (Math.abs(goal - state.explode) > .05) { state.explode += (goal - state.explode) * .09; $('explode').value = state.explode; moving = true; }
+  else if (goal !== state.explode) { state.explode = goal; $('explode').value = goal; moving = true; }
+  for (const p of group.userData.pieces) {
+    const t = p === picked ? 1 : 0, u = p.userData;
+    if (u.out !== t) { u.out += (t - u.out) * .12; if (Math.abs(t - u.out) < .004) u.out = t; moving = true; }
+    else if (t) moving = true;
+  }
+  if (moving) applyExplode();
+}
+function showPart(){
+  const el = $('partinfo'); el.hidden = !picked; if (!picked) return;
+  const u = picked.userData, n = group.userData.pieces.filter(p => p.userData.name === u.name).length;
+  const g = u.vol * METALS[state.metal].dens / 1000;
+  el.innerHTML = `<b>${u.name}</b><br>${n > 1 ? n + '-mal in diesem Stück' : 'einmal in diesem Stück'}${u.vol ? ', je ' + g.toLocaleString('de-DE', {maximumFractionDigits:2}) + ' g ' + METALS[state.metal].name : ''}<br><span class="mute">Nochmal tippen legt das Teil zurück.</span>`;
+}
+function pick(p){ picked = p && p !== picked && group.children.length > 1 ? p : null; showPart(); }
+function takeUI(){
+  const one = group && group.children.length < 2;
+  $('take').disabled = $('explode').disabled = !!one;
+  $('take').textContent = one ? 'Aus einem Guss' : goal > 0 ? 'Zusammensetzen' : 'Auseinandernehmen';
+}
+function setExplode(v){ goal = v; takeUI(); }
+$('take').onclick = () => { const open = goal > 0; pick(null); setExplode(open ? 0 : 100); };
+{
+  let down = null; const ray = new THREE.Raycaster(), pt = new THREE.Vector2();
+  canvas.addEventListener('pointerdown', e => { down = e.isPrimary ? [e.clientX, e.clientY] : null; });
+  canvas.addEventListener('pointerup', e => {
+    if (!down || !group || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    const r = canvas.getBoundingClientRect(); pt.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
+    ray.setFromCamera(pt, camera); const hit = ray.intersectObject(group, true)[0];
+    let p = hit ? hit.object.parent : null;
+    if (!p) {                                           // feine Teile: das nächste im Umkreis eines Fingers
+      let best = 34;
+      for (const q of group.userData.pieces) {
+        const v = q.getWorldPosition(V1).project(camera), d = Math.hypot((v.x - pt.x) * r.width / 2, (v.y - pt.y) * r.height / 2);
+        if (d < best) { best = d; p = q; }
+      }
+    }
+    pick(p);
+  });
 }
 function frame(){
-  const s = group.userData.size, r = Math.max(s.x, s.y) * 0.62;
+  const s = group.userData.size, r = Math.max(s.x, s.y) * (group.userData.round ? .56 : .66);
   const d = r / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (camera.aspect < 1 ? 1.25 / camera.aspect : 1);
-  camera.position.set(0, -d * .18, d); controls.target.set(0, 0, 0);
+  camera.position.set(0, group.userData.round ? d * .55 : -d * .12, d); controls.target.set(0, 0, 0);
   controls.minDistance = d * .12; controls.maxDistance = d * 2.2; controls.update();
 }
 async function setChain(c){
-  state.chain = c; renderPanel();
+  state.chain = c; if (!state.chosen) state.metal = CHAINS[c].orig;
+  picked = null; goal = 0; state.explode = 0; $('explode').value = 0; showPart(); renderPanel();
   if (!renderer) return;
   if (group) scene.remove(group);
-  $('load').style.display = 'grid';
+  group = null; $('load').textContent = '3D-Modell wird geladen …'; $('load').style.display = 'grid';
   try {
     if (!loaded[c]) loaded[c] = build(await getRaw(CHAINS[c].file));
+    if (state.chain !== c) return;                     // inzwischen anderes Stück gewählt
+    if (group) scene.remove(group);
     group = loaded[c]; scene.add(group);
     edges = group.userData.edges || (addEdges(), group.userData.edges = edges);
-    applyExplode(); paint(); frame(); renderTech();
+    group.userData.pieces.forEach(p => { p.userData.out = 0; });
+    applyExplode(); paint(); frame(); renderTech(); takeUI();
     $('load').style.display = 'none';
   } catch(e) { $('load').textContent = '3D-Modell konnte nicht geladen werden.'; }
 }
@@ -554,7 +731,7 @@ function renderTech(){
   const ch = CHAINS[state.chain], s = group && group.userData.size, p = calc(state.chain, state.metal);
   $('techinfo').innerHTML = `<span><b>${ch.name}</b></span>
     <span>Ansicht ${s ? Math.round(s.x) + ' × ' + Math.round(s.y) + ' mm' : '–'}, Dicke ${s ? fmt1(s.z) : '–'} mm</span>
-    <span>Teile im Modell: <b>${ch.parts}</b></span>
+    <span>Einzelne Teile: <b>${group ? group.children.length : '–'}</b></span>
     <span>Metall: <b>${fmt1(ch.vol / 1000)} cm³</b> → ${fmt1(p.grams)} g ${METALS[state.metal].name}</span>`;
   host.classList.toggle('tech', state.tech);
 }
@@ -566,49 +743,32 @@ function setSpin(on){ state.spin = on; $('spin').setAttribute('aria-pressed', on
 $('modeStudio').onclick = () => setMode(false);
 $('modeTech').onclick = () => setMode(true);
 $('spin').onclick = () => setSpin(!state.spin);
-$('explode').oninput = e => { state.explode = +e.target.value; applyExplode(); };
+$('explode').oninput = e => { goal = state.explode = +e.target.value; applyExplode(); takeUI(); };
 let visible = true;
 new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
-const expo = () => rootEl.dataset.theme === 'light' ? 0.8 : 1.05;
-function loop(){ requestAnimationFrame(loop); if (!visible) return; renderer.toneMappingExposure = expo(); controls.update(); renderer.render(scene, camera); }
+const expo = () => rootEl.dataset.theme === 'light' ? 0.66 : 1.05;
+function loop(){ requestAnimationFrame(loop); if (!visible) return; renderer.toneMappingExposure = expo(); controls.update(); if (group) tick(); renderer.render(scene, camera); }
 
 // ---------- Fertigung in 3D ----------
 const asm = {t:0, playing:false, chain:null, groups:{}};
 const STEP_NAMES = ['Einzelteile','Guss','Polieren und Fassen','Verketten','Fertig'];
 const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
 function makeAssembly(data){
-  const g = build(data), root = new THREE.Group(), byKey = new Map();
-  // Teile mit gleicher Lage gehören zu einem Stück (z. B. Engel + geschwärzte Flächen)
-  for (const m of [...g.children]) {
-    const k = m.position.toArray().map(v => v.toFixed(2)).join() + m.quaternion.toArray().map(v => v.toFixed(3)).join();
-    if (!byKey.has(k)) byKey.set(k, []);
-    byKey.get(k).push(m);
-  }
-  const pieces = [];
-  for (const ms of byKey.values()) {
-    const p = new THREE.Group();
-    p.userData.fP = ms[0].position.clone(); p.userData.fQ = ms[0].quaternion.clone();
-    p.userData.stone = ms.every(m => m.userData.kind === 'stone');
-    p.userData.part = Math.min(...ms.map(m => m.userData.part));
-    for (const m of ms) { m.position.set(0, 0, 0); m.quaternion.identity(); p.add(m); }
-    pieces.push(p);
-  }
+  const g = build(data), root = new THREE.Group(), pieces = g.userData.pieces;
+  for (const p of pieces) { p.userData.fP = p.position.clone(); p.userData.fQ = p.quaternion.clone(); p.userData.stone = p.userData.host !== undefined; }
   const links = pieces.filter(p => !p.userData.stone), stones = pieces.filter(p => p.userData.stone);
-  for (const p of links) { root.add(p); p.position.copy(p.userData.fP); p.quaternion.copy(p.userData.fQ); }
-  // Steine sitzen im nächstgelegenen Glied und reisen mit ihm
+  links.forEach(p => root.add(p)); root.updateMatrixWorld(true);
+  // Steine und Bilder reisen mit ihrem Glied
   for (const st of stones) {
-    let best = links[0], bd = Infinity;
-    for (const l of links) { const d = l.userData.fP.distanceTo(st.userData.fP); if (d < bd) { bd = d; best = l; } }
-    root.add(st); st.position.copy(st.userData.fP); st.quaternion.copy(st.userData.fQ);
-    best.updateMatrixWorld(); st.updateMatrixWorld();
+    const best = pieces[st.userData.host]; st.updateMatrixWorld();
     const rel = new THREE.Matrix4().copy(best.matrixWorld).invert().multiply(st.matrixWorld);
-    best.add(st); rel.decompose(st.position, st.quaternion, st.scale);
-    st.userData.seat = st.position.clone();
+    best.add(st); rel.decompose(st.position, st.quaternion, st.scale); st.userData.seat = st.position.clone();
+    st.userData.lift = g.userData.pieces[st.userData.host].userData.front.clone().applyQuaternion(best.userData.fQ.clone().invert());
   }
   // Auslegen: flach, nach Teil-Art in Reihen, größte zuerst
   const info = links.map(p => {
     const bb = new THREE.Box3();
-    p.children.forEach(m => { if (!m.userData.stone) { m.geometry.boundingBox && bb.union(m.geometry.boundingBox.clone()); } });
+    p.children.forEach(m => { if (m.isMesh) { m.updateMatrix(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrix)); } });
     const sz = bb.getSize(new THREE.Vector3()), q = new THREE.Quaternion();
     if (sz.y < sz.x && sz.y < sz.z) q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2);
     else if (sz.x < sz.y && sz.x < sz.z) q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2);
@@ -642,10 +802,10 @@ function makeAssembly(data){
   items.forEach(it => { it.lP.sub(off); it.p.userData.lP = it.lP; it.p.userData.lQ = it.lQ; });
   // Reihenfolge beim Verketten: vom Mittelstück unten nach beiden Seiten hoch
   const cy = Math.min(...links.map(p => p.userData.fP.y));
-  links.forEach(p => { p.userData.order = Math.abs(Math.atan2(p.userData.fP.x, -(p.userData.fP.y - (cy + 100)))); });
+  links.forEach(p => { p.userData.order = g.userData.round ? Math.abs(Math.atan2(p.userData.fP.x, p.userData.fP.z)) : Math.abs(Math.atan2(p.userData.fP.x, -(p.userData.fP.y - (cy + 100)))); });
   const maxO = Math.max(...links.map(p => p.userData.order)) || 1;
   links.forEach(p => p.userData.order /= maxO);
-  root.userData = {links, stones, size:g.userData.size, layoutSize:lb.getSize(new THREE.Vector3())};
+  root.userData = {links, stones, round:g.userData.round, size:g.userData.size, layoutSize:lb.getSize(new THREE.Vector3())};
   return root;
 }
 const AM = {};
@@ -654,6 +814,7 @@ function asmMats(){
   AM.metal = new THREE.MeshStandardMaterial({metalness:0});
   AM.accent = new THREE.MeshStandardMaterial({metalness:0});
   AM.dark = new THREE.MeshStandardMaterial({metalness:0});
+  AM.satin = new THREE.MeshStandardMaterial({metalness:0});
   AM.stone = new THREE.MeshPhysicalMaterial({color:0x0b4fb8, metalness:.2, roughness:.08, clearcoat:1, clearcoatRoughness:.03, envMapIntensity:.9});
   return AM;
 }
@@ -669,6 +830,7 @@ function asmPaint(){
   set(A.metal, mt.color, mt.rough);
   set(A.accent, state.metal === 'ag' && polish > .5 ? METALS.au750.color : mt.color, mt.rough);
   set(A.dark, mt.dark, .55);
+  set(A.satin, mt.color, .3);
 }
 function asmPose(){
   const root = asm.root; if (!root) return;
@@ -681,10 +843,10 @@ function asmPose(){
   }
   for (const st of root.userData.stones) {
     st.visible = t > 1.95;
-    st.position.copy(st.userData.seat); st.position.z += (1 - seat) * 14;
+    st.position.copy(st.userData.seat).addScaledVector(st.userData.lift, (1 - seat) * 14);
   }
   const spin = ease(t - 3.95);
-  root.rotation.y = spin * Math.sin(performance.now() / 1600) * 0.5;
+  root.rotation.y = spin * Math.sin(performance.now() / 1600) * 0.5; root.rotation.x = root.userData.round ? spin * .45 : 0;
 }
 function asmStep(){ return Math.min(4, Math.floor(asm.t + 0.001)); }
 function asmUI(){
@@ -720,13 +882,14 @@ function asmFrame(){
   asmCam.position.set(0, -d * .2, d); asmCtl.target.set(0, 0, 0); asmCtl.update();
 }
 async function asmLoad(c){
-  asm.chain = c; $('asmLoad').style.display = 'grid';
+  asm.chain = c; $('asmLoad').textContent = 'Wird geladen …'; $('asmLoad').style.display = 'grid';
   try {
     if (!asm.groups[c]) {
       const g = makeAssembly(await getRaw(CHAINS[c].file)), A = asmMats();
-      g.traverse(o => { if (o.isMesh) o.material = A[o.userData.kind] || A.metal; });
+      g.traverse(o => { if (o.isMesh) o.material = o.userData.kind === 'picture' ? mat('pic' + o.userData.color, () => new THREE.MeshStandardMaterial({color:o.userData.color, metalness:0, roughness:.35, envMapIntensity:.55})) : A[o.userData.kind] || A.metal; });
       asm.groups[c] = g;
     }
+    if (asm.chain !== c) return;
     if (asm.root) asmScene.remove(asm.root);
     asm.root = asm.groups[c]; asmScene.add(asm.root); asmFrame();
     $('asmLoad').style.display = 'none';
